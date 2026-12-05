@@ -5,6 +5,7 @@ const HyponatremiaModule = lazy(() => import('../modules/hyponatremia'));
 const HypernatremiaModule = lazy(() => import('../modules/hypernatremia'));
 const HypokalemiaModule = lazy(() => import('../modules/hypokalemia'));
 const HyperkalemiaModule = lazy(() => import('../modules/hyperkalemia'));
+const HypercalcemiaModule = lazy(() => import('../modules/hypercalcemia'));
 
 /**
  * DANH MỤC CHỦ ĐỀ NỘI KHOA LÂM SÀNG (Modular Topic Registry)
@@ -145,11 +146,44 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     iconName: 'heart-pulse',
     component: HyperkalemiaModule,
   },
+  {
+    id: 'hypercalcemia',
+    title: 'Tăng Calci máu',
+    englishTitle: 'Hypercalcemia',
+    shortTitle: 'Tăng Ca²⁺ máu',
+    specialty: 'Điện giải',
+    summary:
+      'Tính Ca²⁺ hiệu chỉnh theo Albumin, liều Calcitonin/Pamidronate, bảng CrCl Zoledronic, Denosumab và 4 cơ chế ung thư (HCM).',
+    keywords: [
+      'tang calci',
+      'tang canxi',
+      'hypercalcemia',
+      'calci',
+      'canxi',
+      'albumin',
+      'zoledronic',
+      'zometa',
+      'denosumab',
+      'pamidronate',
+      'calcitonin',
+      'hcm',
+      'pthrp',
+      'da u tuy xuong',
+      'u lympho',
+      'qt ngan',
+      'digoxin',
+      'onj',
+      'dien giai',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'activity',
+    component: HypercalcemiaModule,
+  },
 ];
 
 export const PLANNED_TOPICS_PREVIEW = [
   'DKA / HHS',
   'Suy thận cấp (AKI)',
   'Toan chuyển hóa',
-  'Tăng Canxi máu',
 ];
