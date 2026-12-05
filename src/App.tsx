@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { CLINICAL_TOPICS } from './data/topics';
 
@@ -60,7 +60,15 @@ export function App() {
       isDark={isDark}
       onToggleTheme={() => setIsDark((prev) => !prev)}
     >
-      {ActiveTopicComponent ? <ActiveTopicComponent /> : null}
+      <Suspense
+        fallback={
+          <div className="flex min-h-[240px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
+            Đang tải chuyên đề lâm sàng...
+          </div>
+        }
+      >
+        {ActiveTopicComponent ? <ActiveTopicComponent /> : null}
+      </Suspense>
     </AppShell>
   );
 }

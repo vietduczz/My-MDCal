@@ -1,6 +1,9 @@
-import { HypokalemiaModule } from '../modules/hypokalemia';
-import { HyponatremiaModule } from '../modules/hyponatremia';
+import { lazy } from 'react';
 import type { ClinicalTopic } from '../types/topic';
+
+const HyponatremiaModule = lazy(() => import('../modules/hyponatremia'));
+const HypokalemiaModule = lazy(() => import('../modules/hypokalemia'));
+const HyperkalemiaModule = lazy(() => import('../modules/hyperkalemia'));
 
 /**
  * DANH MỤC CHỦ ĐỀ NỘI KHOA LÂM SÀNG (Modular Topic Registry)
@@ -74,11 +77,46 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     iconName: 'zap',
     component: HypokalemiaModule,
   },
+  {
+    id: 'hyperkalemia',
+    title: 'Tăng Kali máu',
+    englishTitle: 'Hyperkalemia',
+    shortTitle: 'Tăng K⁺ máu',
+    specialty: 'Điện giải',
+    summary:
+      'Cấp cứu 3 trụ cột (Calci, Insulin–Glucose tự động, Salbutamol, SZC/Kayexalate/Lọc máu), TLS và giả tăng K⁺.',
+    keywords: [
+      'tang kali',
+      'hyperkalemia',
+      'kali',
+      'calci',
+      'calcium gluconate',
+      'calcium chloride',
+      'insulin',
+      'glucose',
+      'salbutamol',
+      'nahco3',
+      'lokelma',
+      'szc',
+      'kayexalate',
+      'loc mau',
+      'tls',
+      'ly giai khoi u',
+      'gia tang kali',
+      'ecg',
+      'song t nhon',
+      'dien giai',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'heart-pulse',
+    component: HyperkalemiaModule,
+  },
 ];
 
 export const PLANNED_TOPICS_PREVIEW = [
-  'Tăng Kali máu',
   'DKA / HHS',
   'Suy thận cấp (AKI)',
   'Toan chuyển hóa',
+  'Tăng Canxi máu',
 ];
