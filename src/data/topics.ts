@@ -6,6 +6,7 @@ const HypernatremiaModule = lazy(() => import('../modules/hypernatremia'));
 const HypokalemiaModule = lazy(() => import('../modules/hypokalemia'));
 const HyperkalemiaModule = lazy(() => import('../modules/hyperkalemia'));
 const HypercalcemiaModule = lazy(() => import('../modules/hypercalcemia'));
+const HypoalbuminemiaModule = lazy(() => import('../modules/hypoalbuminemia'));
 
 /**
  * DANH MỤC CHỦ ĐỀ NỘI KHOA LÂM SÀNG (Modular Topic Registry)
@@ -179,6 +180,39 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     status: 'active',
     iconName: 'activity',
     component: HypercalcemiaModule,
+  },
+  {
+    id: 'hypoalbuminemia',
+    title: 'Hạ Albumin máu',
+    englishTitle: 'Hypoalbuminemia',
+    shortTitle: 'Hạ Albumin',
+    specialty: 'Hồi sức',
+    summary:
+      'Thẩm định chỉ định truyền Albumin TM (ICTMG 2024), liều xơ gan (SBP, HRS, chọc báng), Sepsis, quy đổi chai 5%/20%/25% & TACO.',
+    keywords: [
+      'ha albumin',
+      'hypoalbuminemia',
+      'albumin',
+      'ictmg',
+      'xo gan',
+      'sbp',
+      'hrs',
+      'choc bang',
+      'dich bang',
+      'picd',
+      'taco',
+      'sepsis',
+      'than hu',
+      'suy kiet',
+      'cachexia',
+      'phenytoin',
+      'warfarin',
+      'hoi suc',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'stethoscope',
+    component: HypoalbuminemiaModule,
   },
 ];
 
