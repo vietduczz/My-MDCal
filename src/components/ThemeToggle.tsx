@@ -15,7 +15,7 @@ export function ThemeToggle({
 }: ThemeToggleProps) {
   const variantClasses =
     variant === 'sidebar'
-      ? 'border-white/20 bg-white/10 text-white hover:border-teal-300/60 hover:bg-white/15'
+      ? 'border-sky-300/80 bg-white/90 text-slate-800 hover:border-sky-500 hover:bg-white dark:border-sky-400/30 dark:bg-sky-950/60 dark:text-sky-100 dark:hover:border-sky-400/60 dark:hover:bg-sky-900/60'
       : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-teal-500 dark:hover:text-teal-300';
 
   return (
@@ -33,11 +33,7 @@ export function ThemeToggle({
         </>
       ) : (
         <>
-          <Moon
-            className={`h-4 w-4 ${
-              variant === 'sidebar' ? 'text-teal-200' : 'text-indigo-600'
-            }`}
-          />
+          <Moon className="h-4 w-4 text-indigo-600" />
           {!compact && <span>Trực đêm</span>}
         </>
       )}
