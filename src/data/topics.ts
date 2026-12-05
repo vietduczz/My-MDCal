@@ -1,3 +1,4 @@
+import { HypokalemiaModule } from '../modules/hypokalemia';
 import { HyponatremiaModule } from '../modules/hyponatremia';
 import type { ClinicalTopic } from '../types/topic';
 
@@ -40,6 +41,38 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     status: 'active',
     iconName: 'droplets',
     component: HyponatremiaModule,
+  },
+  {
+    id: 'hypokalemia',
+    title: 'Hạ Kali máu',
+    englishTitle: 'Hypokalemia',
+    shortTitle: 'Hạ K⁺ máu',
+    specialty: 'Điện giải',
+    summary:
+      'Tính liều KCl uống/IV, quy đổi ống KCl 10% & viên 500/600 mg, giới hạn ngoại biên vs trung tâm, ECG và hạ Magie.',
+    keywords: [
+      'ha kali',
+      'hypokalemia',
+      'kali',
+      'kcl',
+      'kcl 10%',
+      'kaleorid',
+      'panangin',
+      'magie',
+      'mgso4',
+      'ecg',
+      'song u',
+      'qtc',
+      'digoxin',
+      'cisplatin',
+      'cetuximab',
+      'refeeding',
+      'dien giai',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'zap',
+    component: HypokalemiaModule,
   },
 ];
 
