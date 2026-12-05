@@ -42,7 +42,14 @@ const INDICATION_MATRIX = [
     regimen: '10–25 g/lần truyền chậm 2–4 giờ + Furosemide TM ngay giữa/cuối chai (không truyền kéo dài nếu không đáp ứng).',
   },
   {
-    context: 'Hạ Albumin đơn thuần / Suy dinh dưỡng / Suy kiệt ung thư / Cổ trướng ác tính không tăng áp lực cửa / Lọc máu',
+    context: 'Hạ Albumin đơn thuần ở BN Ung thư (Albumin < 25 g/L — Thực hành lâm sàng VN)',
+    verdict: 'CÓ CHỈ ĐỊNH (< 25 g/L)',
+    verdictTone: 'teal',
+    prep: 'Albumin 20% hoặc 25%',
+    regimen: 'Tính tổng liều thiếu hụt theo Công thức 2 (đích 25 g/L): ((25 − Alb) × kg × 0,8) / 10; chia truyền 20–40 g/ngày (10–20 g/ngày nếu nguy cơ TACO), kiểm tra lại Albumin sau 24–48 giờ và bắt buộc phối hợp dinh dưỡng ung thư.',
+  },
+  {
+    context: 'Hạ Albumin đơn thuần khác (≥ 25 g/L) / Suy dinh dưỡng thuần túy / Cổ trướng ác tính không tăng áp lực cửa / Lọc máu',
     verdict: 'KHÔNG KHUYẾN CÁO',
     verdictTone: 'rose',
     prep: '—',
@@ -199,13 +206,13 @@ export function IndicationsVialsTab() {
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900/50">
             <strong className="text-teal-700 dark:text-teal-400">
-              Công thức 2 — Ước tính thiếu hụt (Tham khảo Dược lâm sàng VN):
+              Công thức 2 — Tính liều thiếu hụt (BN Ung thư &lt; 25 g/L &amp; Dược lâm sàng VN):
             </strong>
             <p className="mt-1.5 font-mono text-[11px] font-bold text-slate-900 dark:text-slate-100">
               Tổng liều (g) = ((25 − Albumin [g/L]) × Cân nặng × 0,8) / 10
             </p>
             <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
-              Mục tiêu đích thực tế 25 g/L; trần liều an toàn tuyệt đối <strong>≤ 2 g/kg/ngày</strong>.
+              Dùng trực tiếp để tính tổng liều bù cho <strong>BN Ung thư hạ Albumin đơn thuần &lt; 25 g/L</strong> (đích 25 g/L), tự động quy đổi chai 20%/25% &amp; chia liều theo ngày; trần liều an toàn tuyệt đối <strong>≤ 2 g/kg/ngày</strong>.
             </p>
           </div>
         </div>

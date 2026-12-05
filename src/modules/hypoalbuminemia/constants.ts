@@ -71,8 +71,14 @@ export const CLINICAL_CONTEXT_OPTIONS: ClinicalContextOption[] = [
     tagTone: 'amber',
   },
   {
+    id: 'oncology_isolated_severe',
+    title: 'Hạ Albumin đơn thuần ở BN Ung thư (Albumin < 25 g/L — Thực hành lâm sàng)',
+    shortTag: 'Có chỉ định (< 25 g/L)',
+    tagTone: 'teal',
+  },
+  {
     id: 'isolated_malnutrition_cancer',
-    title: 'Hạ Albumin đơn thuần / Suy dinh dưỡng / Suy kiệt ung thư / Cổ trướng ác tính',
+    title: 'Hạ Albumin đơn thuần khác (≥ 25 g/L) / Suy dinh dưỡng / Cổ trướng ác tính',
     shortTag: 'Không khuyến cáo (ICTMG)',
     tagTone: 'rose',
   },

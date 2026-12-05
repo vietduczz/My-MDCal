@@ -144,7 +144,7 @@ export function HypoalbuminemiaModule() {
             AN TOÀN TRUYỀN ALBUMIN (ALERT 3):
           </strong>{' '}
           <strong>TUYỆT ĐỐI KHÔNG pha loãng Albumin bằng nước cất pha tiêm</strong> (nguy cơ <strong>tan máu cấp đe dọa tính mạng</strong> — chỉ truyền trực tiếp hoặc qua NaCl 0,9% / D5W) ·{' '}
-          <strong>ICTMG 2024:</strong> KHÔNG truyền Albumin đơn thuần cho suy dinh dưỡng / suy kiệt ung thư · Trần liều <strong>≤ 2 g/kg/ngày</strong>.
+          <strong>Stewardship:</strong> KHÔNG truyền Albumin đơn thuần khi ≥ 25 g/L (chỉ bù theo Công thức 2 cho BN Ung thư khi <strong>&lt; 25 g/L</strong> theo thực hành lâm sàng) · Trần liều <strong>≤ 2 g/kg/ngày</strong>.
         </p>
       </div>
 

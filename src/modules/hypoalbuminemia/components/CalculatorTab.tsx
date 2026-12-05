@@ -260,7 +260,7 @@ export function CalculatorTab({
             >
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  Bối cảnh lâm sàng chính (chọn 1 trong 6 nhóm){' '}
+                  Bối cảnh lâm sàng chính (chọn 1 trong 7 nhóm){' '}
                   <span className="text-rose-500">*</span>
                 </label>
                 {missingKeySet.has('clinicalContext') && (
@@ -287,6 +287,10 @@ export function CalculatorTab({
                         onChange((prev) => ({
                           ...prev,
                           clinicalContext: opt.id as AlbuminClinicalContext,
+                          isOncologyPatient:
+                            opt.id === 'oncology_isolated_severe'
+                              ? true
+                              : prev.isOncologyPatient,
                         }))
                       }
                       className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition ${
@@ -508,10 +512,11 @@ export function CalculatorTab({
             </div>
 
             <div className="mt-4 rounded-xl border border-sky-200/80 bg-sky-50/60 p-3 text-xs text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-200">
-              <p className="font-bold">Nguyên tắc vàng ICTMG 2024:</p>
+              <p className="font-bold">Nguyên tắc chỉ định nhanh:</p>
               <ul className="mt-1 space-y-0.5 text-[11px]">
-                <li>• <strong>Có chỉ định rõ:</strong> Xơ gan chọc dịch &gt; 5 L, SBP, HRS-AKI.</li>
-                <li>• <strong>KHÔNG khuyến cáo:</strong> Hạ Albumin đơn thuần, suy dinh dưỡng, suy kiệt ung thư.</li>
+                <li>• <strong>Có chỉ định chuẩn:</strong> Xơ gan chọc dịch &gt; 5 L, SBP, HRS-AKI.</li>
+                <li>• <strong>Thực hành lâm sàng Ung thư:</strong> Hạ Albumin đơn thuần <strong>&lt; 25 g/L</strong> → tính tổng liều thiếu hụt theo <strong>Công thức 2</strong> (đích 25 g/L).</li>
+                <li>• <strong>KHÔNG khuyến cáo:</strong> Hạ Albumin đơn thuần ≥ 25 g/L, suy dinh dưỡng thuần túy.</li>
               </ul>
             </div>
           </div>
@@ -588,6 +593,24 @@ export function CalculatorTab({
                     <p className="mt-1 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                       {result.regimenDetail}
                     </p>
+                    {form.clinicalContext === 'isolated_malnutrition_cancer' &&
+                      result.albuminGL !== null &&
+                      result.albuminGL < 25 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onChange((prev) => ({
+                              ...prev,
+                              clinicalContext: 'oncology_isolated_severe',
+                              isOncologyPatient: true,
+                            }))
+                          }
+                          className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-teal-500/70 bg-white px-2.5 py-1.5 text-[11px] font-bold text-teal-800 shadow-2xs transition hover:bg-teal-50 dark:border-teal-500/60 dark:bg-slate-900 dark:text-teal-300 dark:hover:bg-teal-950/60"
+                        >
+                          BN Ung thư có Albumin &lt; 25 g/L? Tính phác đồ bù theo Công thức 2
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
                   </div>
                 </div>
               </div>
@@ -665,16 +688,38 @@ export function CalculatorTab({
                 </div>
               )}
 
-              {/* Secondary Schedule / Maintenance or Nutrition Targets */}
-              {result.secondaryScheduleText && (
-                <div className="num-tabular mt-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200">
-                  <strong>Kế hoạch tiếp theo / Duy trì:</strong>{' '}
-                  {result.secondaryScheduleText}
+              {/* Secondary Schedule / Maintenance or Nutrition Targets (avoid repeating Step 1 when full step-by-step plan is shown) */}
+              {result.secondaryScheduleText &&
+                result.treatmentPlanSteps.length === 0 && (
+                  <div className="num-tabular mt-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-200">
+                    <strong>Kế hoạch tiếp theo / Duy trì:</strong>{' '}
+                    {result.secondaryScheduleText}
+                  </div>
+                )}
+
+              {/* Full Step-by-Step Treatment Plan (when provided, e.g., Oncology < 25 g/L Formula 2 plan) */}
+              {result.treatmentPlanSteps.length > 0 && (
+                <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/45 p-3.5 text-xs text-slate-800 dark:border-teal-900/70 dark:bg-teal-950/25 dark:text-slate-200">
+                  <p className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-teal-900 uppercase dark:text-teal-300">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                    Kế hoạch điều trị &amp; theo dõi đầy đủ
+                  </p>
+                  <ul className="num-tabular mt-2 space-y-1.5 text-[11px] leading-relaxed">
+                    {result.treatmentPlanSteps.map((step) => (
+                      <li
+                        key={step}
+                        className="rounded-lg bg-white/85 px-2.5 py-2 text-slate-800 dark:bg-slate-900/70 dark:text-slate-200"
+                      >
+                        {step}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
-              {/* Reference Formula 2 (VN Clinical Pharmacy Deficit to 25 g/L) — Shown only when infusion indicated/considered & Albumin < 25 */}
+              {/* Reference Formula 2 (VN Clinical Pharmacy Deficit to 25 g/L) — Shown as footnote for non-Formula-2 contexts */}
               {result.verdict !== 'not_recommended' &&
+                form.clinicalContext !== 'oncology_isolated_severe' &&
                 result.referenceDeficitG !== null &&
                 result.referenceDeficitG > 0 && (
                   <div className="num-tabular mt-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-3 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
@@ -689,8 +734,9 @@ export function CalculatorTab({
                   </div>
                 )}
 
-              {/* Oncology Special Callout (When Oncology toggle is ON) */}
-              {form.isOncologyPatient && (
+              {/* Oncology Special Callout (When Oncology toggle is ON or Oncology < 25 g/L context selected) */}
+              {(form.isOncologyPatient ||
+                form.clinicalContext === 'oncology_isolated_severe') && (
                 <div className="mt-3 rounded-xl border-2 border-purple-300 bg-purple-50/60 p-3 text-xs text-purple-950 dark:border-purple-800 dark:bg-purple-950/35 dark:text-purple-100">
                   <p className="flex items-center gap-1.5 font-extrabold uppercase">
                     <Ribbon className="h-4 w-4 text-purple-700 dark:text-purple-400" />

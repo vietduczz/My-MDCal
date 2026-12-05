@@ -27,9 +27,9 @@ export function SafetyAlertsTab() {
           <div className="flex items-start gap-2.5 rounded-xl border-2 border-red-300 bg-red-50/70 p-3.5 text-red-950 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100">
             <AlertOctagon className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
             <div>
-              <strong className="uppercase">ALERT 1 — Chặn lạm dụng truyền Albumin (ICTMG 2024):</strong>
+              <strong className="uppercase">ALERT 1 — Chặn lạm dụng truyền Albumin (ICTMG 2024 &amp; Thực hành lâm sàng):</strong>
               <p className="mt-1 leading-relaxed">
-                <strong>KHÔNG khuyến cáo truyền Albumin TM</strong> cho hạ Albumin đơn thuần, suy dinh dưỡng, suy kiệt ung thư, xơ gan nhập viện chỉ để nâng Albumin &gt; 30 g/L, hay cổ trướng ác tính không tăng áp lực tĩnh mạch cửa — không cải thiện tử vong hay dinh dưỡng, tốn kém và tăng nguy cơ quá tải tuần hoàn.
+                <strong>KHÔNG khuyến cáo truyền Albumin TM</strong> cho hạ Albumin đơn thuần khi <strong>≥ 25 g/L</strong>, suy dinh dưỡng thuần túy, xơ gan nhập viện chỉ để nâng Albumin &gt; 30 g/L, hay cổ trướng ác tính không tăng áp lực tĩnh mạch cửa. Ở <strong>bệnh nhân Ung thư có Albumin &lt; 25 g/L</strong>, nếu chỉ định bù theo thực hành lâm sàng, tính đúng liều thiếu hụt theo <strong>Công thức 2</strong> (đích 25 g/L), đánh giá lại sau đợt truyền và bắt buộc kết hợp dinh dưỡng tích cực.
               </p>
             </div>
           </div>

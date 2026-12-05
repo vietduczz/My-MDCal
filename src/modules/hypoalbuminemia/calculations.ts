@@ -108,7 +108,7 @@ export function calculateHypoalbuminemia(
   if (!form.clinicalContext) {
     missingFields.push({
       fieldKey: 'clinicalContext',
-      label: 'Bối cảnh lâm sàng chính (1 trong 6 nhóm)',
+      label: 'Bối cảnh lâm sàng chính (1 trong 7 nhóm)',
     });
   }
 
@@ -161,6 +161,7 @@ export function calculateHypoalbuminemia(
       primaryDoseMinG: null,
       primaryDoseMaxG: null,
       secondaryScheduleText: null,
+      treatmentPlanSteps: [],
       bottleBreakdown: null,
       referenceDeficitG: null,
       referenceDeficitVials20Pct50mL: null,
@@ -191,6 +192,7 @@ export function calculateHypoalbuminemia(
   let primaryDoseMinG: number | null = null;
   let primaryDoseMaxG: number | null = null;
   let secondaryScheduleText: string | null = null;
+  const treatmentPlanSteps: string[] = [];
   let bottleBreakdown: AlbuminBottleBreakdown | null = null;
   let usesHyperoncotic = false;
 
@@ -314,13 +316,77 @@ export function calculateHypoalbuminemia(
       break;
     }
 
+    case 'oncology_isolated_severe': {
+      if (albuminGL >= 25) {
+        verdict = 'not_recommended';
+        verdictLabel = 'CHƯA ĐỦ NGƯỠNG CHỈ ĐỊNH (Albumin ≥ 25 g/L)';
+        regimenTitle =
+          'Albumin hiện tại ≥ 25 g/L — Không có chỉ định truyền Albumin TM';
+        regimenDetail = `Albumin hiện tại (${formatViNumber(albuminGL, 1)} g/L) đã đạt ≥ 25 g/L. Chỉ định bù Albumin đơn thuần theo Công thức 2 ở bệnh nhân Ung thư chỉ áp dụng khi Albumin < 25 g/L. Hiện ưu tiên kiểm soát bệnh nền ung thư và can thiệp dinh dưỡng tích cực.`;
+        secondaryScheduleText = `Mục tiêu dinh dưỡng tích cực theo cân nặng (${formatViNumber(weightKg, 1)} kg): Đạm ${nutritionProteinMinG}–${nutritionProteinMaxG} g/ngày (1,2–1,5 g/kg/ngày) · Năng lượng ${nutritionKcalMin}–${nutritionKcalMax} kcal/ngày (25–30 kcal/kg/ngày).`;
+      } else {
+        verdict = 'indicated';
+        verdictLabel =
+          'CÓ CHỈ ĐỊNH TRUYỀN ALBUMIN (BN Ung thư · Albumin < 25 g/L — Công thức 2)';
+        preferredPreparation = 'Albumin 20% hoặc 25%';
+        usesHyperoncotic = true;
+        primaryDoseMinG = referenceDeficitG;
+        primaryDoseMaxG = referenceDeficitG;
+
+        const rounded20Pct50 = Math.max(1, Math.round(referenceDeficitG / 10));
+        const rounded20Pct100 = Math.max(1, Math.round(referenceDeficitG / 20));
+
+        let practicalPlanText: string;
+        if (referenceDeficitG < 10) {
+          practicalPlanText = `Tổng liều thiếu hụt ${formatViNumber(referenceDeficitG, 1)} g (< 10 g): nếu quyết định truyền, dùng 1 chai Albumin 20% 50 mL (10 g) trong 1 ngày — hoặc ưu tiên tối ưu dinh dưỡng nếu không có phù / triệu chứng lâm sàng.`;
+        } else if (referenceDeficitG <= 20) {
+          practicalPlanText = isOverloadRisk
+            ? `Tổng thiếu hụt ${formatViNumber(referenceDeficitG, 1)} g (làm tròn: ${rounded20Pct50} chai 20% 50 mL = ${rounded20Pct50 * 10} g) → Chia truyền trong 1–2 ngày (tối đa 10 g/ngày = 1 chai 50 mL/ngày do nguy cơ TACO).`
+            : `Tổng thiếu hụt ${formatViNumber(referenceDeficitG, 1)} g → Truyền trong 1 ngày: ${rounded20Pct50} chai Albumin 20% 50 mL (${rounded20Pct50 * 10} g)${referenceDeficitG >= 15 ? ' hoặc 1 chai Albumin 20% 100 mL (20 g)' : ''}.`;
+        } else if (referenceDeficitG <= 40) {
+          const splitNote = isOverloadRisk
+            ? '2–3 ngày (tối đa 10–20 g/ngày do nguy cơ suy tim / TACO)'
+            : '1–2 ngày (mỗi ngày 20 g = 1 chai 20% 100 mL hoặc 2 chai 20% 50 mL)';
+          practicalPlanText = `Tổng thiếu hụt ${formatViNumber(referenceDeficitG, 1)} g (làm tròn thực hành: ${rounded20Pct50} chai 20% 50 mL = ${rounded20Pct50 * 10} g, hoặc ${rounded20Pct100} chai 20% 100 mL = ${rounded20Pct100 * 20} g) → Chia truyền trong ${splitNote}.`;
+        } else {
+          const daysLow = isOverloadRisk
+            ? Math.max(3, Math.ceil(referenceDeficitG / 20))
+            : Math.max(2, Math.ceil(referenceDeficitG / 40));
+          const daysHigh = isOverloadRisk
+            ? Math.max(daysLow + 1, Math.ceil(referenceDeficitG / 10))
+            : Math.max(daysLow + 1, Math.ceil(referenceDeficitG / 20));
+          practicalPlanText = `Tổng thiếu hụt ${formatViNumber(referenceDeficitG, 1)} g (làm tròn thực hành: ${rounded20Pct100} chai 20% 100 mL = ${rounded20Pct100 * 20} g, hoặc ${rounded20Pct50} chai 20% 50 mL = ${rounded20Pct50 * 10} g) → Chia truyền chậm trong ${daysLow}–${daysHigh} ngày (${isOverloadRisk ? 'tối đa 10–20 g/ngày do nguy cơ suy tim / TACO' : `20–40 g/ngày = 1–2 chai 20% 100 mL/ngày; không vượt trần ${maxDailyDoseG} g/ngày`}).`;
+        }
+
+        regimenTitle = `Tổng liều thiếu hụt (Công thức 2, đích 25 g/L): ${formatViNumber(referenceDeficitG, 1)} g`;
+        regimenDetail = `Tính theo Công thức 2 (Dược lâm sàng VN): ((25 − ${formatViNumber(albuminGL, 1)}) × ${formatViNumber(weightKg, 1)} × 0,8) / 10 = ${formatViNumber(referenceDeficitG, 1)} g (trần an toàn ngày ≤ ${maxDailyDoseG} g). Truyền Albumin 20%–25% chia liều hợp lý, bắt buộc phối hợp dinh dưỡng ung thư và kiểm soát bệnh nền.`;
+        bottleBreakdown = buildBottleBreakdown(
+          `Thiếu hụt ${formatViNumber(referenceDeficitG, 1)} g`,
+          referenceDeficitG,
+          referenceDeficitG
+        );
+        safeInfusionRateText = isOverloadRisk
+          ? 'Nguy cơ quá tải / suy tim → Truyền rất chậm ≤ 1 mL/phút (2–4 giờ / chai 20%–25%), chia tối đa 10–20 g/ngày và theo dõi sát SpO₂, nhịp thở, ran ẩm đáy phổi.'
+          : '1–2 mL/phút (60–120 mL/giờ: chai 20% 50 mL trong 30–60 phút; chai 20% 100 mL trong 1–2 giờ; ưu tiên truyền chậm 2–4 giờ với Albumin 25%, người cao tuổi hoặc suy kiệt nặng).';
+        secondaryScheduleText = practicalPlanText;
+
+        treatmentPlanSteps.push(
+          `1. Chia liều & đường truyền: ${practicalPlanText} Truyền trực tiếp từ chai Albumin hoặc qua dây NaCl 0,9% / Glucose 5% (tuyệt đối không pha nước cất pha tiêm).`,
+          `2. Tốc độ & theo dõi an toàn: ${isOverloadRisk ? 'Bắt buộc truyền chậm ≤ 1 mL/phút (2–4 giờ/chai).' : 'Truyền 1–2 mL/phút (chậm 2–4 giờ nếu người cao tuổi / Albumin 25%).'} Theo dõi sát phản vệ, sốt, rét run 15–30 phút đầu và nghe ran phổi, SpO₂ phòng phù phổi cấp (TACO).`,
+          '3. Xét nghiệm & đánh giá lại: Định lượng lại Albumin máu sau khi hoàn tất đợt truyền (24–48 giờ) cùng đánh giá phù / huyết động; ngừng truyền khi Albumin đạt ≥ 25 g/L (không kê lặp lại tự động).',
+          `4. Dinh dưỡng ung thư & rà soát thuốc song song: Đạm ${nutritionProteinMinG}–${nutritionProteinMaxG} g/ngày (1,2–1,5 g/kg) · Năng lượng ${nutritionKcalMin}–${nutritionKcalMax} kcal/ngày (25–30 kcal/kg); hiệu chỉnh Canxi theo Albumin và theo dõi độc tính thuốc gắn protein cao (Phenytoin, Warfarin, Cisplatin, Taxanes, TKI).`
+        );
+      }
+      break;
+    }
+
     case 'isolated_malnutrition_cancer':
     default: {
       verdict = 'not_recommended';
       verdictLabel = 'KHÔNG KHUYẾN CÁO TRUYỀN ALBUMIN TM (ICTMG 2024)';
       regimenTitle = 'Điều trị bệnh nền + Dinh dưỡng tích cực (KHÔNG truyền Albumin đơn thuần)';
       regimenDetail =
-        'Theo khuyến cáo ICTMG 2024 (CHEST 2024): không truyền Albumin chỉ để nâng chỉ số Albumin máu (> 25–30 g/L), suy dinh dưỡng, suy kiệt ung thư hay cổ trướng ác tính không tăng áp lực tĩnh mạch cửa — không giảm tử vong, không cải thiện dinh dưỡng mà làm tăng chi phí & nguy cơ quá tải tuần hoàn.';
+        'Theo khuyến cáo ICTMG 2024 (CHEST 2024): không truyền Albumin đơn thuần khi Albumin ≥ 25 g/L, suy dinh dưỡng thuần túy hay cổ trướng ác tính không tăng áp lực tĩnh mạch cửa — không giảm tử vong mà làm tăng chi phí & nguy cơ quá tải tuần hoàn. (Nếu là BN Ung thư có Albumin < 25 g/L cần bù theo thực hành lâm sàng, hãy chọn mục "Hạ Albumin đơn thuần ở BN Ung thư (< 25 g/L)").';
       secondaryScheduleText = `Mục tiêu dinh dưỡng tích cực theo cân nặng (${formatViNumber(weightKg, 1)} kg): Đạm ${nutritionProteinMinG}–${nutritionProteinMaxG} g/ngày (1,2–1,5 g/kg/ngày) · Năng lượng ${nutritionKcalMin}–${nutritionKcalMax} kcal/ngày (25–30 kcal/kg/ngày).`;
       break;
     }
@@ -425,6 +491,7 @@ export function calculateHypoalbuminemia(
     primaryDoseMinG,
     primaryDoseMaxG,
     secondaryScheduleText,
+    treatmentPlanSteps,
     bottleBreakdown,
     referenceDeficitG,
     referenceDeficitVials20Pct50mL,
@@ -464,12 +531,21 @@ export function buildHypoalbuminemiaSummaryText(
     );
   }
   if (result.secondaryScheduleText) {
-    lines.push(`• Tiếp theo / Duy trì: ${result.secondaryScheduleText}`);
+    lines.push(`• Kế hoạch chia liều / Duy trì: ${result.secondaryScheduleText}`);
+  }
+  if (result.treatmentPlanSteps.length > 0) {
+    lines.push('• Kế hoạch điều trị đầy đủ:');
+    result.treatmentPlanSteps.forEach((step) => {
+      lines.push(`  - ${step}`);
+    });
   }
   if (result.safeInfusionRateText) {
     lines.push(`• Tốc độ truyền an toàn: ${result.safeInfusionRateText}`);
   }
-  if (form.isOncologyPatient) {
+  if (
+    form.isOncologyPatient ||
+    form.clinicalContext === 'oncology_isolated_severe'
+  ) {
     lines.push(
       `• Lưu ý Ung thư: Mục tiêu dinh dưỡng ${result.nutritionProteinMinG}–${result.nutritionProteinMaxG} g đạm/ngày & ${result.nutritionKcalMin}–${result.nutritionKcalMax} kcal/ngày; cảnh giác độc tính thuốc gắn protein cao (Phenytoin, Warfarin, Cisplatin, Taxanes, TKI).`
     );

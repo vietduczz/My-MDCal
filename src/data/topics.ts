@@ -188,7 +188,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     shortTitle: 'Hạ Albumin',
     specialty: 'Hồi sức',
     summary:
-      'Thẩm định chỉ định truyền Albumin TM (ICTMG 2024), liều xơ gan (SBP, HRS, chọc báng), Sepsis, quy đổi chai 5%/20%/25% & TACO.',
+      'Thẩm định chỉ định truyền Albumin TM (ICTMG 2024), liều xơ gan (SBP, HRS, chọc báng), bù BN Ung thư < 25 g/L (Công thức 2), quy đổi chai 5%/20%/25% & TACO.',
     keywords: [
       'ha albumin',
       'hypoalbuminemia',
@@ -205,6 +205,8 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
       'than hu',
       'suy kiet',
       'cachexia',
+      'ung thu',
+      'cong thuc 2',
       'phenytoin',
       'warfarin',
       'hoi suc',

@@ -142,6 +142,85 @@ describe('Hypoalbuminemia Clinical Calculation Engine (ICTMG 2024)', () => {
     expect(calculateReferenceAlbuminDeficitG(15, 50)).toBe(40);
   });
 
+  it('indicates IV Albumin for isolated Oncology hypoalbuminemia < 25 g/L using Formula 2 with full treatment plan', () => {
+    // 18 g/L, 60 kg -> ((25 - 18) * 60 * 0.8) / 10 = 33.6 g
+    const res = calculateHypoalbuminemia({
+      ...INITIAL_HYPOALBUMINEMIA_FORM,
+      albuminInput: '18',
+      albuminUnit: 'g/L',
+      weightKg: '60',
+      clinicalContext: 'oncology_isolated_severe',
+      isOncologyPatient: true,
+    });
+    expect(res.isReady).toBe(true);
+    expect(res.verdict).toBe('indicated');
+    expect(res.primaryDoseMinG).toBeCloseTo(33.6, 2);
+    expect(res.primaryDoseMaxG).toBeCloseTo(33.6, 2);
+    expect(res.preferredPreparation).toBe('Albumin 20% hoặc 25%');
+    expect(res.bottleBreakdown?.vials20Pct100mL).toBe('~1,7 chai');
+    expect(res.bottleBreakdown?.vials20Pct50mL).toBe('~3,4 chai');
+    expect(res.treatmentPlanSteps.length).toBe(4);
+    expect(res.secondaryScheduleText).toContain('33,6 g');
+    expect(res.alerts.map((a) => a.id)).toEqual(
+      expect.arrayContaining([
+        'taco_pulmonary_edema',
+        'no_sterile_water_dilution',
+        'protein_bound_drug_toxicity',
+        'max_dose_and_anaphylaxis',
+      ])
+    );
+
+    const summary = buildHypoalbuminemiaSummaryText(
+      {
+        ...INITIAL_HYPOALBUMINEMIA_FORM,
+        albuminInput: '18',
+        albuminUnit: 'g/L',
+        weightKg: '60',
+        clinicalContext: 'oncology_isolated_severe',
+        isOncologyPatient: true,
+      },
+      res
+    );
+    expect(summary).toContain('33,6 g');
+    expect(summary).toContain('Kế hoạch điều trị đầy đủ');
+    expect(summary).toContain('Lưu ý Ung thư');
+  });
+
+  it('blocks oncology_isolated_severe when Albumin >= 25 g/L and enforces slow TACO split when overload toggled', () => {
+    const tooHigh = calculateHypoalbuminemia({
+      ...INITIAL_HYPOALBUMINEMIA_FORM,
+      albuminInput: '25',
+      albuminUnit: 'g/L',
+      weightKg: '60',
+      clinicalContext: 'oncology_isolated_severe',
+      isOncologyPatient: true,
+    });
+    expect(tooHigh.verdict).toBe('not_recommended');
+    expect(tooHigh.bottleBreakdown).toBeNull();
+    expect(tooHigh.treatmentPlanSteps.length).toBe(0);
+    expect(
+      tooHigh.alerts.some((a) => a.id === 'stewardship_not_indicated')
+    ).toBe(true);
+
+    // 15 g/L, 60 kg -> 48 g + Heart Failure -> TACO critical + <= 1 mL/min + cautious 10-20 g/day split
+    const overloadRes = calculateHypoalbuminemia({
+      ...INITIAL_HYPOALBUMINEMIA_FORM,
+      albuminInput: '1,5',
+      albuminUnit: 'g/dL', // 15 g/L
+      weightKg: '60',
+      clinicalContext: 'oncology_isolated_severe',
+      heartFailureOrOverload: true,
+      isOncologyPatient: true,
+    });
+    expect(overloadRes.verdict).toBe('indicated');
+    expect(overloadRes.primaryDoseMinG).toBeCloseTo(48, 2);
+    expect(overloadRes.safeInfusionRateText).toContain('≤ 1 mL/phút');
+    expect(overloadRes.secondaryScheduleText).toContain('10–20 g/ngày');
+    expect(
+      overloadRes.alerts.find((a) => a.id === 'taco_pulmonary_edema')?.severity
+    ).toBe('critical');
+  });
+
   it('builds copy-ready Vietnamese clinical summary text cleanly', () => {
     const res = calculateHypoalbuminemia(SAMPLE_HYPOALBUMINEMIA_FORM);
     const text = buildHypoalbuminemiaSummaryText(SAMPLE_HYPOALBUMINEMIA_FORM, res);

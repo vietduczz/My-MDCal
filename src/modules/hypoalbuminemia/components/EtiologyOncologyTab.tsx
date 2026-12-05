@@ -167,10 +167,10 @@ export function EtiologyOncologyTab() {
         <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 text-xs leading-relaxed text-slate-800 dark:text-slate-200">
           <div className="rounded-xl border border-purple-200 bg-white/90 p-3.5 dark:border-purple-900/60 dark:bg-slate-900/75">
             <strong className="text-purple-900 dark:text-purple-300">
-              Suy kiệt ung thư (Cancer Cachexia):
+              Suy kiệt ung thư &amp; Chỉ định bù khi Albumin &lt; 25 g/L:
             </strong>
             <p className="num-tabular mt-1.5">
-              Truyền Albumin <strong>không</strong> làm tăng khối cơ hay cải thiện tiên lượng. Trọng tâm là kiểm soát u + can thiệp dinh dưỡng sớm: <strong>đạm 1,2–1,5 g/kg/ngày</strong>, <strong>năng lượng 25–30 kcal/kg/ngày</strong>.
+              Truyền Albumin không thay thế được dinh dưỡng. Trọng tâm nền tảng là kiểm soát u + can thiệp dinh dưỡng sớm: <strong>đạm 1,2–1,5 g/kg/ngày</strong>, <strong>năng lượng 25–30 kcal/kg/ngày</strong>. Trong thực hành lâm sàng tại VN, khi <strong>Albumin máu &lt; 25 g/L</strong> ở BN Ung thư, có thể chỉ định truyền bù theo <strong>Công thức 2</strong> (đích 25 g/L) chia liều hợp lý và đánh giá lại sau 24–48 giờ.
             </p>
           </div>
           <div className="rounded-xl border border-purple-200 bg-white/90 p-3.5 dark:border-purple-900/60 dark:bg-slate-900/75">

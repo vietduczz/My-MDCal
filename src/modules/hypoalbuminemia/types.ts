@@ -6,6 +6,7 @@ export type AlbuminClinicalContext =
   | 'cirrhosis_hrs'
   | 'septic_shock'
   | 'nephrotic_refractory'
+  | 'oncology_isolated_severe'
   | 'isolated_malnutrition_cancer';
 
 export type HypoalbuminemiaSeverity =
@@ -86,6 +87,7 @@ export interface HypoalbuminemiaCalculationResult {
   primaryDoseMinG: number | null;
   primaryDoseMaxG: number | null;
   secondaryScheduleText: string | null; // e.g., Day 3 SBP or Maintenance HRS
+  treatmentPlanSteps: string[]; // Detailed step-by-step bedside plan (e.g., Formula 2 multi-day infusion & monitoring)
   bottleBreakdown: AlbuminBottleBreakdown | null;
 
   // Formula 2: VN clinical pharmacy reference deficit (target 25 g/L)
