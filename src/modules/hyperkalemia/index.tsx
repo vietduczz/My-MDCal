@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Calculator,
   HeartPulse,
-  ShieldAlert,
   Stethoscope,
 } from 'lucide-react';
 import { formatViNumber } from '../../utils/format';
@@ -71,46 +70,56 @@ export function HyperkalemiaModule() {
 
   return (
     <div className="space-y-4 pb-16 lg:pb-6">
-      {/* ALERT 1 — AUTO-LOCKING TOP RED EMERGENCY BANNER (When ECG change OR K+ >= 6.5 OR hemodynamic instability) */}
-      {calculationResult.isEmergencyBannerActive && (
-        <div
-          role="alert"
-          className="rounded-2xl border-2 border-red-600 bg-red-600 p-4 text-white shadow-lg shadow-red-600/20 dark:border-red-500 dark:bg-red-950 dark:text-red-50"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                <AlertOctagon className="h-5 w-5 text-white dark:text-red-400" />
-              </div>
-              <div>
+      {/* ALERT 1 — ALWAYS-VISIBLE RED EMERGENCY BANNER (Auto-tailors when ECG / K+ >= 6.5 / Hemodynamic instability is entered) */}
+      <div
+        role="alert"
+        className={`rounded-2xl border-2 p-4 text-white shadow-lg transition ${
+          calculationResult.isEmergencyBannerActive
+            ? 'border-red-600 bg-red-600 shadow-red-600/25 ring-2 ring-red-400/50 dark:border-red-500 dark:bg-red-950 dark:text-red-50'
+            : 'border-red-600 bg-red-600 shadow-red-600/15 dark:border-red-600 dark:bg-red-950/90 dark:text-red-50'
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <AlertOctagon className="h-5 w-5 text-white dark:text-red-400" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
                 <p className="text-xs font-extrabold tracking-wider text-red-100 uppercase dark:text-red-300">
                   CẤP CỨU NGỪNG TIM / ECG NẶNG (ALERT 1) — MẮC MONITOR ECG LIÊN TỤC NGAY
                 </p>
-                <p className="num-tabular mt-1 text-sm font-extrabold sm:text-base">
-                  1. Tiêm Calci (1–3 phút) → 2. Insulin + Glucose + Khí dung Salbutamol → 3. Thải K⁺ / Hội chẩn lọc máu
-                </p>
-                <p className="num-tabular mt-1 text-xs leading-relaxed text-red-50/95 dark:text-red-200">
-                  {form.hemodynamicInstability
-                    ? 'Huyết động không ổn định / Ngừng tim → Ưu tiên Calcium Chloride 10% (5–10 mL TM chậm 2–3 phút).'
-                    : calculationResult.currentK !== null
-                      ? `K⁺ = ${formatViNumber(calculationResult.currentK, 1)} mmol/L · Ưu tiên Calcium Gluconate 10% (10 mL TM chậm 3–5 phút; lặp sau 5–10 phút nếu ECG chưa cải thiện).`
-                      : 'Ưu tiên tiêm Calci bảo vệ màng cơ tim ngay trước khi thực hiện các biện pháp hạ K⁺.'}
-                </p>
+                {calculationResult.isEmergencyBannerActive && (
+                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-white uppercase">
+                    Đang kích hoạt theo ca bệnh
+                  </span>
+                )}
               </div>
+              <p className="num-tabular mt-1 text-sm font-extrabold sm:text-base">
+                1. Tiêm Calci (1–3 phút) → 2. Insulin + Glucose + Khí dung Salbutamol → 3. Thải K⁺ / Hội chẩn lọc máu
+              </p>
+              <p className="num-tabular mt-1 text-xs leading-relaxed text-red-50/95 dark:text-red-200">
+                {form.hemodynamicInstability
+                  ? 'Huyết động không ổn định / Ngừng tim → Ưu tiên Calcium Chloride 10% (5–10 mL TM chậm 2–3 phút).'
+                  : calculationResult.isEmergencyBannerActive &&
+                      calculationResult.currentK !== null
+                    ? `K⁺ = ${formatViNumber(calculationResult.currentK, 1)} mmol/L · Ưu tiên Calcium Gluconate 10% (10 mL TM chậm 3–5 phút; lặp sau 5–10 phút nếu ECG chưa cải thiện).`
+                    : 'Chỉ định khi có biến đổi ECG hoặc K⁺ ≥ 6,5 mmol/L: Ưu tiên Calcium Gluconate 10% (10 mL TM chậm 3–5 phút) nếu huyết động ổn định — hoặc Calcium Chloride 10% (5–10 mL TM chậm 2–3 phút) nếu ngừng tim / tụt HA.'}
+              </p>
             </div>
-
-            {activeTab !== 'pillars' && (
-              <button
-                type="button"
-                onClick={() => setActiveTab('pillars')}
-                className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-red-700 shadow-xs transition hover:bg-red-50 dark:bg-red-600 dark:text-white dark:hover:bg-red-500"
-              >
-                Phác đồ 3 trụ cột <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            )}
           </div>
+
+          {activeTab !== 'pillars' && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('pillars')}
+              className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-extrabold text-red-700 shadow-xs transition hover:bg-red-50 dark:bg-red-600 dark:text-white dark:hover:bg-red-500"
+            >
+              Phác đồ 3 trụ cột <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
-      )}
+      </div>
 
       {/* TOPIC HEADER */}
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -130,13 +139,6 @@ export function HyperkalemiaModule() {
             </span>
           </h1>
         </div>
-
-        {!calculationResult.isEmergencyBannerActive && (
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
-            <ShieldAlert className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Ưu tiên số 1: Đánh giá ECG 12 chuyển đạo ngay</span>
-          </div>
-        )}
       </header>
 
       {/* 4-TAB CLINICAL NAVIGATION BAR */}
