@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import type { ClinicalTopic } from '../types/topic';
 
 const HyponatremiaModule = lazy(() => import('../modules/hyponatremia'));
+const HypernatremiaModule = lazy(() => import('../modules/hypernatremia'));
 const HypokalemiaModule = lazy(() => import('../modules/hypokalemia'));
 const HyperkalemiaModule = lazy(() => import('../modules/hyperkalemia'));
 
@@ -44,6 +45,38 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     status: 'active',
     iconName: 'droplets',
     component: HyponatremiaModule,
+  },
+  {
+    id: 'hypernatremia',
+    title: 'Tăng Natri máu',
+    englishTitle: 'Hypernatremia',
+    shortTitle: 'Tăng Na⁺ máu',
+    specialty: 'Điện giải',
+    summary:
+      'Tự đề xuất dịch truyền & thời gian giảm Na⁺ an toàn, nước tự do thiếu (BYT), Adrogué–Madias, cH₂Oe và đái tháo nhạt.',
+    keywords: [
+      'tang natri',
+      'hypernatremia',
+      'na',
+      'natri',
+      'nuoc tu do thieu',
+      'free water deficit',
+      'nacl 0.45',
+      'd5w',
+      'glucose 5%',
+      'adrogue madias',
+      'dai thao nhat',
+      'avp-d',
+      'avp-r',
+      'ddavp',
+      'ch2oe',
+      'phu nao hoi ung',
+      'dien giai',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'flask',
+    component: HypernatremiaModule,
   },
   {
     id: 'hypokalemia',
