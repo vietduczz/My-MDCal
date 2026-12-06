@@ -7,6 +7,7 @@ import {
   HeartPulse,
   Menu,
   PlusCircle,
+  Ribbon,
   Search,
   Stethoscope,
   X,
@@ -44,6 +45,8 @@ function TopicIcon({
       return <HeartPulse className={className} />;
     case 'flask':
       return <FlaskConical className={className} />;
+    case 'ribbon':
+      return <Ribbon className={className} />;
     case 'stethoscope':
     default:
       return <Stethoscope className={className} />;
@@ -66,6 +69,8 @@ function getTopicIconBadgeClasses(
         return 'bg-emerald-600 text-white shadow-xs dark:bg-emerald-400 dark:text-slate-950';
       case 'stethoscope':
         return 'bg-purple-600 text-white shadow-xs dark:bg-purple-400 dark:text-slate-950';
+      case 'ribbon':
+        return 'bg-teal-600 text-white shadow-xs dark:bg-teal-400 dark:text-slate-950';
       case 'droplets':
       default:
         return 'bg-sky-600 text-white shadow-xs dark:bg-sky-400 dark:text-slate-950';
@@ -83,6 +88,8 @@ function getTopicIconBadgeClasses(
       return 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200/80 group-hover:bg-emerald-200/80 dark:bg-emerald-400/20 dark:text-emerald-200 dark:ring-emerald-300/25';
     case 'stethoscope':
       return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200/80 group-hover:bg-purple-200/80 dark:bg-purple-400/20 dark:text-purple-200 dark:ring-purple-300/25';
+    case 'ribbon':
+      return 'bg-teal-100 text-teal-700 ring-1 ring-teal-200/80 group-hover:bg-teal-200/80 dark:bg-teal-400/20 dark:text-teal-200 dark:ring-teal-300/25';
     case 'droplets':
     default:
       return 'bg-sky-100 text-sky-700 ring-1 ring-sky-200/80 group-hover:bg-sky-200/80 dark:bg-sky-400/20 dark:text-sky-200 dark:ring-sky-300/25';

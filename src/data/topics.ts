@@ -7,6 +7,7 @@ const HypokalemiaModule = lazy(() => import('../modules/hypokalemia'));
 const HyperkalemiaModule = lazy(() => import('../modules/hyperkalemia'));
 const HypercalcemiaModule = lazy(() => import('../modules/hypercalcemia'));
 const HypoalbuminemiaModule = lazy(() => import('../modules/hypoalbuminemia'));
+const CancerVteModule = lazy(() => import('../modules/cancer-vte'));
 
 /**
  * DANH MỤC CHỦ ĐỀ NỘI KHOA LÂM SÀNG (Modular Topic Registry)
@@ -215,6 +216,58 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     status: 'active',
     iconName: 'stethoscope',
     component: HypoalbuminemiaModule,
+  },
+  {
+    id: 'cancer-vte',
+    title: 'Huyết khối TM Ung thư',
+    englishTitle: 'Cancer-Associated VTE (CAT)',
+    shortTitle: 'VTE Ung thư',
+    specialty: 'Ung bướu',
+    summary:
+      'Điều trị & dự phòng VTE ở BN ung thư (NCCN 1.2026), chọn DOAC/LMWH/UFH, quy tắc PLT 50/25, 5 thang điểm (Khorana, Padua, IMPROVE, sPESI, 4T) & hóa giải chảy máu.',
+    keywords: [
+      'huyet khoi',
+      'huyet khoi tinh mach',
+      'vte',
+      'cat',
+      'dvt',
+      'pe',
+      'thuyen tac phoi',
+      'chong dong',
+      'enoxaparin',
+      'lovenox',
+      'lmwh',
+      'ufh',
+      'heparin',
+      'apixaban',
+      'eliquis',
+      'rivaroxaban',
+      'xarelto',
+      'doac',
+      'warfarin',
+      'sintrom',
+      'khorana',
+      'padua',
+      'improve',
+      'spesi',
+      '4t',
+      'hit',
+      'protamine',
+      'pcc',
+      'idarucizumab',
+      'rt-pa',
+      'alteplase',
+      'ivc',
+      'crt',
+      'catheter',
+      'tieu cau',
+      'ung thu',
+      'nccn',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'ribbon',
+    component: CancerVteModule,
   },
 ];
 
