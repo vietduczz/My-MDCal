@@ -25,16 +25,16 @@ interface TabDef {
 
 const TABS: TabDef[] = [
   {
-    id: 'calculator',
-    label: 'Chọn Thuốc & Tính Liều',
-    mobileLabel: 'Chọn thuốc',
-    icon: Calculator,
-  },
-  {
     id: 'scores',
     label: '5 Thang Điểm (Khorana · 4T)',
     mobileLabel: 'Thang điểm',
     icon: ClipboardList,
+  },
+  {
+    id: 'calculator',
+    label: 'Chọn Thuốc & Tính Liều',
+    mobileLabel: 'Chọn thuốc',
+    icon: Calculator,
   },
   {
     id: 'reversal',
@@ -51,7 +51,7 @@ const TABS: TabDef[] = [
 ];
 
 export function CancerVteModule() {
-  const [activeTab, setActiveTab] = useState<CancerVteTabId>('calculator');
+  const [activeTab, setActiveTab] = useState<CancerVteTabId>('scores');
   const [form, setForm] = useState<CancerVteFormState>(INITIAL_CANCER_VTE_FORM);
 
   const calculationResult = useMemo(() => calculateCancerVte(form), [form]);
@@ -229,7 +229,11 @@ export function CancerVteModule() {
           />
         )}
         {activeTab === 'scores' && (
-          <ScoresTab form={form} result={calculationResult} />
+          <ScoresTab
+            form={form}
+            result={calculationResult}
+            onNavigateTab={setActiveTab}
+          />
         )}
         {activeTab === 'reversal' && (
           <ReversalPeriopTab weightKgInput={form.weightKg} />

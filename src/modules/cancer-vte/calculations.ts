@@ -815,7 +815,7 @@ export function calculateCancerVte(
         ? 'CẤP CỨU NGHI NGỜ HIT — NGỪNG MỌI NGUỒN HEPARIN NGAY (ALERT 5)'
         : 'Theo dõi tiểu cầu sàng lọc HIT & Quy tắc rút lưới lọc IVC (ALERT 5)',
       message: isHeparinBlocked
-        ? 'Ngừng ngay UFH/LMWH (kể cả tráng catheter), tính điểm 4T (Tab 2) & gửi PF4-ELISA. CẤM dùng Warfarin khi tiểu cầu chưa hồi phục ≥ 150 G/L!'
+        ? 'Ngừng ngay UFH/LMWH (kể cả tráng catheter), tính điểm 4T (Tab Thang điểm) & gửi PF4-ELISA. CẤM dùng Warfarin khi tiểu cầu chưa hồi phục ≥ 150 G/L!'
         : 'Khi dùng UFH/LMWH: kiểm tra tiểu cầu mỗi 2–3 ngày trong 14 ngày đầu; nếu nghi HIT (4T ≥ 4) → ngừng mọi Heparin ngay.',
       detail: ivcFilterConsidered
         ? 'Nếu đặt Lưới lọc IVC tạm thời: bắt buộc ghi lịch đánh giá RÚT lưới lọc ngay khi hết chống chỉ định chống đông.'

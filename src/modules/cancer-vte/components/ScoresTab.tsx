@@ -3,6 +3,8 @@ import {
   Activity,
   AlertOctagon,
   AlertTriangle,
+  ArrowRight,
+  Calculator,
   CheckCircle2,
   ClipboardList,
   HeartPulse,
@@ -17,6 +19,7 @@ import {
   calculatePadua,
   calculateSpesiRisk,
 } from '../calculations';
+import type { CancerVteTabId } from './CalculatorTab';
 import type {
   CancerVteCalculationResult,
   CancerVteFormState,
@@ -32,9 +35,10 @@ type ScoreSubTab = 'khorana' | 'padua_improve' | 'spesi' | 'four_t';
 interface ScoresTabProps {
   form: CancerVteFormState;
   result: CancerVteCalculationResult;
+  onNavigateTab: (tab: CancerVteTabId) => void;
 }
 
-export function ScoresTab({ form, result }: ScoresTabProps) {
+export function ScoresTab({ form, result, onNavigateTab }: ScoresTabProps) {
   const [activeScore, setActiveScore] = useState<ScoreSubTab>(
     form.suspectedHit ? 'four_t' : 'khorana'
   );
@@ -704,10 +708,21 @@ export function ScoresTab({ form, result }: ScoresTabProps) {
           ))}
         </div>
 
-        <p className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-          <Info className="h-3.5 w-3.5 shrink-0" />
-          Các thông số Cân nặng/BMI, CrCl, PLT, Vị trí u và Gan bạn đã nhập ở Tab 1 đã được tự động đồng bộ sẵn vào các thang điểm trên.
-        </p>
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <Info className="h-3.5 w-3.5 shrink-0" />
+            Các thông số Cân nặng/BMI, CrCl, PLT, Vị trí u và Gan bạn nhập ở tab Chọn Thuốc &amp; Tính Liều sẽ tự động đồng bộ vào các thang điểm trên.
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('calculator')}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+          >
+            <Calculator className="h-3.5 w-3.5" />
+            Tiếp theo: Chọn Thuốc &amp; Tính Liều
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </section>
     </div>
   );
