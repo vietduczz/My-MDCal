@@ -21,6 +21,12 @@ import { formatViNumber, normalizeSearchText } from '../../../utils/format';
 import { buildAntibioticsSummaryText } from '../calculations';
 import { DIAGNOSES_15 } from '../data/diagnoses15';
 import { ANTIBIOTIC_DRUGS_24, DRUG_BY_ID } from '../data/drugs24';
+import {
+  getDrugGroupChipClass,
+  getDrugGroupLeftBorder,
+  renderRenalCellText,
+  splitClinicalLines,
+} from '../utils/uiHelpers';
 import type {
   AntibioticId,
   AntibioticsCalculationResult,
@@ -167,9 +173,9 @@ export function CalculatorTab({
               <button
                 type="button"
                 onClick={() => onNavigateTab('scores_diseases')}
-                className="text-[11px] font-bold text-teal-700 hover:underline dark:text-teal-400"
+                className="text-xs font-bold text-teal-700 hover:underline dark:text-teal-300"
               >
-                Tính CURB-65 / MASCC →
+                Tính MASCC &amp; 15 Bệnh →
               </button>
             </div>
 
@@ -776,71 +782,156 @@ export function CalculatorTab({
             </div>
           </div>
         ) : (
-          <div className="space-y-3.5">
-            {/* HERO CARD 1: PATIENT CrCl, WEIGHT SELECTION & EMPIRIC REGIMEN */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-[#111827]">
-              {/* CrCl & Weight Hero Bar */}
-              <div className="num-tabular grid grid-cols-2 gap-2 rounded-xl border border-teal-200 bg-teal-50/60 p-3 dark:border-teal-900/70 dark:bg-teal-950/30">
-                <div>
-                  <span className="block text-[10px] font-extrabold text-teal-800 uppercase dark:text-teal-300">
-                    CrCl (Cockcroft–Gault)
-                  </span>
-                  <strong className="mt-0.5 block text-lg font-extrabold text-slate-900 dark:text-slate-50">
-                    {formatViNumber(result.crCl ?? 0, 1)}{' '}
-                    <span className="text-xs font-semibold text-slate-500">
-                      mL/phút
-                    </span>
-                  </strong>
-                  {form.onHemodialysis && (
-                    <span className="inline-block rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                      Đang lọc máu HD
-                    </span>
-                  )}
-                </div>
-                <div className="border-l border-teal-200/80 pl-2.5 text-[11px] dark:border-teal-900">
-                  <span className="block font-bold text-teal-900 dark:text-teal-200">
-                    Dùng {result.weightInfo!.dosingWeightType}:{' '}
-                    <strong>{formatViNumber(result.weightInfo!.dosingWeightKg, 1)} kg</strong>
-                  </span>
-                  <span className="block text-slate-600 dark:text-slate-400">
-                    ABW {formatViNumber(result.weightInfo!.abwKg, 1)} · IBW{' '}
-                    {formatViNumber(result.weightInfo!.ibwKg, 1)} kg
-                  </span>
-                  {result.weightInfo!.isObeseForDosing && (
-                    <span className="block font-semibold text-amber-700 dark:text-amber-300">
-                      Béo phì → AdjBW cho CrCl &amp; AG
-                    </span>
-                  )}
-                </div>
-              </div>
+          <div className="space-y-4">
+            {/* LARGE VIVID HERO CrCl CARD (Color-coded by Renal Function) */}
+            {(() => {
+              const crClVal = result.crCl ?? 0;
+              const crClGradient =
+                form.onHemodialysis || crClVal < 10
+                  ? 'from-red-600 via-red-700 to-rose-800 shadow-red-600/25'
+                  : crClVal < 30
+                    ? 'from-orange-600 via-rose-600 to-red-600 shadow-rose-600/25'
+                    : crClVal <= 50
+                      ? 'from-amber-500 via-orange-500 to-orange-600 shadow-amber-500/25'
+                      : 'from-emerald-600 via-teal-600 to-cyan-700 shadow-teal-600/25';
+              const renalStatusLabel = form.onHemodialysis
+                ? 'LỌC MÁU NGẮT QUÃNG (HD) — Cần liều sau HD'
+                : crClVal < 10
+                  ? 'SUY THẬN RẤT NẶNG (< 10 mL/phút)'
+                  : crClVal < 30
+                    ? 'SUY THẬN NẶNG (10–29 mL/phút)'
+                    : crClVal <= 50
+                      ? 'SUY THẬN NHẸ – TRUNG BÌNH (30–50 mL/phút)'
+                      : 'CHỨC NĂNG THẬN BẢO TỒN (> 50 mL/phút)';
 
-              {/* Active Diagnosis Empiric Regimen */}
+              return (
+                <div
+                  className={`num-tabular rounded-2xl bg-gradient-to-br p-5 text-white shadow-lg ${crClGradient}`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span className="block text-[11px] font-extrabold tracking-wider text-white/85 uppercase">
+                        Độ thanh thải Creatinin (CrCl — Cockcroft–Gault)
+                      </span>
+                      <div className="mt-1.5 flex items-baseline gap-2">
+                        <strong className="text-4xl font-black tracking-tight sm:text-5xl">
+                          {formatViNumber(crClVal, 1)}
+                        </strong>
+                        <span className="text-sm font-bold text-white/90">
+                          mL/phút
+                        </span>
+                      </div>
+                    </div>
+                    <span className="rounded-xl bg-black/20 px-2.5 py-1 text-[11px] font-extrabold tracking-wide backdrop-blur-xs">
+                      {renalStatusLabel}
+                    </span>
+                  </div>
+
+                  <div className="mt-3.5 grid grid-cols-3 gap-2 rounded-xl bg-black/15 px-3 py-2 text-xs backdrop-blur-xs">
+                    <div>
+                      <span className="block text-[10px] font-semibold text-white/75 uppercase">
+                        Dùng {result.weightInfo!.dosingWeightType}
+                      </span>
+                      <strong className="text-sm font-extrabold">
+                        {formatViNumber(result.weightInfo!.dosingWeightKg, 1)} kg
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] font-semibold text-white/75 uppercase">
+                        ABW / IBW
+                      </span>
+                      <strong className="text-sm font-extrabold">
+                        {formatViNumber(result.weightInfo!.abwKg, 0)} /{' '}
+                        {formatViNumber(result.weightInfo!.ibwKg, 0)} kg
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] font-semibold text-white/75 uppercase">
+                        SCr quy đổi
+                      </span>
+                      <strong className="text-sm font-extrabold">
+                        {formatViNumber(result.scrMgDl ?? 0, 2)} mg/dL
+                      </strong>
+                    </div>
+                  </div>
+                  {result.weightInfo!.isObeseForDosing && (
+                    <p className="mt-2 text-[11px] font-bold text-amber-100">
+                      • Béo phì (ABW &gt; 1,25×IBW): App tự dùng AdjBW cho CrCl &amp; Aminoglycosid; riêng Vancomycin tính theo ABW.
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* HERO CARD 2: EMPIRIC REGIMEN (SEPARATED LARGER LINES) & ADJUSTED DRUG ORDERS */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-[#111827]">
+              {/* Active Diagnosis Empiric Regimen — Separated Lines & Larger Font */}
               {result.activeDiagnosis && result.activeTier && (
-                <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50/75 p-3 text-xs dark:border-slate-800 dark:bg-slate-900/50">
-                  <span className="block text-[10px] font-extrabold text-teal-700 uppercase dark:text-teal-400">
-                    Phác đồ kinh nghiệm BYT 708 — {result.activeDiagnosis.shortName}
-                  </span>
-                  <p className="mt-1 font-extrabold text-slate-900 dark:text-slate-50">
-                    {result.activeTier.regimenSummary}
-                  </p>
-                  <p className="num-tabular mt-1 text-[11px] leading-relaxed text-slate-700 dark:text-slate-300">
-                    <strong>Liều chuẩn:</strong> {result.activeTier.standardDosing}
-                  </p>
-                  <p className="num-tabular mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                <div className="rounded-xl border-2 border-teal-200 bg-teal-50/45 p-3.5 dark:border-teal-800/80 dark:bg-teal-950/25">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-teal-200/70 pb-2 dark:border-teal-800/70">
+                    <span className="text-xs font-extrabold tracking-wide text-teal-900 uppercase dark:text-teal-300">
+                      Phác đồ gợi ý BYT 708 — {result.activeDiagnosis.shortName}
+                    </span>
+                    <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-bold text-white dark:bg-teal-500 dark:text-slate-950">
+                      {result.activeTier.label}
+                    </span>
+                  </div>
+
+                  {/* Separated Regimen Option Lines (Larger font) */}
+                  <div className="mt-2.5 space-y-2">
+                    <span className="block text-[11px] font-extrabold text-slate-600 uppercase dark:text-slate-300">
+                      Phác đồ ưu tiên:
+                    </span>
+                    {splitClinicalLines(result.activeTier.regimenSummary).map(
+                      (line, idx) => (
+                        <div
+                          key={line}
+                          className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-white px-3 py-2.5 shadow-2xs dark:border-teal-800/70 dark:bg-slate-900/85"
+                        >
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-700 text-[11px] font-extrabold text-white dark:bg-teal-400 dark:text-slate-950">
+                            {idx + 1}
+                          </span>
+                          <p className="text-sm leading-snug font-extrabold text-slate-900 dark:text-slate-50">
+                            {line}
+                          </p>
+                        </div>
+                      )
+                    )}
+                  </div>
+
+                  {/* Separated Standard Dosing Lines (Larger readable font) */}
+                  <div className="mt-3 space-y-1.5">
+                    <span className="block text-[11px] font-extrabold text-slate-600 uppercase dark:text-slate-300">
+                      Liều chuẩn từng thuốc:
+                    </span>
+                    {splitClinicalLines(result.activeTier.standardDosing).map(
+                      (doseLine) => (
+                        <div
+                          key={doseLine}
+                          className="num-tabular flex items-start gap-2 rounded-lg border border-slate-200/80 bg-white/90 px-3 py-2 text-[13px] leading-snug font-semibold text-slate-800 dark:border-slate-800 dark:bg-slate-900/65 dark:text-slate-100"
+                        >
+                          <Pill className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
+                          <span>{doseLine}</span>
+                        </div>
+                      )
+                    )}
+                  </div>
+
+                  <p className="num-tabular mt-2.5 rounded-lg bg-sky-50/90 px-3 py-2 text-xs leading-relaxed font-medium text-sky-950 dark:bg-sky-950/40 dark:text-sky-100">
                     <strong>Thời gian &amp; lưu ý:</strong> {result.activeTier.durationAndNotes}
                   </p>
                   {result.activeTier.outsideListNote && (
-                    <p className="mt-1.5 rounded-lg bg-amber-100/80 px-2 py-1 text-[11px] font-semibold text-amber-950 dark:bg-amber-950/60 dark:text-amber-200">
+                    <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                       {result.activeTier.outsideListNote}
                     </p>
                   )}
                   {(form.suspectMrsa || form.suspectAnaerobes) && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {form.suspectMrsa && !form.selectedDrugIds.includes('vancomycin') && (
                         <button
                           type="button"
                           onClick={() => addDrugIfMissing('vancomycin')}
-                          className="rounded-lg bg-amber-600 px-2 py-1 text-[10px] font-bold text-white hover:bg-amber-700"
+                          className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-rose-700"
                         >
                           + Thêm Vancomycin (MRSA)
                         </button>
@@ -850,7 +941,7 @@ export function CalculatorTab({
                           <button
                             type="button"
                             onClick={() => addDrugIfMissing('metronidazole')}
-                            className="rounded-lg bg-teal-700 px-2 py-1 text-[10px] font-bold text-white hover:bg-teal-800"
+                            className="rounded-lg bg-cyan-700 px-2.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-cyan-800"
                           >
                             + Thêm Metronidazole (Kỵ khí)
                           </button>
@@ -862,81 +953,89 @@ export function CalculatorTab({
 
               {/* Adjusted Doses for Selected Antibiotics */}
               {result.adjustedDrugs.length > 0 ? (
-                <div className="mt-3 space-y-2.5">
-                  <p className="flex items-center justify-between text-[11px] font-extrabold text-slate-700 uppercase dark:text-slate-300">
-                    <span className="flex items-center gap-1.5">
-                      <Pill className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-                      Liều hiệu chỉnh Gan–Thận ({result.adjustedDrugs.length} thuốc)
+                <div className="mt-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 text-xs font-extrabold text-slate-800 uppercase dark:text-slate-100">
+                      <Pill className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                      Đơn hiệu chỉnh Gan–Thận ({result.adjustedDrugs.length} thuốc)
                     </span>
-                    <span className="text-[10px] font-semibold normal-case text-teal-700 dark:text-teal-400">
+                    <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
                       Liều nạp đầu giữ 100%
                     </span>
-                  </p>
+                  </div>
 
                   {result.adjustedDrugs.map((rec) => (
                     <div
                       key={rec.drug.id}
-                      className={`num-tabular rounded-xl border p-3 text-xs ${
+                      className={`num-tabular rounded-xl border border-l-4 p-3.5 text-xs shadow-2xs ${
                         rec.isBlocked
-                          ? 'border-red-500 bg-red-50/85 dark:border-red-600 dark:bg-red-950/45'
-                          : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60'
+                          ? 'border-red-400 border-l-red-600 bg-red-50/90 dark:border-red-700 dark:bg-red-950/50'
+                          : `border-slate-200 ${getDrugGroupLeftBorder(rec.drug.group)} bg-white dark:border-slate-800 dark:bg-slate-900/70`
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <strong className="text-sm text-slate-900 dark:text-slate-50">
-                          {rec.drug.name}
-                        </strong>
-                        <div className="flex items-center gap-1.5">
-                          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                            {rec.renalBandLabel}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onInspectDrugInfusion(rec.drug.id)}
-                            className="inline-flex items-center gap-1 rounded-md bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800 hover:bg-teal-100 dark:bg-teal-950 dark:text-teal-300"
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <strong className="text-[15px] font-extrabold text-slate-950 dark:text-white">
+                            {rec.drug.name}
+                          </strong>
+                          <span
+                            className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${getDrugGroupChipClass(rec.drug.group)}`}
                           >
-                            <Syringe className="h-3 w-3" />
-                            Pha truyền
-                          </button>
+                            {rec.drug.groupLabel}
+                          </span>
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => onInspectDrugInfusion(rec.drug.id)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs transition hover:bg-teal-800 dark:bg-teal-500 dark:text-slate-950"
+                        >
+                          <Syringe className="h-3 w-3" />
+                          Pha &amp; giọt/phút
+                        </button>
                       </div>
 
                       {rec.isBlocked && rec.blockReason && (
-                        <p className="mt-1.5 rounded-lg bg-red-600 px-2.5 py-1.5 text-[11px] font-extrabold text-white">
+                        <p className="mt-2 rounded-lg bg-red-600 px-3 py-2 text-xs font-extrabold text-white">
                           {rec.blockReason}
                         </p>
                       )}
 
-                      <p className="mt-1.5 font-extrabold text-teal-900 dark:text-teal-300">
-                        Liều duy trì: {rec.adjustedRenalDose}
-                      </p>
+                      <div className="mt-2 rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-950/60">
+                        <span className="block text-[10px] font-bold text-slate-500 uppercase dark:text-slate-400">
+                          Liều duy trì ({rec.renalBandLabel}):
+                        </span>
+                        <p className="mt-0.5 text-sm font-extrabold text-slate-950 dark:text-teal-200">
+                          {renderRenalCellText(rec.adjustedRenalDose)}
+                        </p>
+                      </div>
 
                       {rec.weightBasedCalcNote && (
-                        <p className="mt-1 rounded-lg bg-teal-50/75 px-2.5 py-1.5 text-[11px] font-semibold text-teal-950 dark:bg-teal-950/40 dark:text-teal-200">
+                        <p className="mt-2 rounded-lg border border-teal-200 bg-teal-50/80 px-3 py-2 text-xs font-bold text-teal-950 dark:border-teal-800 dark:bg-teal-950/45 dark:text-teal-100">
                           {rec.weightBasedCalcNote}
                         </p>
                       )}
 
                       {rec.hepaticNote && (
-                        <p className="mt-1 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">
+                        <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-950 dark:border-amber-800 dark:bg-amber-950/45 dark:text-amber-200">
                           Suy gan: {rec.hepaticNote}
                         </p>
                       )}
 
                       {rec.fosfomycinSodiumMeqNote && (
-                        <p className="mt-1 rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">
+                        <p className="mt-2 rounded-lg border border-orange-300 bg-orange-50 px-3 py-2 text-xs font-bold text-orange-950 dark:border-orange-800 dark:bg-orange-950/45 dark:text-orange-200">
                           {rec.fosfomycinSodiumMeqNote}
                         </p>
                       )}
 
-                      <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                        <strong>Truyền TM:</strong> {rec.drug.ivInfusionPrep}
+                      <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                        <strong className="text-slate-900 dark:text-slate-100">Truyền TM:</strong>{' '}
+                        {rec.drug.ivInfusionPrep}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-3 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+                <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-3.5 text-center text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300">
                   Bấm chọn 1 hoặc nhiều thuốc ở cột trái để tính liều hiệu chỉnh gan–thận, tải lượng Na⁺ và kiểm tra tương tác cặp.
                 </div>
               )}
@@ -946,7 +1045,7 @@ export function CalculatorTab({
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-[0.99] dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 active:scale-[0.99] dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
                 >
                   {copied ? (
                     <>
@@ -963,10 +1062,10 @@ export function CalculatorTab({
                 <button
                   type="button"
                   onClick={() => onNavigateTab('renal_adr')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal-300 bg-teal-50 px-3 py-2.5 text-xs font-bold text-teal-800 transition hover:bg-teal-100 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal-400 bg-teal-50 px-3 py-2.5 text-xs font-bold text-teal-900 transition hover:bg-teal-100 dark:border-teal-700 dark:bg-teal-950/60 dark:text-teal-200"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Xuống thang 48–72h
+                  Bảng Gan–Thận &amp; ADR
                 </button>
               </div>
             </div>

@@ -3,7 +3,6 @@ import {
   buildAntibioticsSummaryText,
   calculateAntibiotics,
   calculateCockcroftGaultCrCl,
-  calculateCurb65,
   calculateInfusionSafety,
   calculateMascc,
   calculateWeightInfo,
@@ -156,27 +155,7 @@ describe('Clinical Antibiotics & Infections Engine (QĐ 708/QĐ-BYT)', () => {
     ).toContain('GIẢM 50%');
   });
 
-  it('computes CURB-65 and MASCC Risk Index accurately', () => {
-    const curbLow = calculateCurb65({
-      confusion: false,
-      ureaGt7: false,
-      rrGe30: false,
-      lowBp: false,
-      ageGe65: true,
-    });
-    expect(curbLow.score).toBe(1);
-    expect(curbLow.disposition).toBe('outpatient');
-
-    const curbIcu = calculateCurb65({
-      confusion: true,
-      ureaGt7: true,
-      rrGe30: true,
-      lowBp: false,
-      ageGe65: false,
-    });
-    expect(curbIcu.score).toBe(3);
-    expect(curbIcu.disposition).toBe('icu');
-
+  it('computes MASCC Risk Index accurately', () => {
     const masccHighRisk = calculateMascc({
       symptomBurden: 'moderate', // +3
       noHypotension: false, // 0
@@ -202,8 +181,9 @@ describe('Clinical Antibiotics & Infections Engine (QĐ 708/QĐ-BYT)', () => {
     expect(masccLowRisk.riskTier).toBe('low');
   });
 
-  it('validates infusion rate, concentration, Red-man, IV bolus prohibition and Ceftriaxone-Ca2+ rules', () => {
+  it('validates infusion rate, drops/min, concentration, Red-man, IV bolus prohibition and Ceftriaxone-Ca2+ rules', () => {
     // Vancomycin 1000 mg in 100 mL (10 mg/mL > 5!) over 60 min (16.7 mg/min > 10!)
+    // Drops/min = 100 / 3 = 33.3 (~33 drops/min) = 100 * 20 / 60
     const vancUnsafe = calculateInfusionSafety(
       DRUG_BY_ID['vancomycin'],
       1000,
@@ -213,10 +193,12 @@ describe('Clinical Antibiotics & Infections Engine (QĐ 708/QĐ-BYT)', () => {
       'nacl09'
     );
     expect(vancUnsafe.rateMlPerHr).toBe(100);
+    expect(vancUnsafe.dropsPerMin).toBeCloseTo(33.3, 1);
+    expect(vancUnsafe.dropsPerMinRounded).toBe(33);
     expect(vancUnsafe.concentrationMgPerMl).toBe(10);
     expect(vancUnsafe.redFlags.length).toBe(2);
 
-    // Vancomycin 1000 mg in 250 mL (4 mg/mL) over 120 min (8.33 mg/min) -> safe!
+    // Vancomycin 1000 mg in 250 mL (4 mg/mL) over 120 min (8.33 mg/min) -> 125 mL/h -> 41.7 (~42 drops/min) -> safe!
     const vancSafe = calculateInfusionSafety(
       DRUG_BY_ID['vancomycin'],
       1000,
@@ -226,6 +208,8 @@ describe('Clinical Antibiotics & Infections Engine (QĐ 708/QĐ-BYT)', () => {
       'nacl09'
     );
     expect(vancSafe.rateMlPerHr).toBe(125);
+    expect(vancSafe.dropsPerMin).toBeCloseTo(41.7, 1);
+    expect(vancSafe.dropsPerMinRounded).toBe(42);
     expect(vancSafe.redFlags.length).toBe(0);
 
     // Ceftriaxone + Ringer Lactat -> RED flag

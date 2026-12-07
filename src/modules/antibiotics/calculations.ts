@@ -8,7 +8,6 @@ import type {
   AntibioticMissingField,
   AntibioticsCalculationResult,
   AntibioticsFormState,
-  Curb65Input,
   DiluentChoice,
   DrugAdjustedRecommendation,
   InfusionCalcResult,
@@ -770,52 +769,8 @@ export function calculateAntibiotics(
 }
 
 // =========================================================================
-// INTERACTIVE STRATIFICATION SCORES (Spec Section 2.2)
+// INTERACTIVE STRATIFICATION SCORE: MASCC RISK INDEX (Spec Section 2.2)
 // =========================================================================
-
-export function calculateCurb65(input: Curb65Input): {
-  score: number;
-  disposition: 'outpatient' | 'ward' | 'icu';
-  label: string;
-  recommendation: string;
-  suggestedTierId: string;
-} {
-  const score =
-    (input.confusion ? 1 : 0) +
-    (input.ureaGt7 ? 1 : 0) +
-    (input.rrGe30 ? 1 : 0) +
-    (input.lowBp ? 1 : 0) +
-    (input.ageGe65 ? 1 : 0);
-
-  if (score >= 3) {
-    return {
-      score,
-      disposition: 'icu',
-      label: `CURB-65 = ${score}/5 — NẶNG / CÂN NHẮC ICU`,
-      recommendation:
-        'Nhập viện điều trị tích cực (ICU): Beta-lactam IV (Amox-clav / Cefotaxime / Ceftriaxone) + Macrolid hoặc FQ hô hấp IV (mở rộng phủ P. aeruginosa / MRSA nếu có YTNC).',
-      suggestedTierId: 'cap_curb35',
-    };
-  }
-  if (score === 2) {
-    return {
-      score,
-      disposition: 'ward',
-      label: 'CURB-65 = 2/5 — NHẬP VIỆN KHOA NỘI',
-      recommendation:
-        'Điều trị nội trú: Amoxicillin, Cefotaxime, Ceftriaxone hoặc Ampicillin-sulbactam IV + Macrolid / FQ hô hấp.',
-      suggestedTierId: 'cap_curb2',
-    };
-  }
-  return {
-    score,
-    disposition: 'outpatient',
-    label: `CURB-65 = ${score}/5 — NGOẠI TRÚ (nguy cơ thấp)`,
-    recommendation:
-      'Có thể điều trị ngoại trú (Amoxicillin hoặc Erythromycin nếu khỏe mạnh; nếu có bệnh nền / ung thư → FQ hô hấp hoặc Amox-clav + Macrolid).',
-    suggestedTierId: 'cap_curb01_comorbid',
-  };
-}
 
 export function calculateMascc(input: MasccInput): {
   score: number;
@@ -902,6 +857,8 @@ export function calculateInfusionSafety(
   }
 
   let rateMlPerHr: number | null = null;
+  let dropsPerMin: number | null = null;
+  let dropsPerMinRounded: number | null = null;
   let concentrationMgPerMl: number | null = null;
   let rateMgPerMin: number | null = null;
   let fosfomycinSodiumMeq: number | null = null;
@@ -913,7 +870,12 @@ export function calculateInfusionSafety(
 
   if (route === 'iv_infusion') {
     if (volumeMl !== null && volumeMl > 0 && durationMin !== null && durationMin > 0) {
-      rateMlPerHr = Math.round((volumeMl / (durationMin / 60)) * 10) / 10;
+      const exactRate = volumeMl / (durationMin / 60);
+      rateMlPerHr = Math.round(exactRate * 10) / 10;
+      // Standard 20 drops/mL macro-drip set: drops/min = (mL/h) / 3 = (volumeMl * 20) / durationMin
+      const exactDrops = (volumeMl * 20) / durationMin;
+      dropsPerMin = Math.round(exactDrops * 10) / 10;
+      dropsPerMinRounded = Math.round(exactDrops);
     }
     if (doseMg !== null && doseMg > 0 && volumeMl !== null && volumeMl > 0) {
       concentrationMgPerMl = Math.round((doseMg / volumeMl) * 100) / 100;
@@ -985,6 +947,8 @@ export function calculateInfusionSafety(
 
   return {
     rateMlPerHr,
+    dropsPerMin,
+    dropsPerMinRounded,
     concentrationMgPerMl,
     rateMgPerMin,
     fosfomycinSodiumMeq,

@@ -223,14 +223,6 @@ export interface AntibioticsCalculationResult {
   alerts: AntibioticAlert[];
 }
 
-export interface Curb65Input {
-  confusion: boolean;
-  ureaGt7: boolean;
-  rrGe30: boolean;
-  lowBp: boolean;
-  ageGe65: boolean;
-}
-
 export interface MasccInput {
   symptomBurden: 'none_mild' | 'moderate' | 'severe'; // +5 | +3 | 0
   noHypotension: boolean; // +5
@@ -246,6 +238,8 @@ export type DiluentChoice = 'nacl09' | 'glu5' | 'rl_hartmann' | 'ncpt';
 
 export interface InfusionCalcResult {
   rateMlPerHr: number | null;
+  dropsPerMin: number | null; // = rateMlPerHr / 3 = (volumeMl * 20) / durationMin
+  dropsPerMinRounded: number | null;
   concentrationMgPerMl: number | null;
   rateMgPerMin: number | null;
   fosfomycinSodiumMeq: number | null;

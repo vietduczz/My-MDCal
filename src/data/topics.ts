@@ -277,7 +277,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     shortTitle: 'Kháng sinh',
     specialty: 'Truyền nhiễm',
     summary:
-      '15 bệnh lý nhiễm khuẩn (QĐ 708/BYT), 24 kháng sinh tiêm/truyền (Phụ lục 4), tính CrCl Cockcroft–Gault, chỉnh liều gan–thận, CURB-65/MASCC, tốc độ truyền & tương tác.',
+      '15 bệnh lý nhiễm khuẩn (QĐ 708/BYT), 24 kháng sinh tiêm/truyền (Phụ lục 4), tính CrCl Cockcroft–Gault, chỉnh liều gan–thận, MASCC, tốc độ truyền (mL/giờ & giọt/phút) & tương tác.',
     keywords: [
       'khang sinh',
       'antibiotic',
@@ -287,8 +287,8 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
       'cockcroft gault',
       'ibw',
       'adjbw',
-      'curb-65',
       'mascc',
+      'giot phut',
       'copd',
       'cap',
       'hap',

@@ -43,7 +43,7 @@ const TABS: TabDef[] = [
   },
   {
     id: 'scores_diseases',
-    label: 'CURB-65, MASCC & 15 Bệnh',
+    label: 'MASCC & 15 Bệnh Lý',
     mobileLabel: '15 Bệnh lý',
     icon: BookOpen,
   },

@@ -218,7 +218,7 @@ export const DIAGNOSES_15: DiagnosisDef[] = [
           'moxifloxacin',
         ],
         regimenSummary:
-          'Ceftriaxone, Cefotaxime, Cefepime, Piperacillin-tazobactam, Levofloxacin hoặc Moxifloxacin',
+          'Ceftriaxone; Cefotaxime; Cefepime; Piperacillin-tazobactam; Levofloxacin hoặc Moxifloxacin',
         standardDosing:
           'Ceftriaxone 1–2 g/24h; Cefotaxime 1–2 g/8h; Cefepime 1–2 g/12h; Pip-tazo 4,5 g/8h; Levo 750 mg/24h; Moxi 400 mg/24h (IV)',
         durationAndNotes: '10–14 ngày (kéo dài 21 ngày nếu P. aeruginosa, Acinetobacter, MRSA).',
@@ -551,7 +551,7 @@ export const DIAGNOSES_15: DiagnosisDef[] = [
           'ciprofloxacin',
         ],
         regimenSummary:
-          'Ceftriaxone, Cefotaxime, Levofloxacin hoặc Moxifloxacin (kháng thuốc: Imipenem, Meropenem, Ciprofloxacin)',
+          'Ceftriaxone hoặc Cefotaxime; Levofloxacin hoặc Moxifloxacin; Kháng thuốc: Imipenem / Meropenem / Ciprofloxacin',
         standardDosing:
           'Ceftriaxone 1–2 g/12–24h IV; Cefotaxime 1–2 g/6–8h IV; Levo 750 mg/24h IV; Moxi 400 mg/12–24h IV; Imipenem 500 mg/6h (1 g/8h); Meropenem 1 g/8h; Cipro 400 mg/12h IV',
         durationAndNotes:
@@ -759,7 +759,7 @@ export const DIAGNOSES_15: DiagnosisDef[] = [
           'meropenem',
         ],
         regimenSummary:
-          'Cefepime, Piperacillin-tazobactam, Imipenem-cilastatin hoặc Meropenem',
+          'Cefepime (đơn trị); Piperacillin-tazobactam (đơn trị); Imipenem-cilastatin (đơn trị); Meropenem (đơn trị)',
         standardDosing:
           'Cefepime 2 g/8h IV; Pip-tazo 4,5 g/6h IV; Imipenem 500 mg/6h hoặc 1 g/8h IV; Meropenem 1 g/8h IV',
         durationAndNotes:
