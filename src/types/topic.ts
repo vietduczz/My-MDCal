@@ -7,7 +7,8 @@ export type TopicIconName =
   | 'heart-pulse'
   | 'flask'
   | 'stethoscope'
-  | 'ribbon';
+  | 'ribbon'
+  | 'pill';
 
 export type TopicSpecialty =
   | 'Điện giải'
@@ -16,6 +17,7 @@ export type TopicSpecialty =
   | 'Hồi sức'
   | 'Tim mạch'
   | 'Ung bướu'
+  | 'Truyền nhiễm'
   | 'Khác';
 
 export interface ClinicalTopic {
