@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo, useState } from 'react';
 import {
   Activity,
+  BadgeCheck,
   ChevronRight,
   Droplets,
   FlaskConical,
@@ -336,12 +337,21 @@ export function AppShell({
           </div>
         </div>
 
-        <ThemeToggle
-          isDark={isDark}
-          onToggle={onToggleTheme}
-          compact
-          variant="sidebar"
-        />
+        <div className="flex shrink-0 items-center gap-1.5">
+          <div
+            aria-label="Chính chủ ứng dụng: BSNT. Hồ Đức Việt"
+            className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight whitespace-nowrap text-white shadow-sm shadow-sky-900/20 ring-1 ring-white/30 dark:from-sky-400 dark:via-cyan-400 dark:to-teal-400 dark:text-slate-950 dark:ring-sky-200/50"
+          >
+            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-amber-300 dark:text-amber-900" />
+            <span>BSNT. Hồ Đức Việt</span>
+          </div>
+          <ThemeToggle
+            isDark={isDark}
+            onToggle={onToggleTheme}
+            compact
+            variant="sidebar"
+          />
+        </div>
       </header>
 
       {/* MOBILE DRAWER OVERLAY */}
@@ -369,8 +379,20 @@ export function AppShell({
         </aside>
 
         {/* Main Content Canvas */}
-        <main className="min-w-0 flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-6">
-          <div className="mx-auto max-w-6xl">{children}</div>
+        <main className="min-w-0 flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-5">
+          <div className="mx-auto max-w-6xl">
+            {/* Prominent Owner Signature Badge — Top-Right Corner (Desktop) */}
+            <div className="mb-3 hidden lg:flex lg:items-center lg:justify-end">
+              <div
+                aria-label="Chính chủ ứng dụng: BSNT. Hồ Đức Việt"
+                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 px-4 py-2 text-sm font-extrabold tracking-wide text-white shadow-md shadow-sky-900/20 ring-2 ring-sky-300/70 dark:from-sky-400 dark:via-cyan-400 dark:to-teal-400 dark:text-slate-950 dark:shadow-sky-500/20 dark:ring-sky-200/50"
+              >
+                <BadgeCheck className="h-4.5 w-4.5 shrink-0 text-amber-300 dark:text-amber-900" />
+                <span>BSNT. Hồ Đức Việt</span>
+              </div>
+            </div>
+            {children}
+          </div>
         </main>
       </div>
     </div>
