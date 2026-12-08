@@ -1,7 +1,6 @@
 import { type ReactNode, useMemo, useState } from 'react';
 import {
   Activity,
-  BadgeCheck,
   ChevronRight,
   Droplets,
   FlaskConical,
@@ -340,10 +339,15 @@ export function AppShell({
         <div className="flex shrink-0 items-center gap-1.5">
           <div
             aria-label="Chính chủ ứng dụng: BSNT. Hồ Đức Việt"
-            className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 px-2.5 py-1.5 text-[11px] font-extrabold tracking-tight whitespace-nowrap text-white shadow-sm shadow-sky-900/20 ring-1 ring-white/30 dark:from-sky-400 dark:via-cyan-400 dark:to-teal-400 dark:text-slate-950 dark:ring-sky-200/50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1 text-[10.5px] leading-none whitespace-nowrap text-slate-50 shadow-xs dark:border-teal-400/35 dark:bg-slate-800/95"
           >
-            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-amber-300 dark:text-amber-900" />
-            <span>BSNT. Hồ Đức Việt</span>
+            <Stethoscope className="h-3 w-3 shrink-0 text-teal-400" />
+            <span>
+              <span className="font-bold text-teal-300">BSNT.</span>{' '}
+              <span className="font-semibold tracking-tight text-white">
+                Hồ Đức Việt
+              </span>
+            </span>
           </div>
           <ThemeToggle
             isDark={isDark}
@@ -381,14 +385,19 @@ export function AppShell({
         {/* Main Content Canvas */}
         <main className="min-w-0 flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-5">
           <div className="mx-auto max-w-6xl">
-            {/* Prominent Owner Signature Badge — Top-Right Corner (Desktop) */}
-            <div className="mb-3 hidden lg:flex lg:items-center lg:justify-end">
+            {/* Refined Doctor Nameplate Badge — Top-Right Corner (Desktop) */}
+            <div className="mb-2.5 hidden lg:flex lg:items-center lg:justify-end">
               <div
                 aria-label="Chính chủ ứng dụng: BSNT. Hồ Đức Việt"
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 px-4 py-2 text-sm font-extrabold tracking-wide text-white shadow-md shadow-sky-900/20 ring-2 ring-sky-300/70 dark:from-sky-400 dark:via-cyan-400 dark:to-teal-400 dark:text-slate-950 dark:shadow-sky-500/20 dark:ring-sky-200/50"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1.5 text-xs text-slate-50 shadow-xs dark:border-teal-400/35 dark:bg-slate-800/95"
               >
-                <BadgeCheck className="h-4.5 w-4.5 shrink-0 text-amber-300 dark:text-amber-900" />
-                <span>BSNT. Hồ Đức Việt</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-teal-500/15 text-teal-400 ring-1 ring-teal-400/30">
+                  <Stethoscope className="h-3.5 w-3.5" />
+                </span>
+                <span className="tracking-wide">
+                  <span className="font-bold text-teal-300">BSNT.</span>{' '}
+                  <span className="font-semibold text-white">Hồ Đức Việt</span>
+                </span>
               </div>
             </div>
             {children}
