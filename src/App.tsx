@@ -1,17 +1,69 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
-import { CLINICAL_TOPICS } from './data/topics';
+import { ModeEmptyState } from './components/ModeEmptyState';
+import {
+  APP_NAME,
+  CLINICAL_MODES,
+  CLINICAL_TOPICS,
+  DEFAULT_MODE_ID,
+  getModeBySlug,
+  getModeConfig,
+} from './data/topics';
+import type { ClinicalModeId } from './types/topic';
 
-function getInitialTopicId(): string {
-  const hashId = window.location.hash.replace(/^#\/?/, '').trim();
-  const matched = CLINICAL_TOPICS.find(
-    (t) => t.id === hashId && t.status === 'active'
+interface ResolvedRoute {
+  modeId: ClinicalModeId;
+  topicId: string | null;
+}
+
+function getFirstActiveTopicForMode(modeId: ClinicalModeId): string | null {
+  const first = CLINICAL_TOPICS.find(
+    (t) => t.mode === modeId && t.status === 'active'
   );
-  return matched ? matched.id : CLINICAL_TOPICS[0].id;
+  return first ? first.id : null;
+}
+
+function resolveRouteFromHash(rawHash: string): ResolvedRoute {
+  const cleanHash = rawHash.replace(/^#\/?/, '').trim();
+
+  if (cleanHash) {
+    const matchedTopic = CLINICAL_TOPICS.find(
+      (t) => t.id === cleanHash && t.status === 'active'
+    );
+    if (matchedTopic) {
+      return { modeId: matchedTopic.mode, topicId: matchedTopic.id };
+    }
+
+    const matchedMode = getModeBySlug(cleanHash);
+    if (matchedMode) {
+      return {
+        modeId: matchedMode.id,
+        topicId: getFirstActiveTopicForMode(matchedMode.id),
+      };
+    }
+  }
+
+  return {
+    modeId: DEFAULT_MODE_ID,
+    topicId: getFirstActiveTopicForMode(DEFAULT_MODE_ID),
+  };
 }
 
 export function App() {
-  const [activeTopicId, setActiveTopicId] = useState<string>(getInitialTopicId);
+  const initialRoute = resolveRouteFromHash(window.location.hash);
+
+  const [activeModeId, setActiveModeId] = useState<ClinicalModeId>(
+    initialRoute.modeId
+  );
+  const [activeTopicId, setActiveTopicId] = useState<string | null>(
+    initialRoute.topicId
+  );
+  const lastTopicByModeRef = useRef<Partial<Record<ClinicalModeId, string>>>(
+    initialRoute.topicId
+      ? { [initialRoute.modeId]: initialRoute.topicId }
+      : {}
+  );
+
   const [isDark, setIsDark] = useState<boolean>(() =>
     document.documentElement.classList.contains('dark')
   );
@@ -37,38 +89,100 @@ export function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setActiveTopicId(getInitialTopicId());
+      const next = resolveRouteFromHash(window.location.hash);
+      setActiveModeId(next.modeId);
+      setActiveTopicId(next.topicId);
+      if (next.topicId) {
+        lastTopicByModeRef.current[next.modeId] = next.topicId;
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const handleSelectTopic = (topicId: string) => {
-    setActiveTopicId(topicId);
-    window.history.replaceState(null, '', `#/${topicId}`);
+  const activeModeConfig = getModeConfig(activeModeId);
+
+  useEffect(() => {
+    document.title = `${APP_NAME} — ${activeModeConfig.label}`;
+  }, [activeModeConfig.label]);
+
+  const handleSelectMode = (modeId: ClinicalModeId) => {
+    setActiveModeId(modeId);
+
+    const rememberedId = lastTopicByModeRef.current[modeId];
+    const validRemembered = rememberedId
+      ? CLINICAL_TOPICS.find(
+          (t) =>
+            t.id === rememberedId &&
+            t.mode === modeId &&
+            t.status === 'active'
+        )?.id
+      : undefined;
+
+    const nextTopicId = validRemembered ?? getFirstActiveTopicForMode(modeId);
+    setActiveTopicId(nextTopicId);
+
+    const modeSlug = getModeConfig(modeId).slug;
+    window.history.replaceState(
+      null,
+      '',
+      nextTopicId ? `#/${nextTopicId}` : `#/${modeSlug}`
+    );
   };
 
-  const activeTopic =
-    CLINICAL_TOPICS.find((t) => t.id === activeTopicId) ?? CLINICAL_TOPICS[0];
+  const handleSelectTopic = (topicId: string) => {
+    const matched = CLINICAL_TOPICS.find(
+      (t) => t.id === topicId && t.status === 'active'
+    );
+    if (!matched) return;
+
+    setActiveModeId(matched.mode);
+    setActiveTopicId(matched.id);
+    lastTopicByModeRef.current[matched.mode] = matched.id;
+    window.history.replaceState(null, '', `#/${matched.id}`);
+  };
+
+  const activeTopic = activeTopicId
+    ? CLINICAL_TOPICS.find(
+        (t) => t.id === activeTopicId && t.mode === activeModeId
+      )
+    : undefined;
   const ActiveTopicComponent = activeTopic?.component;
+
+  const internalMedicineCount = CLINICAL_TOPICS.filter(
+    (t) => t.mode === 'internal-medicine' && t.status === 'active'
+  ).length;
 
   return (
     <AppShell
+      modes={CLINICAL_MODES}
+      activeModeId={activeModeId}
+      onSelectMode={handleSelectMode}
       topics={CLINICAL_TOPICS}
-      activeTopicId={activeTopicId}
+      activeTopicId={activeTopic?.id ?? null}
       onSelectTopic={handleSelectTopic}
       isDark={isDark}
       onToggleTheme={() => setIsDark((prev) => !prev)}
     >
-      <Suspense
-        fallback={
-          <div className="flex min-h-[240px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
-            Đang tải chuyên đề lâm sàng...
-          </div>
-        }
-      >
-        {ActiveTopicComponent ? <ActiveTopicComponent /> : null}
-      </Suspense>
+      {ActiveTopicComponent ? (
+        <Suspense
+          fallback={
+            <div className="flex min-h-[240px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
+              Đang tải chuyên đề lâm sàng...
+            </div>
+          }
+        >
+          <ActiveTopicComponent />
+        </Suspense>
+      ) : (
+        <ModeEmptyState
+          mode={activeModeConfig}
+          internalMedicineCount={internalMedicineCount}
+          onReturnToInternalMedicine={() =>
+            handleSelectMode('internal-medicine')
+          }
+        />
+      )}
     </AppShell>
   );
 }

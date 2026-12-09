@@ -1,5 +1,23 @@
 import type { ComponentType } from 'react';
 
+export type ClinicalModeId = 'internal-medicine' | 'radiotherapy' | 'chemotherapy';
+
+export interface ClinicalModePlannedFeature {
+  title: string;
+  description: string;
+}
+
+export interface ClinicalModeConfig {
+  id: ClinicalModeId;
+  slug: string;
+  label: string;
+  englishLabel: string;
+  shortDescription: string;
+  searchPlaceholder: string;
+  plannedTopics: string[];
+  plannedFeatures: ClinicalModePlannedFeature[];
+}
+
 export type TopicIconName =
   | 'droplets'
   | 'zap'
@@ -8,7 +26,9 @@ export type TopicIconName =
   | 'flask'
   | 'stethoscope'
   | 'ribbon'
-  | 'pill';
+  | 'pill'
+  | 'radiation'
+  | 'syringe';
 
 export type TopicSpecialty =
   | 'Điện giải'
@@ -18,10 +38,14 @@ export type TopicSpecialty =
   | 'Tim mạch'
   | 'Ung bướu'
   | 'Truyền nhiễm'
+  | 'Xạ trị'
+  | 'Hóa trị'
+  | 'Chăm sóc giảm nhẹ'
   | 'Khác';
 
 export interface ClinicalTopic {
   id: string;
+  mode: ClinicalModeId;
   title: string;
   englishTitle: string;
   shortTitle: string;

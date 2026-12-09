@@ -1,5 +1,9 @@
 import { lazy } from 'react';
-import type { ClinicalTopic } from '../types/topic';
+import type {
+  ClinicalModeConfig,
+  ClinicalModeId,
+  ClinicalTopic,
+} from '../types/topic';
 
 const HyponatremiaModule = lazy(() => import('../modules/hyponatremia'));
 const HypernatremiaModule = lazy(() => import('../modules/hypernatremia'));
@@ -10,18 +14,137 @@ const HypoalbuminemiaModule = lazy(() => import('../modules/hypoalbuminemia'));
 const CancerVteModule = lazy(() => import('../modules/cancer-vte'));
 const AntibioticsModule = lazy(() => import('../modules/antibiotics'));
 
+export const APP_NAME = 'Sổ tay Ung thư lâm sàng';
+
 /**
- * DANH MỤC CHỦ ĐỀ NỘI KHOA LÂM SÀNG (Modular Topic Registry)
+ * 3 CHẾ ĐỘ CHUYÊN KHOA CHÍNH CỦA ỨNG DỤNG
+ * - Nội khoa: toàn bộ các chuyên đề nội khoa – hỗ trợ điều trị ung thư
+ * - Xạ trị: các công cụ tính toán sinh học tia xạ, OAR, xử trí độc tính & xạ cấp cứu
+ * - Hóa trị: các công cụ tính liều BSA/AUC, CINV, thoát mạch & chỉnh liều gan – thận
+ */
+export const CLINICAL_MODES: ClinicalModeConfig[] = [
+  {
+    id: 'internal-medicine',
+    slug: 'noi-khoa',
+    label: 'Nội khoa',
+    englishLabel: 'Internal Medicine',
+    shortDescription:
+      'Rối loạn điện giải, hồi sức, chống đông huyết khối và sử dụng kháng sinh lâm sàng ở bệnh nhân ung thư.',
+    searchPlaceholder: 'Tìm chủ đề, SIADH, KCl, VTE, kháng sinh...',
+    plannedTopics: ['DKA / HHS', 'Suy thận cấp (AKI)', 'Toan chuyển hóa'],
+    plannedFeatures: [
+      {
+        title: 'Cấp cứu Nội tiết (DKA / HHS)',
+        description:
+          'Bù dịch, hiệu chỉnh Kali, bơm tiêm điện Insulin và tiêu chuẩn chuyển tiêm dưới da.',
+      },
+      {
+        title: 'Suy thận cấp (AKI)',
+        description:
+          'Phân độ KDIGO, phân biệt trước thận – tại thận – sau thận và chỉ định lọc máu cấp cứu.',
+      },
+    ],
+  },
+  {
+    id: 'radiotherapy',
+    slug: 'xa-tri',
+    label: 'Xạ trị',
+    englishLabel: 'Radiation Oncology',
+    shortDescription:
+      'Công cụ sinh học bức xạ, quy đổi phân liều, xạ trị cấp cứu ung bướu và quản lý độc tính tia xạ.',
+    searchPlaceholder: 'Tìm chuyên đề Xạ trị hoặc chủ đề khác...',
+    plannedTopics: [
+      'BED / EQD2',
+      'Xạ trị cấp cứu',
+      'Giới hạn OAR',
+      'Độc tính tia xạ',
+    ],
+    plannedFeatures: [
+      {
+        title: 'Tính toán BED & EQD2',
+        description:
+          'Quy đổi liều sinh học hiệu dụng theo tỷ số α/β, bù gián đoạn xạ trị và so sánh phác đồ phân liều.',
+      },
+      {
+        title: 'Xạ trị cấp cứu Ung bướu',
+        description:
+          'Chèn ép tủy sống (MSCC), hội chứng tĩnh mạch chủ trên (SVCS), xuất huyết khối u và di căn não.',
+      },
+      {
+        title: 'Giới hạn liều cơ quan lành (OAR)',
+        description:
+          'Tra cứu nhanh ngưỡng dung nạp cơ quan nguy cấp (QUANTEC / HyTEC) theo xạ quy ước & SBRT.',
+      },
+      {
+        title: 'Xử trí độc tính do tia xạ',
+        description:
+          'Đánh giá phân độ và chăm sóc viêm da tia xạ, viêm niêm mạc miệng – thực quản, viêm phổi do xạ.',
+      },
+    ],
+  },
+  {
+    id: 'chemotherapy',
+    slug: 'hoa-tri',
+    label: 'Hóa trị',
+    englishLabel: 'Medical Oncology · Chemotherapy',
+    shortDescription:
+      'Tính liều hóa chất toàn thân, dự phòng nôn (CINV), xử trí thoát mạch và hiệu chỉnh liều theo huyết học – gan – thận.',
+    searchPlaceholder: 'Tìm chuyên đề Hóa trị hoặc chủ đề khác...',
+    plannedTopics: [
+      'BSA & AUC Calvert',
+      'Dự phòng nôn (CINV)',
+      'Thoát mạch hóa chất',
+      'Chỉnh liều gan – thận',
+    ],
+    plannedFeatures: [
+      {
+        title: 'Tính diện tích da (BSA) & AUC Carboplatin',
+        description:
+          'Công thức Mosteller / Du Bois, tính liều Carboplatin theo Calvert và chuẩn hóa mức lọc cầu thận.',
+      },
+      {
+        title: 'Dự phòng buồn nôn – nôn (CINV)',
+        description:
+          'Phân tầng nguy cơ gây nôn (HEC / MEC / LEC) và phác đồ chống nôn chuẩn theo NCCN / MASCC.',
+      },
+      {
+        title: 'Xử trí thoát mạch & phản ứng truyền',
+        description:
+          'Nhận diện thuốc gây hoại tử (Vesicant), phác đồ chườm nóng/lạnh và thuốc giải độc tại chỗ.',
+      },
+      {
+        title: 'Hiệu chỉnh liều theo huyết học & gan – thận',
+        description:
+          'Kiểm tra ngưỡng ANC / Tiểu cầu trước chu kỳ và quy tắc giảm liều theo Bilirubin, AST/ALT, CrCl.',
+      },
+    ],
+  },
+];
+
+export const DEFAULT_MODE_ID: ClinicalModeId = 'internal-medicine';
+
+export function getModeConfig(modeId: ClinicalModeId): ClinicalModeConfig {
+  return (
+    CLINICAL_MODES.find((m) => m.id === modeId) ?? CLINICAL_MODES[0]
+  );
+}
+
+export function getModeBySlug(slug: string): ClinicalModeConfig | undefined {
+  return CLINICAL_MODES.find((m) => m.slug === slug || m.id === slug);
+}
+
+/**
+ * DANH MỤC CHỦ ĐỀ LÂM SÀNG (Modular Topic Registry)
  * ------------------------------------------------------------
- * Để thêm chủ đề Nội khoa mới (ví dụ Tăng Kali máu, DKA/HHS, Suy thận cấp,
- * Toan chuyển hóa...):
+ * Để thêm chủ đề mới vào bất kỳ chế độ nào ('internal-medicine' | 'radiotherapy' | 'chemotherapy'):
  *   1. Tạo thư mục module độc lập tại `src/modules/<ten-chu-de>/index.tsx`
- *   2. Import component chính và thêm 1 mục mới vào mảng `CLINICAL_TOPICS` dưới đây.
- *   3. Menu tra cứu, thanh tìm kiếm và định tuyến sẽ tự động hiển thị mà không cần sửa lõi ứng dụng.
+ *   2. Import component chính và thêm 1 mục mới vào mảng `CLINICAL_TOPICS` kèm `mode`.
+ *   3. Menu tra cứu, bộ đếm chế độ, thanh tìm kiếm và định tuyến sẽ tự động cập nhật.
  */
 export const CLINICAL_TOPICS: ClinicalTopic[] = [
   {
     id: 'hyponatremia',
+    mode: 'internal-medicine',
     title: 'Hạ Natri máu',
     englishTitle: 'Hyponatremia',
     shortTitle: 'Hạ Na⁺ máu',
@@ -52,6 +175,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'hypernatremia',
+    mode: 'internal-medicine',
     title: 'Tăng Natri máu',
     englishTitle: 'Hypernatremia',
     shortTitle: 'Tăng Na⁺ máu',
@@ -84,6 +208,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'hypokalemia',
+    mode: 'internal-medicine',
     title: 'Hạ Kali máu',
     englishTitle: 'Hypokalemia',
     shortTitle: 'Hạ K⁺ máu',
@@ -116,6 +241,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'hyperkalemia',
+    mode: 'internal-medicine',
     title: 'Tăng Kali máu',
     englishTitle: 'Hyperkalemia',
     shortTitle: 'Tăng K⁺ máu',
@@ -151,6 +277,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'hypercalcemia',
+    mode: 'internal-medicine',
     title: 'Tăng Calci máu',
     englishTitle: 'Hypercalcemia',
     shortTitle: 'Tăng Ca²⁺ máu',
@@ -185,6 +312,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'hypoalbuminemia',
+    mode: 'internal-medicine',
     title: 'Hạ Albumin máu',
     englishTitle: 'Hypoalbuminemia',
     shortTitle: 'Hạ Albumin',
@@ -220,6 +348,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'cancer-vte',
+    mode: 'internal-medicine',
     title: 'Huyết khối TM Ung thư',
     englishTitle: 'Cancer-Associated VTE (CAT)',
     shortTitle: 'VTE Ung thư',
@@ -272,6 +401,7 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
   },
   {
     id: 'antibiotics',
+    mode: 'internal-medicine',
     title: 'Sử dụng Kháng sinh',
     englishTitle: 'Antibiotics (BYT 708)',
     shortTitle: 'Kháng sinh',
