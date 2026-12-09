@@ -16,7 +16,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { APP_NAME, getModeConfig } from '../data/topics';
+import { APP_BRAND, APP_NAME, getModeConfig } from '../data/topics';
 import type {
   ClinicalModeConfig,
   ClinicalModeId,
@@ -346,11 +346,11 @@ export function AppShell({
             <Ribbon className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <span className="block truncate text-[13.5px] font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white">
-              {APP_NAME}
+            <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
+              {APP_BRAND}
             </span>
-            <span className="mt-0.5 block truncate text-[10.5px] font-semibold text-sky-800/80 dark:text-sky-200/80">
-              Nội khoa · Xạ trị · Hóa trị
+            <span className="block truncate text-[11px] font-semibold text-sky-800/80 dark:text-sky-200/80">
+              {APP_NAME}
             </span>
           </div>
         </div>
@@ -537,8 +537,8 @@ export function AppShell({
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <span className="block truncate text-[10.5px] font-extrabold text-sky-800 dark:text-sky-300">
-                {APP_NAME}
+              <span className="block truncate text-[11px] font-extrabold text-sky-700 dark:text-sky-300">
+                {APP_BRAND}
               </span>
               <span className="block truncate text-xs font-bold text-slate-900 dark:text-white">
                 {activeTopic

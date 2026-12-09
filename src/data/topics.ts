@@ -14,6 +14,7 @@ const HypoalbuminemiaModule = lazy(() => import('../modules/hypoalbuminemia'));
 const CancerVteModule = lazy(() => import('../modules/cancer-vte'));
 const AntibioticsModule = lazy(() => import('../modules/antibiotics'));
 
+export const APP_BRAND = 'MyMDCal';
 export const APP_NAME = 'Sổ tay Ung thư lâm sàng';
 
 /**

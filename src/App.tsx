@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { ModeEmptyState } from './components/ModeEmptyState';
 import {
+  APP_BRAND,
   APP_NAME,
   CLINICAL_MODES,
   CLINICAL_TOPICS,
@@ -103,7 +104,7 @@ export function App() {
   const activeModeConfig = getModeConfig(activeModeId);
 
   useEffect(() => {
-    document.title = `${APP_NAME} — ${activeModeConfig.label}`;
+    document.title = `${APP_BRAND} — ${APP_NAME} (${activeModeConfig.label})`;
   }, [activeModeConfig.label]);
 
   const handleSelectMode = (modeId: ClinicalModeId) => {

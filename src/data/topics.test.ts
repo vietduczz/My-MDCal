@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  APP_BRAND,
   APP_NAME,
   CLINICAL_MODES,
   CLINICAL_TOPICS,
@@ -8,7 +9,8 @@ import {
 } from './topics';
 
 describe('Clinical Oncology Handbook modes & topics registry', () => {
-  it('uses the updated application title "Sổ tay Ung thư lâm sàng"', () => {
+  it('keeps brand "MyMDCal" with subtitle "Sổ tay Ung thư lâm sàng"', () => {
+    expect(APP_BRAND).toBe('MyMDCal');
     expect(APP_NAME).toBe('Sổ tay Ung thư lâm sàng');
   });
 
