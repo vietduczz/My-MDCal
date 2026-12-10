@@ -13,6 +13,9 @@ const HypercalcemiaModule = lazy(() => import('../modules/hypercalcemia'));
 const HypoalbuminemiaModule = lazy(() => import('../modules/hypoalbuminemia'));
 const CancerVteModule = lazy(() => import('../modules/cancer-vte'));
 const AntibioticsModule = lazy(() => import('../modules/antibiotics'));
+const RectalRadiotherapyModule = lazy(
+  () => import('../modules/rectal-radiotherapy')
+);
 
 export const APP_BRAND = 'MyMDCal';
 export const APP_NAME = 'Sổ tay Ung thư lâm sàng';
@@ -460,6 +463,60 @@ export const CLINICAL_TOPICS: ClinicalTopic[] = [
     status: 'active',
     iconName: 'pill',
     component: AntibioticsModule,
+  },
+  {
+    id: 'rectal-radiotherapy',
+    mode: 'radiotherapy',
+    title: 'Xạ trị Ung thư trực tràng',
+    englishTitle: 'Rectal Cancer RT (SFRO/ESTRO)',
+    shortTitle: 'Xạ trị Trực tràng',
+    specialty: 'Xạ trị',
+    summary:
+      'Kế hoạch xạ trị LCRT/TNT/SCRT/Hậu phẫu/Bảo tồn/Triệu chứng (SFRO 2025, ESTRO 2026 & Stanford Ch. 18), tự tính BED/EQD2 (α/β 10/5/3), BSA, CrCl, đơn Capecitabine/5-FU, thể tích GTV/CTV/PTV & ràng buộc OAR.',
+    keywords: [
+      'xa tri',
+      'truc trang',
+      'ung thu truc trang',
+      'rectal',
+      'radiotherapy',
+      'sfro 2025',
+      'estro 2026',
+      'stanford',
+      'lcrt',
+      'scrt',
+      'tnt',
+      'prodige 23',
+      'rapido',
+      'cap50',
+      'capecitabine',
+      '5-fu',
+      'bed',
+      'eqd2',
+      'bsa',
+      'mosteller',
+      'crcl',
+      'gtv',
+      'ctv',
+      'ptv',
+      'oar',
+      'spc_bowel',
+      'imrt',
+      'vmat',
+      'igrt',
+      'cbct',
+      'sib',
+      'crm',
+      'emvi',
+      'tme',
+      'papillon',
+      'watch and wait',
+      'apr',
+      'dpd',
+    ],
+    badge: '4 mục',
+    status: 'active',
+    iconName: 'radiation',
+    component: RectalRadiotherapyModule,
   },
 ];
 

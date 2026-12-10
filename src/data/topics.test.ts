@@ -44,6 +44,15 @@ describe('Clinical Oncology Handbook modes & topics registry', () => {
     ]);
   });
 
+  it('assigns Rectal Cancer Radiotherapy to the Xạ trị mode', () => {
+    const rtTopics = CLINICAL_TOPICS.filter(
+      (t) => t.mode === 'radiotherapy' && t.status === 'active'
+    );
+    expect(rtTopics).toHaveLength(1);
+    expect(rtTopics[0]?.id).toBe('rectal-radiotherapy');
+    expect(rtTopics[0]?.title).toBe('Xạ trị Ung thư trực tràng');
+  });
+
   it('resolves modes cleanly by Vietnamese slug or ID', () => {
     expect(getModeBySlug('noi-khoa')?.id).toBe('internal-medicine');
     expect(getModeBySlug('xa-tri')?.id).toBe('radiotherapy');
