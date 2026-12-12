@@ -202,10 +202,14 @@ export function PlannerTab({
                 onChange={(e) =>
                   handleIntentChange(e.target.value as TreatmentIntentId)
                 }
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:border-amber-400"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-amber-400 dark:focus:bg-slate-900"
               >
                 {INTENT_OPTIONS.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
+                  <option
+                    key={opt.id}
+                    value={opt.id}
+                    className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
+                  >
                     {opt.label}
                   </option>
                 ))}
@@ -419,14 +423,23 @@ export function PlannerTab({
                   onChange={(e) =>
                     handlePresetChange(e.target.value as DosePresetId)
                   }
-                  className="w-full rounded-xl border border-amber-300/90 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none dark:border-amber-500/35 dark:bg-slate-900 dark:text-white"
+                  className="w-full rounded-xl border border-amber-300/90 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none dark:border-amber-500/35 dark:bg-slate-900 dark:text-slate-100 dark:focus:bg-slate-900"
                 >
                   {DOSE_PRESETS.map((p) => (
-                    <option key={p.id} value={p.id}>
+                    <option
+                      key={p.id}
+                      value={p.id}
+                      className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
+                    >
                       {p.label}
                     </option>
                   ))}
-                  <option value="custom">Tùy chỉnh tay (tính bù / tái xạ trị)</option>
+                  <option
+                    value="custom"
+                    className="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100"
+                  >
+                    Tùy chỉnh tay (tính bù / tái xạ trị)
+                  </option>
                 </select>
               </div>
 

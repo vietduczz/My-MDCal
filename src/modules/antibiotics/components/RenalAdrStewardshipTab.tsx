@@ -108,7 +108,7 @@ export function RenalAdrStewardshipTab({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Lọc kháng sinh trong 24 thuốc..."
-              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs text-slate-950 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 py-1.5 pr-3 pl-8 text-xs text-slate-950 focus:border-teal-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:bg-slate-900"
             />
           </div>
         </div>
