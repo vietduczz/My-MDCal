@@ -3,10 +3,12 @@ import {
   AlertOctagon,
   BookOpen,
   Calculator,
+  GraduationCap,
   ScanLine,
   ShieldAlert,
   SlidersHorizontal,
 } from 'lucide-react';
+import { TopicQuizTab } from '../../components/quiz/TopicQuizTab';
 import { calculateRectalRadiotherapy } from './calculations';
 import {
   DOSE_PRESETS,
@@ -56,6 +58,12 @@ const TABS: TabDef[] = [
     label: 'IMRT/VMAT & Ràng Buộc OAR',
     mobileLabel: 'Ràng buộc',
     icon: SlidersHorizontal,
+  },
+  {
+    id: 'quiz',
+    label: 'Ôn Tập (10 Câu)',
+    mobileLabel: 'Ôn tập',
+    icon: GraduationCap,
   },
 ];
 
@@ -174,10 +182,10 @@ export function RectalRadiotherapyModule() {
         </p>
       </div>
 
-      {/* 4-TAB NAVIGATION BAR (Desktop & Tablet) */}
+      {/* 5-TAB NAVIGATION BAR (Desktop & Tablet) */}
       <nav
         aria-label="Các mục Xạ trị Ung thư trực tràng"
-        className="hidden gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs sm:grid sm:grid-cols-4 dark:border-slate-800 dark:bg-[#111827]"
+        className="hidden gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs sm:grid sm:grid-cols-5 dark:border-slate-800 dark:bg-[#111827]"
       >
         {TABS.map((tab) => {
           const Icon = tab.icon;
@@ -225,14 +233,21 @@ export function RectalRadiotherapyModule() {
             activeConstraintProfile={calculationResult.regimen.constraintProfile}
           />
         )}
+        {activeTab === 'quiz' && (
+          <TopicQuizTab
+            topicId="rectal-radiotherapy"
+            topicTitle="Xạ trị Ung thư trực tràng"
+            accent="amber"
+          />
+        )}
       </div>
 
       {/* MOBILE STICKY BOTTOM QUICK-TAB NAV (< sm) */}
       <nav
-        aria-label="Điều hướng nhanh 4 mục Xạ trị Ung thư trực tràng"
+        aria-label="Điều hướng nhanh 5 mục Xạ trị Ung thư trực tràng"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden dark:border-slate-800 dark:bg-[#0f172a]/95"
       >
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;

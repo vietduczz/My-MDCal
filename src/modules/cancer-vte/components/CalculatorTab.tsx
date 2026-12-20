@@ -33,7 +33,12 @@ import type {
   LiverFunctionStatus,
 } from '../types';
 
-export type CancerVteTabId = 'calculator' | 'scores' | 'reversal' | 'safety';
+export type CancerVteTabId =
+  | 'calculator'
+  | 'scores'
+  | 'reversal'
+  | 'safety'
+  | 'quiz';
 
 interface CalculatorTabProps {
   form: CancerVteFormState;

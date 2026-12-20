@@ -38,7 +38,12 @@ import type {
   ScrUnit,
 } from '../types';
 
-export type AntibioticsTabId = 'calculator' | 'infusion' | 'scores_diseases' | 'renal_adr';
+export type AntibioticsTabId =
+  | 'calculator'
+  | 'infusion'
+  | 'scores_diseases'
+  | 'renal_adr'
+  | 'quiz';
 
 interface CalculatorTabProps {
   form: AntibioticsFormState;

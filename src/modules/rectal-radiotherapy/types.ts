@@ -2,7 +2,8 @@ export type RectalRtTabId =
   | 'planner'
   | 'regimens'
   | 'volumes'
-  | 'constraints';
+  | 'constraints'
+  | 'quiz';
 
 export type TreatmentIntentId =
   | 'neoadjuvant_lcrt'

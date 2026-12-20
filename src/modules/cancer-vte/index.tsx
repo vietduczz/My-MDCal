@@ -4,10 +4,12 @@ import {
   ArrowRight,
   Calculator,
   ClipboardList,
+  GraduationCap,
   ShieldAlert,
   Syringe,
   X,
 } from 'lucide-react';
+import { TopicQuizTab } from '../../components/quiz/TopicQuizTab';
 import { calculateCancerVte } from './calculations';
 import { INITIAL_CANCER_VTE_FORM, SAMPLE_CANCER_VTE_FORM } from './constants';
 import { CalculatorTab, type CancerVteTabId } from './components/CalculatorTab';
@@ -47,6 +49,12 @@ const TABS: TabDef[] = [
     label: 'Chống Chỉ Định & 6 Cảnh Báo',
     mobileLabel: 'An toàn',
     icon: ShieldAlert,
+  },
+  {
+    id: 'quiz',
+    label: 'Ôn Tập (10 Câu)',
+    mobileLabel: 'Ôn tập',
+    icon: GraduationCap,
   },
 ];
 
@@ -189,10 +197,10 @@ export function CancerVteModule() {
         </p>
       </div>
 
-      {/* 4-TAB CLINICAL NAVIGATION BAR (Desktop & Tablet) */}
+      {/* 5-TAB CLINICAL NAVIGATION BAR (Desktop & Tablet) */}
       <nav
         aria-label="Các mục Huyết khối tĩnh mạch Ung thư"
-        className="hidden gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs sm:grid sm:grid-cols-4 dark:border-slate-800 dark:bg-[#111827]"
+        className="hidden gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs sm:grid sm:grid-cols-5 dark:border-slate-800 dark:bg-[#111827]"
       >
         {TABS.map((tab) => {
           const Icon = tab.icon;
@@ -239,14 +247,21 @@ export function CancerVteModule() {
           <ReversalPeriopTab weightKgInput={form.weightKg} />
         )}
         {activeTab === 'safety' && <SafetyContraindicationsTab />}
+        {activeTab === 'quiz' && (
+          <TopicQuizTab
+            topicId="cancer-vte"
+            topicTitle="Huyết khối tĩnh mạch Ung thư"
+            accent="teal"
+          />
+        )}
       </div>
 
       {/* MOBILE STICKY BOTTOM QUICK-TAB NAV (< sm — avoids duplicate top tab grid on phones!) */}
       <nav
-        aria-label="Điều hướng nhanh 4 mục Huyết khối tĩnh mạch Ung thư"
+        aria-label="Điều hướng nhanh 5 mục Huyết khối tĩnh mạch Ung thư"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden dark:border-slate-800 dark:bg-[#0f172a]/95"
       >
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
