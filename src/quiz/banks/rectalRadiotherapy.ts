@@ -253,6 +253,514 @@ export const RECTAL_RADIOTHERAPY_QUIZ_BANK: TopicQuizBank = {
       explanation:
         'IMRT/VMAT (6 MV, VMAT 2 cung < 15 phút) với tư thế nằm ngửa (Supine) tái lập chính xác nhất, thoải mái (kể cả BN hậu phẫu/có HMNT) và dễ ghép ảnh với MRI T2 không xóa mỡ.',
     },
+    {
+      id: 'rectrt-c17',
+      type: 'mcq',
+      category: 'Phân tầng vị trí u & Nguy cơ cao MRI',
+      prompt:
+        'Cách phân loại vị trí u trực tràng (khoảng cách từ rìa hậu môn) và bộ 5 yếu tố nguy cơ cao trên MRI chỉ định chiến lược TNT trong app gồm:',
+      options: [
+        'Thấp ≤ 5 cm · Giữa 5–10 cm · Cao > 10 cm; nguy cơ cao MRI: cT4, CRM < 1 mm, EMVI (+), cN2, hoặc hạch thành bên chậu',
+        'Thấp ≤ 2 cm · Giữa 2–15 cm · Cao > 15 cm; chỉ có cT2N0 mới làm TNT',
+        'Chỉ dựa vào tuổi bệnh nhân mà không cần đánh giá CRM hay EMVI trên MRI',
+        'Thấp ≤ 8 cm · Cao > 8 cm; chỉ làm TNT khi đã có di căn gan đa ổ',
+      ],
+      correctOption:
+        'Thấp ≤ 5 cm · Giữa 5–10 cm · Cao > 10 cm; nguy cơ cao MRI: cT4, CRM < 1 mm, EMVI (+), cN2, hoặc hạch thành bên chậu',
+      explanation:
+        'App phân loại vị trí u trực tràng: ≤ 5 cm (thấp), 5–10 cm (giữa), > 10 cm (cao). Các yếu tố nguy cơ cao trên MRI gồm cT4, CRM < 1 mm, EMVI (+), cN2 và hạch thành bên chậu → gợi ý chiến lược TNT (ưu tiên PRODIGE 23 theo SFRO 2025).',
+    },
+    {
+      id: 'rectrt-c18',
+      type: 'mcq',
+      category: 'Phác đồ liều LCRT chuẩn & Boost',
+      prompt:
+        'Trong phác đồ Tân bổ trợ chuẩn LCRT, mức liều khuyến cáo cho SIB, tuần tự (CD), khối u cT4 và hạch to không mổ (VD: hạch bẹn) lần lượt là:',
+      options: [
+        'SIB: PTV-SR 45 Gy (1,8 Gy/fx) + PTV-HR 50 Gy (2,0 Gy/fx) / 25 fx; CD: 50,4 Gy / 28 fx; cT4 boost 54–55,8 Gy (hoặc 54 Gy/27 fx SIB); hạch to không mổ: 60 Gy / 30 fx',
+        'SIB: 25 Gy / 5 fx cho mọi bệnh nhân; cT4 không bao giờ vượt 45 Gy',
+        'CD: 30 Gy / 10 fx; hạch bẹn không mổ chỉ chiếu 20 Gy / 5 fx',
+        'SIB: PTV-SR 60 Gy + PTV-HR 70 Gy / 35 fx cho mọi ca cT3N0',
+      ],
+      correctOption:
+        'SIB: PTV-SR 45 Gy (1,8 Gy/fx) + PTV-HR 50 Gy (2,0 Gy/fx) / 25 fx; CD: 50,4 Gy / 28 fx; cT4 boost 54–55,8 Gy (hoặc 54 Gy/27 fx SIB); hạch to không mổ: 60 Gy / 30 fx',
+      explanation:
+        'LCRT chuẩn: SIB 45/50 Gy trong 25 fx hoặc CD 45 + 5,4 = 50,4 Gy trong 28 fx; cT4 xem xét boost PTV-HR 54–55,8 Gy (30–31 fx CD hoặc 54 Gy/27 fx SIB); hạch to không phẫu thuật (như hạch bẹn) có thể tăng liều đến 60 Gy/30 fx.',
+    },
+    {
+      id: 'rectrt-c19',
+      type: 'mcq',
+      category: 'Chuỗi hóa trị TNT · PRODIGE 23 vs RAPIDO',
+      prompt:
+        'So sánh trình tự hóa trị kết hợp trong hai nhánh TNT kinh điển PRODIGE 23 và RAPIDO:',
+      options: [
+        'PRODIGE 23: dẫn đầu 6 chu kỳ mFOLFIRINOX → LCRT CAP50 (Capecitabine 800 mg/m² × 2) → TME → bổ trợ 3 tháng; RAPIDO: SCRT 25 Gy/5 fx → củng cố 6 chu kỳ CAPOX hoặc 9 chu kỳ FOLFOX4 → TME',
+        'PRODIGE 23: SCRT 25 Gy/5 fx trước rồi hóa trị 3 chu kỳ CAPOX; RAPIDO: mFOLFIRINOX đồng thời 5 ngày xạ',
+        'Cả hai nhánh đều không dùng hóa trị toàn thân trước phẫu thuật TME',
+        'PRODIGE 23 dùng 12 chu kỳ FOLFOX4 sau mổ mà không xạ trị',
+      ],
+      correctOption:
+        'PRODIGE 23: dẫn đầu 6 chu kỳ mFOLFIRINOX → LCRT CAP50 (Capecitabine 800 mg/m² × 2) → TME → bổ trợ 3 tháng; RAPIDO: SCRT 25 Gy/5 fx → củng cố 6 chu kỳ CAPOX hoặc 9 chu kỳ FOLFOX4 → TME',
+      explanation:
+        'PRODIGE 23 (ưu tiên SFRO 2025): 6 chu kỳ mFOLFIRINOX dẫn đầu → LCRT CAP50 (50 Gy/25 fx + Capecitabine 800 mg/m² × 2) → TME (6–8 tuần) → bổ trợ 3 tháng. RAPIDO: SCRT 25 Gy/5 fx → 6 chu kỳ CAPOX hoặc 9 chu kỳ FOLFOX4 củng cố → TME (~18–24 tuần sau SCRT).',
+    },
+    {
+      id: 'rectrt-c20',
+      type: 'mcq',
+      category: 'Xạ trị hậu phẫu (Adjuvant R0 vs R1/R2)',
+      prompt:
+        'Khi bệnh nhân có chỉ định xạ trị hậu phẫu (pT3–T4, pN+ hoặc R1/R2 chưa xạ tiền phẫu), mức liều PTV-HR khuyến cáo cho diện cắt âm tính (R0) và còn u vi thể/đại thể (R1/R2) lần lượt là:',
+      options: [
+        'R0: PTV-SR 45 Gy + PTV-HR 54–55,8 Gy (CD) hoặc 54 Gy/27 fx (SIB); R1/R2: PTV-HR 54–59,4 Gy (CD) hoặc 54–60 Gy (SIB/CD) — giảm boost nếu ruột non sát giường mổ',
+        'R0: 25 Gy/5 fx; R1/R2: 30 Gy/10 fx không hóa trị đồng thời',
+        'R0: 70 Gy/35 fx; R1/R2: 80 Gy/40 fx bất kể vị trí ruột non',
+        'Không có sự khác biệt liều giữa R0 và R1/R2 và luôn chỉ chiếu 36 Gy',
+      ],
+      correctOption:
+        'R0: PTV-SR 45 Gy + PTV-HR 54–55,8 Gy (CD) hoặc 54 Gy/27 fx (SIB); R1/R2: PTV-HR 54–59,4 Gy (CD) hoặc 54–60 Gy (SIB/CD) — giảm boost nếu ruột non sát giường mổ',
+      explanation:
+        'Xạ trị hậu phẫu (kèm Capecitabine hoặc 5-FU đồng thời): R0 chiếu PTV-SR 45 Gy + PTV-HR 54–55,8 Gy (CD) hoặc 54 Gy/27 fx (SIB); R1/R2 tăng PTV-HR lên 54–59,4 Gy (CD) hoặc 54–60 Gy (SIB/CD), nhưng phải giảm liều boost nếu quai ruột non nằm sát giường mổ.',
+    },
+    {
+      id: 'rectrt-c21',
+      type: 'mcq',
+      category: 'Bảo tồn trực tràng · Chọn lọc & Watch & Wait',
+      prompt:
+        'Tiêu chuẩn chọn lọc bệnh nhân và lịch theo dõi Watch & Wait chuẩn trong chiến lược bảo tồn trực tràng (OPRA / GRECCAR 2 / GRECCAR 12) là:',
+      options: [
+        'cT2–T3 < 4 cm, N0–N1 (< 3 hạch < 8 mm) đáp ứng tốt (u tồn dư ≤ 2 cm) hoặc từ chối/không mổ được; theo dõi Watch & Wait bằng MRI + nội soi mỗi 3–4 tháng trong 2 năm đầu (hoặc cắt u qua đường hậu môn GRECCAR 2)',
+        'Áp dụng cho mọi khối u cT4b xâm lấn bàng quang có N2',
+        'Chỉ cần chụp X-quang phổi mỗi 12 tháng mà không cần MRI hay nội soi trực tràng',
+        'Chỉ theo dõi 1 lần duy nhất sau 2 năm',
+      ],
+      correctOption:
+        'cT2–T3 < 4 cm, N0–N1 (< 3 hạch < 8 mm) đáp ứng tốt (u tồn dư ≤ 2 cm) hoặc từ chối/không mổ được; theo dõi Watch & Wait bằng MRI + nội soi mỗi 3–4 tháng trong 2 năm đầu (hoặc cắt u qua đường hậu môn GRECCAR 2)',
+      explanation:
+        'Bảo tồn trực tràng đòi hỏi chọn lọc nghiêm ngặt (cT2–T3 < 4 cm, N0–N1 với < 3 hạch < 8 mm, đáp ứng tốt tồn dư ≤ 2 cm) và giám sát Watch & Wait chặt chẽ bằng MRI tiểu khung + nội soi mỗi 3–4 tháng trong 2 năm đầu (hoặc cắt u qua đường hậu môn theo GRECCAR 2).',
+    },
+    {
+      id: 'rectrt-c22',
+      type: 'mcq',
+      category: 'Bảo tồn trực tràng · Tăng liều nội khoang',
+      prompt:
+        'Hai phương pháp tăng liều nội khoang sau xạ ngoài CAP50 để tối đa hóa tỷ lệ bảo tồn trực tràng (OPERA & áp sát HDR) có thông số chuẩn là:',
+      options: [
+        'Xạ tiếp xúc Papillon 50 kVp: 90–110 Gy / 3–4 fx (OPERA nâng tỷ lệ bảo tồn 3 năm lên 81% vs 59%); hoặc áp sát suất liều cao HDR Ir-192: 30 Gy / 3 fx hàng tuần',
+        'Xạ tiếp xúc Papillon 15 MV: 20 Gy / 10 fx; hoặc HDR Ir-192: 5 Gy × 1 fx duy nhất',
+        'Chỉ tăng liều bằng 2D hộp 4 trường chiếu thêm 40 Gy',
+        'Xạ áp sát liều thấp 10 Gy trong 10 tuần liên tục',
+      ],
+      correctOption:
+        'Xạ tiếp xúc Papillon 50 kVp: 90–110 Gy / 3–4 fx (OPERA nâng tỷ lệ bảo tồn 3 năm lên 81% vs 59%); hoặc áp sát suất liều cao HDR Ir-192: 30 Gy / 3 fx hàng tuần',
+      explanation:
+        'Thử nghiệm OPERA chứng minh tăng liều nội khoang bằng xạ tiếp xúc Papillon 50 kVp (90–110 Gy / 3–4 fx) nâng tỷ lệ bảo tồn trực tràng 3 năm lên 81% so với 59%; lựa chọn khác là áp sát HDR Ir-192 (30 Gy / 3 fx hàng tuần sau xạ ngoài).',
+    },
+    {
+      id: 'rectrt-c23',
+      type: 'mcq',
+      category: 'Xạ trị triệu chứng (Palliative / RAPASH)',
+      prompt:
+        'Các phác đồ liều chuẩn trong Xạ trị triệu chứng ung thư trực tràng (chảy máu, đau chậu, mót rặn, bán tắc) và hiệu quả đáp ứng là:',
+      options: [
+        '25 Gy / 5 fx, 30 Gy / 10 fx, 20 Gy / 5 fx, hoặc 8–10 Gy × 1 fx cầm máu cấp (thường không hóa trị đồng thời); tỷ lệ cầm máu đạt 85–100% và giảm đau 75–95%',
+        '50,4 Gy / 28 fx kết hợp 6 chu kỳ mFOLFIRINOX cho bệnh nhân suy kiệt nặng',
+        'Chỉ có duy nhất phác đồ 45 Gy / 25 fx kèm 5-FU liên tục',
+        'Xạ trị triệu chứng hầu như không có tác dụng cầm máu (< 20%)',
+      ],
+      correctOption:
+        '25 Gy / 5 fx, 30 Gy / 10 fx, 20 Gy / 5 fx, hoặc 8–10 Gy × 1 fx cầm máu cấp (thường không hóa trị đồng thời); tỷ lệ cầm máu đạt 85–100% và giảm đau 75–95%',
+      explanation:
+        'Xạ trị triệu chứng (RAPASH / East Midlands): dùng 25 Gy/5 fx, 30 Gy/10 fx, 20 Gy/5 fx hoặc 8–10 Gy × 1 fx (có thể lặp lại nếu cần) cho bệnh di căn xa không triệt căn hoặc BN suy kiệt; thường không hóa trị đồng thời; cầm máu 85–100%, giảm đau 75–95%.',
+    },
+    {
+      id: 'rectrt-c24',
+      type: 'fill_blank',
+      category: 'Phác đồ TNT · PRODIGE 23',
+      prompt:
+        'Trong phác đồ Tân bổ trợ toàn phần TNT nhánh PRODIGE 23 (ưu tiên SFRO 2025), bệnh nhân được hóa trị dẫn đầu ______ chu kỳ mFOLFIRINOX trước khi bước vào hóa xạ trị đồng thời LCRT CAP50.',
+      inputMode: 'numeric',
+      expectedNumber: 6,
+      tolerance: 0,
+      displayAnswer: '6',
+      unit: 'chu kỳ',
+      placeholder: 'Nhập số chu kỳ...',
+      explanation:
+        'PRODIGE 23 gồm 6 chu kỳ mFOLFIRINOX dẫn đầu → LCRT CAP50 (50 Gy/25 fx + Capecitabine 800 mg/m² × 2) → TME sau 6–8 tuần → hóa trị bổ trợ 3 tháng, giúp tăng pCR (~28% vs 12%) và OS 5 năm (86,9% vs 80%).',
+    },
+    {
+      id: 'rectrt-c25',
+      type: 'fill_blank',
+      category: 'Khoanh định OAR · Khoang ruột (Spc_Bowel)',
+      prompt:
+        'Theo chuẩn AAPM TG-263 (ESTRO 2026), thể tích Khoang ruột (Spc_Bowel) bắt buộc được khoanh định mở rộng lên phía trên bờ trên của PTV tối thiểu ______ cm (loại trừ trực tràng, cơ, xương, mạch lớn, bàng quang và tử cung).',
+      inputMode: 'numeric',
+      expectedNumber: 2,
+      tolerance: 0,
+      displayAnswer: '2',
+      unit: 'cm',
+      placeholder: 'Nhập cm...',
+      explanation:
+        'Khoang phúc mạc chứa ruột non/ruột già (Spc_Bowel) được vẽ lên trên bờ trên PTV 2 cm, trừ trực tràng, cơ, xương, mạch lớn, bàng quang và tử cung — đây là OAR ưu tiên #1 khi tối ưu hóa kế hoạch.',
+    },
+    {
+      id: 'rectrt-c26',
+      type: 'true_false',
+      category: 'Chuẩn bị Trực tràng trên CT mô phỏng',
+      prompt:
+        'Khi chụp CT mô phỏng xạ trị ung thư trực tràng, nên bơm gel cản quang vào lòng trực tràng thường quy để phân định rõ ranh giới khối u.',
+      correctAnswer: false,
+      explanation:
+        'SAI. Theo đồng thuận mạnh ESTRO 2026: KHÔNG bơm gel trực tràng khi chụp CT mô phỏng vì gel làm giãn, biến dạng giải phẫu và đẩy khối u lên cao (trực tràng phải rỗng với đường kính ≤ 4 cm).',
+    },
+    {
+      id: 'rectrt-c27',
+      type: 'mcq',
+      category: 'Thông số CT mô phỏng & Ghép ảnh MRI',
+      prompt:
+        'Giới hạn quét, độ dày lát cắt và chuỗi xung MRI ghép ảnh chuẩn khi chụp CT mô phỏng ung thư trực tràng (ESTRO 2026 & SFRO 2025) là:',
+      options: [
+        'Quét từ khe liên đốt L2–L3 đến dưới mấu chuyển nhỏ 2 cm; độ dày lát cắt ≤ 3 mm (chuẩn 2–3 mm, tối đa 5 mm), tiêm cản quang TM, đặt hạt cản quang rìa hậu môn và ghép ảnh với MRI chuỗi T2 không xóa mỡ',
+        'Quét từ đốt sống ngực T4 đến khớp gối; lát cắt 10 mm và không cần tiêm cản quang hay ghép ảnh MRI',
+        'Chỉ quét khu trú 5 cm quanh khối u với lát cắt 8 mm',
+        'Ghép ảnh bắt buộc với phim chụp X-quang khung chậu thường quy thay cho MRI',
+      ],
+      correctOption:
+        'Quét từ khe liên đốt L2–L3 đến dưới mấu chuyển nhỏ 2 cm; độ dày lát cắt ≤ 3 mm (chuẩn 2–3 mm, tối đa 5 mm), tiêm cản quang TM, đặt hạt cản quang rìa hậu môn và ghép ảnh với MRI chuỗi T2 không xóa mỡ',
+      explanation:
+        'Thông số CT mô phỏng chuẩn: giới hạn L2–L3 → dưới mấu chuyển nhỏ 2 cm; lát cắt ≤ 3 mm (2–3 mm; max 5 mm); tiêm cản quang TM; đặt hạt cản quang tại rìa hậu môn (dây chì sẹo tầng sinh môn nếu sau APR); ghép ảnh với MRI tiểu khung chuỗi T2 không xóa mỡ.',
+    },
+    {
+      id: 'rectrt-c28',
+      type: 'true_false',
+      category: 'Vật lý CT mô phỏng & Tư thế Bellyboard',
+      prompt:
+        'Nếu trên phim CT mô phỏng có cản quang đường uống hoặc bóng khí lớn trong trực tràng, cần gán lại mật độ (density override) khi tối ưu hóa kế hoạch; còn tư thế nằm sấp (Prone) trên tấm Bellyboard là lựa chọn thay thế khi ưu tiên đẩy ruột non (đặc biệt với 3D-CRT).',
+      correctAnswer: true,
+      explanation:
+        'ĐÚNG. Density override giúp tránh sai lệch tính toán phân bố liều do cản quang đậm đặc hoặc bóng khí lớn; tư thế nằm sấp trên tấm Bellyboard là phương án thay thế cho tư thế nằm ngửa chuẩn khi cần tối đa hóa việc đẩy quai ruột non (đặc biệt khi xạ 3D-CRT).',
+    },
+    {
+      id: 'rectrt-c29',
+      type: 'mcq',
+      category: 'IGRT & Giao thức Đèn Giao Thông (ESTRO 2026)',
+      prompt:
+        'Khi triển khai CBCT 3D hằng ngày theo Giao thức Đèn Giao Thông (Traffic Light Protocol — ESTRO 2026), dấu hiệu nào yêu cầu đánh giá chụp CT mô phỏng và lập kế hoạch lại (Rescan/Replan)?',
+      options: [
+        'Bàng quang tụt vào PTV, ruột non sa vào vùng liều cao, trực tràng giãn > 4 cm không cải thiện sau chuẩn bị lại, hoặc thay đổi đường viền cơ thể lớn',
+        'Bệnh nhân giảm nhẹ 0,3 kg cân nặng nhưng bàng quang và trực tràng khớp hoàn toàn',
+        'Trực tràng rỗng có đường kính 2,5 cm ổn định mọi buổi chiếu',
+        'Chênh lệch vị trí xương chậu 1 mm đã được bàn máy tự động chỉnh sửa',
+      ],
+      correctOption:
+        'Bàng quang tụt vào PTV, ruột non sa vào vùng liều cao, trực tràng giãn > 4 cm không cải thiện sau chuẩn bị lại, hoặc thay đổi đường viền cơ thể lớn',
+      explanation:
+        'Giao thức Đèn Giao Thông (Traffic Light Protocol — ESTRO 2026) đánh giá cả khớp xương lẫn mô mềm trên CBCT hằng ngày: nếu bàng quang tụt vào PTV, ruột non sa vào vùng liều cao, trực tràng giãn > 4 cm dai dẳng hoặc đường viền cơ thể thay đổi lớn → xét Rescan/Replan.',
+    },
+    {
+      id: 'rectrt-c30',
+      type: 'mcq',
+      category: 'Khoanh định CTV-HR tiền phẫu (SFRO / RTOG)',
+      prompt:
+        'Trong xạ trị tiền phẫu ung thư trực tràng, quy tắc biên mở rộng chuẩn cho CTV-HR (nguy cơ cao / vùng Boost) quanh GTVp, quanh GTVn và ở giai đoạn T4 lần lượt là:',
+      options: [
+        'GTVp + toàn bộ chu vi trực tràng + biên trên–dưới 1,5–2 cm (kèm mạc treo & khoang trước xương cùng ngang mức u); GTVn + biên 10–15 mm (trừ xương, cơ, khí không xâm lấn); T4 thêm biên 1–2 cm vào cơ quan lân cận bị xâm lấn',
+        'GTVp + biên 2 mm đều các hướng, không cần bao phủ chu vi trực tràng và mạc treo',
+        'GTVn + biên 30 mm bao trùm toàn bộ xương chậu',
+        'Khối u T4 không được mở rộng biên vào cơ quan bị xâm lấn',
+      ],
+      correctOption:
+        'GTVp + toàn bộ chu vi trực tràng + biên trên–dưới 1,5–2 cm (kèm mạc treo & khoang trước xương cùng ngang mức u); GTVn + biên 10–15 mm (trừ xương, cơ, khí không xâm lấn); T4 thêm biên 1–2 cm vào cơ quan lân cận bị xâm lấn',
+      explanation:
+        'CTV-HR tiền phẫu bao gồm GTVp + chu vi trực tràng + biên trên–dưới 1,5–2 cm + mạc treo trực tràng & khoang trước xương cùng ngang mức u; GTVn + 10–15 mm (cắt bỏ xương/cơ/khí không xâm lấn); T4 mở rộng 1–2 cm vào cơ quan xâm lấn.',
+    },
+    {
+      id: 'rectrt-c31',
+      type: 'mcq',
+      category: 'Khoanh định CTV-SR tiền phẫu (Mạc treo & Chậu trong)',
+      prompt:
+        'Trong khoanh định thể tích dự phòng CTV-SR (CTVe) tiền phẫu, các thông số giải phẫu ĐÚNG cho khoang trước xương cùng, hạch chậu trong 2 bên và thành sau bàng quang là:',
+      options: [
+        'Khoang trước xương cùng ra trước 10 mm đến hết xương cụt; hạch chậu trong biên 7 mm quanh mạch (T3N0 có thể dừng bờ trên ngang S2–S3 / chỗ chia ĐM mạc treo tràng dưới); thêm biên 1–1,5 cm vào thành sau bàng quang',
+        'Khoang trước xương cùng không cần vẽ nếu u ở trực tràng thấp',
+        'Hạch chậu trong biên 25 mm lên tận đốt sống L1 cho mọi ca T3N0',
+        'Tuyệt đối không mở rộng biên vào thành sau bàng quang',
+      ],
+      correctOption:
+        'Khoang trước xương cùng ra trước 10 mm đến hết xương cụt; hạch chậu trong biên 7 mm quanh mạch (T3N0 có thể dừng bờ trên ngang S2–S3 / chỗ chia ĐM mạc treo tràng dưới); thêm biên 1–1,5 cm vào thành sau bàng quang',
+      explanation:
+        'CTV-SR tiền phẫu: CTV-HR + toàn bộ mạc treo trực tràng (L5–S1 đến sàn chậu hoặc cách u ≥ 2 cm xuống dưới) + khoang trước xương cùng (ra trước 10 mm, hết xương cụt) + hạch chậu trong (biên 7 mm, từ chia ĐM chậu chung đến cơ nâng hậu môn; T3N0 có thể dừng bờ trên ngang S2–S3) + biên 1–1,5 cm vào thành sau bàng quang.',
+    },
+    {
+      id: 'rectrt-c32',
+      type: 'fill_blank',
+      category: 'Vùng hạch mở rộng · Hạch bịt',
+      prompt:
+        'Khi khối u trực tràng giai đoạn T4 xâm lấn cơ quan phía trước (bàng quang, TTL, âm đạo, cổ tử cung) hoặc có hạch vùng thành bên/bịt, nhóm Hạch bịt (Ilio-obturator) được vẽ với chiều rộng ______ cm nằm giữa bó mạch chậu trong và bó mạch chậu ngoài 2 bên.',
+      inputMode: 'numeric',
+      expectedNumber: 1.8,
+      tolerance: 0.05,
+      displayAnswer: '1,8',
+      unit: 'cm',
+      placeholder: 'VD: 1,8',
+      explanation:
+        'Hạch bịt (Ilio-obturator) là dải mô rộng 1,8 cm nằm giữa mạch chậu trong và mạch chậu ngoài; không vẽ thường quy mà chỉ định khi T4 xâm lấn cơ quan trước hoặc có di căn hạch vùng này.',
+    },
+    {
+      id: 'rectrt-c33',
+      type: 'true_false',
+      category: 'Vùng hạch mở rộng · Hạch chậu ngoài',
+      prompt:
+        'Khi khối u trực tràng xâm lấn cơ quan phía trước (T4), xâm lấn cơ thắt ngoài hậu môn, hoặc có hạch chậu ngoài/bịt/bẹn dương tính, bắt buộc phải vẽ mở rộng nhóm Hạch chậu ngoài (biên 7–10 mm phía trước–ngoài bó mạch chậu ngoài).',
+      correctAnswer: true,
+      explanation:
+        'ĐÚNG. Hạch chậu ngoài (biên 7–10 mm trước–ngoài mạch) chỉ vẽ chọn lọc khi T4 xâm lấn cơ quan trước, xâm lấn cơ thắt ngoài hậu môn, hoặc có hạch chậu ngoài / hạch bịt / hạch bẹn (+).',
+    },
+    {
+      id: 'rectrt-c34',
+      type: 'fill_blank',
+      category: 'Quy tắc bao phủ Ống hậu môn',
+      prompt:
+        'Bắt buộc bao phủ toàn bộ Ống hậu môn vào thể tích CTV khi khối u xâm lấn ống hậu môn hoặc nằm cách chỗ nối hậu môn–trực tràng dưới ______ cm.',
+      inputMode: 'numeric',
+      expectedNumber: 1,
+      tolerance: 0,
+      displayAnswer: '1',
+      unit: 'cm',
+      placeholder: 'Nhập cm...',
+      explanation:
+        'Ống hậu môn phải được bao phủ vào CTV (và đặt hạt cản quang tại rìa hậu môn trên CT mô phỏng) khi u cách chỗ nối hậu môn–trực tràng < 1 cm hoặc có xâm lấn ống hậu môn.',
+    },
+    {
+      id: 'rectrt-c35',
+      type: 'mcq',
+      category: 'Khoanh định CTV hậu phẫu (R1/R2 & Miệng nối)',
+      prompt:
+        'Trong xạ trị hậu phẫu ung thư trực tràng (sau cắt đoạn có miệng nối), quy tắc vẽ CTV-P khi còn diện cắt dương tính/u tồn dư (R1/R2) và ranh giới trên–dưới của CTV-SR quanh miệng nối là:',
+      options: [
+        'R1/R2: vẽ CTV-P = diện cắt dương tính / u tồn dư + biên 1–2 cm; CTV-SR: bờ trên ít nhất 1 cm trên miệng nối (thường tới L5–S1), bờ dưới sàn chậu hoặc ít nhất 1 cm dưới miệng nối/mỏm cụt trực tràng',
+        'Không cần bao phủ miệng nối trong CTV-SR hậu phẫu',
+        'CTV-P chỉ cần vẽ đúng 2 mm quanh diện cắt dương tính',
+        'Bờ trên CTV-SR luôn dừng dưới miệng nối 2 cm',
+      ],
+      correctOption:
+        'R1/R2: vẽ CTV-P = diện cắt dương tính / u tồn dư + biên 1–2 cm; CTV-SR: bờ trên ít nhất 1 cm trên miệng nối (thường tới L5–S1), bờ dưới sàn chậu hoặc ít nhất 1 cm dưới miệng nối/mỏm cụt trực tràng',
+      explanation:
+        'Hậu phẫu: nếu R1/R2 khoanh định CTV-P = diện cắt (+)/u tồn dư + biên 1–2 cm; CTV-SR cần bờ trên ≥ 1 cm trên miệng nối (tới L5–S1) và bờ dưới tới sàn chậu hoặc ≥ 1 cm dưới miệng nối/mỏm cụt (sau APR bao phủ xuống tận sẹo tầng sinh môn đã dán dây chì).',
+    },
+    {
+      id: 'rectrt-c36',
+      type: 'mcq',
+      category: 'Danh mục OAR bắt buộc (AAPM TG-263)',
+      prompt:
+        'Ba cơ quan lành (OAR) BẮT BUỘC VẼ (Mandatory) theo danh mục chuẩn AAPM TG-263 trong ESTRO 2026 cho mọi kế hoạch xạ trị ung thư trực tràng là:',
+      options: [
+        'Bladder (toàn bộ bàng quang), Spc_Bowel (khoang ruột vẽ lên trên PTV 2 cm) và Femur_Head_R/L (chỏm, cổ, mấu chuyển lớn tới bờ dưới mấu chuyển nhỏ)',
+        'SpinalCord, Brainstem và Parotid_L/R',
+        'Chỉ cần vẽ Bladder; không bắt buộc vẽ khoang ruột và chỏm đùi',
+        'Lung_L/R, Heart và Esophagus',
+      ],
+      correctOption:
+        'Bladder (toàn bộ bàng quang), Spc_Bowel (khoang ruột vẽ lên trên PTV 2 cm) và Femur_Head_R/L (chỏm, cổ, mấu chuyển lớn tới bờ dưới mấu chuyển nhỏ)',
+      explanation:
+        'AAPM TG-263 (ESTRO 2026) chia 3 mức: Bắt buộc (Mandatory) = Bladder, Spc_Bowel, Femur_Head_R/L; Khuyến cáo (Recommended) = Genitals, Vagina, PenileBulb, Sphincter_Anal, Bone_Sacrum, Bag_Ostomy; Tùy chọn (Optional) = BoneMarrow, SacralPlex, Adnexa_R/L.',
+    },
+    {
+      id: 'rectrt-c37',
+      type: 'fill_blank',
+      category: 'Danh pháp AAPM TG-263 · OAR Khuyến cáo',
+      prompt:
+        'Theo danh mục chuẩn AAPM TG-263 (ESTRO 2026), cấu trúc OAR khuyến cáo vẽ khi hậu môn nhân tạo nằm trong vòng 1 cm của PTV theo trục trên–dưới có tên mã chuẩn là ______.',
+      inputMode: 'text',
+      acceptedTexts: ['Bag_Ostomy', 'Bag Ostomy', 'bag_ostomy', 'bagostomy'],
+      displayAnswer: 'Bag_Ostomy',
+      placeholder: 'Nhập mã TG-263...',
+      explanation:
+        'Mã chuẩn AAPM TG-263 cho hậu môn nhân tạo là Bag_Ostomy — khuyến cáo khoanh định và tránh điểm nóng khi nằm trong vòng 1 cm của PTV theo trục trên–dưới.',
+    },
+    {
+      id: 'rectrt-c38',
+      type: 'mcq',
+      category: 'OAR Tùy chọn theo tình huống (AAPM TG-263)',
+      prompt:
+        'Ba cấu trúc OAR tùy chọn theo tình huống gồm BoneMarrow, SacralPlex và Adnexa_R/L lần lượt cần được khoanh định trong bối cảnh nào?',
+      options: [
+        'BoneMarrow khi làm TNT hoặc hóa xạ đồng thời mạnh; SacralPlex (L4 → cổ xương đùi) khi boost hạch chậu/T4/R1–R2; Adnexa_R/L ở bệnh nhân nữ trẻ còn tuổi sinh sản',
+        'BoneMarrow chỉ vẽ cho xạ trị triệu chứng 8 Gy × 1 fx; Adnexa_R/L vẽ ở nam giới',
+        'SacralPlex chỉ vẽ cho u trực tràng cT1N0 không boost',
+        'Cả ba cấu trúc này bị cấm vẽ theo ESTRO 2026',
+      ],
+      correctOption:
+        'BoneMarrow khi làm TNT hoặc hóa xạ đồng thời mạnh; SacralPlex (L4 → cổ xương đùi) khi boost hạch chậu/T4/R1–R2; Adnexa_R/L ở bệnh nhân nữ trẻ còn tuổi sinh sản',
+      explanation:
+        'OAR tùy chọn TG-263: BoneMarrow (tủy xương chậu) quan trọng khi TNT/hóa xạ mạnh; SacralPlex (đám rối thắt lưng–cùng L4 đến cổ xương đùi) khi boost hạch chậu/T4; Adnexa_R/L (buồng trứng 2 bên) ở BN nữ còn tuổi sinh sản để tư vấn bảo tồn sinh sản.',
+    },
+    {
+      id: 'rectrt-c39',
+      type: 'mcq',
+      category: 'Kỹ thuật VMAT vs IMRT cố định & Năng lượng',
+      prompt:
+        'Về bố trí chùm tia và năng lượng photon trong xạ trị điều biến liều ung thư trực tràng (ESTRO 2026 & SFRO 2025), phát biểu nào ĐÚNG?',
+      options: [
+        'Năng lượng 6 MV đủ cho đa số BN (10–15 MV khi béo phì/u sâu lớn); VMAT 2 cung giảm thời gian chiếu (< 15 phút) hạn chế di động nội phân liều; IMRT cố định 7 trường chiếu tránh chiếu thẳng từ phía trước',
+        'VMAT 2 cung kéo dài thời gian chiếu trên 45 phút mỗi buổi',
+        'IMRT cố định nên chiếu 1 trường thẳng trực diện từ phía trước qua toàn bộ ruột non',
+        'Năng lượng 6 MV không thể thực hiện tăng liều tích hợp đồng thời (SIB)',
+      ],
+      correctOption:
+        'Năng lượng 6 MV đủ cho đa số BN (10–15 MV khi béo phì/u sâu lớn); VMAT 2 cung giảm thời gian chiếu (< 15 phút) hạn chế di động nội phân liều; IMRT cố định 7 trường chiếu tránh chiếu thẳng từ phía trước',
+      explanation:
+        'IMRT/VMAT (6 MV, hoặc 10–15 MV ở BN béo phì/u sâu lớn) cho phép làm SIB và giảm rõ độc tính ruột–bàng quang so với 3D-CRT; VMAT 2 cung rút gọn thời gian chiếu (< 15 phút); IMRT cố định 7 trường chiếu tránh chùm tia đi thẳng từ phía trước.',
+    },
+    {
+      id: 'rectrt-c40',
+      type: 'fill_blank',
+      category: 'Mục tiêu độ phủ PTV (ESTRO 2026)',
+      prompt:
+        'Theo mục tiêu độ phủ PTV của ESTRO 2026, liều gần cực đại D₂% của PTV cần giới hạn ≤ ______% liều kê toa (chấp nhận ≤ 107–110% theo ICRU 83).',
+      inputMode: 'numeric',
+      expectedNumber: 105,
+      tolerance: 0,
+      displayAnswer: '105',
+      unit: '%',
+      placeholder: 'Nhập %...',
+      explanation:
+        'Mục tiêu PTV ESTRO 2026: D99% ≥ 90%, D95% ≥ 95% (ICRU 83: D98% ≥ 95%), D50% = 100% ± 2%, và D2% ≤ 105% (chấp nhận ≤ 107–110% theo ICRU 83).',
+    },
+    {
+      id: 'rectrt-c41',
+      type: 'mcq',
+      category: 'Ràng buộc Quai ruột non riêng lẻ (LCRT)',
+      prompt:
+        'Theo QUANTEC và ESTRO 2026, ràng buộc liều LCRT cho Quai ruột non riêng lẻ (Bowel_Small) nhằm hạn chế độc tính muộn Độ 3+ là:',
+      options: [
+        'QUANTEC: V15Gy < 120 mL; ESTRO 2026: V30Gy < 200 mL (nguy cơ độc tính muộn Độ 3+ là 5%) hoặc < 300 mL (nguy cơ 10%)',
+        'V15Gy < 1.500 mL và không cần giới hạn V30Gy',
+        'V45Gy < 500 mL và Dmax < 70 Gy',
+        'Quai ruột non chịu được 60 Gy cho toàn bộ thể tích mà không gây biến chứng',
+      ],
+      correctOption:
+        'QUANTEC: V15Gy < 120 mL; ESTRO 2026: V30Gy < 200 mL (nguy cơ độc tính muộn Độ 3+ là 5%) hoặc < 300 mL (nguy cơ 10%)',
+      explanation:
+        'Bên cạnh Spc_Bowel (SFRO V15 < 830 mL, V45 < 150 mL; RTOG 0822 V35 < 180, V40 < 100, V45 < 65 mL, Dmax < 50 Gy), quai ruột non riêng lẻ cần đạt QUANTEC V15Gy < 120 mL và ESTRO 2026 V30Gy < 200 mL (5% Độ 3+) hoặc < 300 mL (10%).',
+    },
+    {
+      id: 'rectrt-c42',
+      type: 'mcq',
+      category: 'Ràng buộc OAR · Phác đồ ngắn ngày SCRT',
+      prompt:
+        'Theo RecoRad / SFRO 2025, ràng buộc liều đặc thù cho Ống tiêu hóa và Bàng quang trong phác đồ Xạ trị ngắn ngày SCRT (25 Gy / 5 fx) lần lượt là:',
+      options: [
+        'Ống tiêu hóa: V25Gy < 5 cm³; Bàng quang: V18,5Gy < 15 cm³',
+        'Ống tiêu hóa: V45Gy < 150 mL; Bàng quang: V40Gy ≤ 35%',
+        'Ống tiêu hóa: V15Gy < 830 mL; Bàng quang: V60Gy < 50%',
+        'Phác đồ SCRT không cần bất kỳ ràng buộc liều OAR nào',
+      ],
+      correctOption: 'Ống tiêu hóa: V25Gy < 5 cm³; Bàng quang: V18,5Gy < 15 cm³',
+      explanation:
+        'Trong SCRT 25 Gy / 5 fx (5 Gy/fx), tổng liều vật lý thấp hơn LCRT nhưng phân liều lớn nên áp dụng ràng buộc riêng theo RecoRad/SFRO 2025: Ống tiêu hóa V25Gy < 5 cm³ và Bàng quang V18,5Gy < 15 cm³.',
+    },
+    {
+      id: 'rectrt-c43',
+      type: 'mcq',
+      category: 'Ràng buộc Tủy xương chậu, Sigma & Sinh dục ngoài',
+      prompt:
+        'Theo SFRO 2025 trong LCRT, các giới hạn liều cho Xương chậu / Tủy xương (BoneMarrow), Đại tràng Sigma và Âm hộ lần lượt là:',
+      options: [
+        'Tủy xương chậu: V10Gy < 90%, V20Gy < 75%, V40Gy < 37%; Đại tràng Sigma: V40Gy ≤ 90 mL (D2% ≤ liều kê toa); Âm hộ: D2% < 10 Gy',
+        'Tủy xương chậu: V40Gy < 95%; Đại tràng Sigma: V40Gy ≤ 400 mL; Âm hộ: D2% < 45 Gy',
+        'Tủy xương chậu không cần giới hạn khi làm TNT; Âm hộ: Dmean < 50 Gy',
+        'Sinh dục ngoài nam: V30Gy < 90%; Âm hộ: V50Gy < 50%',
+      ],
+      correctOption:
+        'Tủy xương chậu: V10Gy < 90%, V20Gy < 75%, V40Gy < 37%; Đại tràng Sigma: V40Gy ≤ 90 mL (D2% ≤ liều kê toa); Âm hộ: D2% < 10 Gy',
+      explanation:
+        'Ràng buộc SFRO 2025 (LCRT): BoneMarrow V10Gy < 90%, V20Gy < 75%, V40Gy < 37% (rất quan trọng khi TNT); Colon_Sigmoid V40Gy ≤ 90 mL & D2% ≤ liều kê toa; Âm hộ D2% < 10 Gy; Sinh dục nam V20Gy < 50%, V30Gy < 35%.',
+    },
+    {
+      id: 'rectrt-c44',
+      type: 'fill_blank',
+      category: 'Hóa trị đồng thời · Capecitabine',
+      prompt:
+        'Trong hóa xạ trị đồng thời dài ngày (LCRT — 5 tuần), liều chuẩn quốc tế của Capecitabine uống là ______ mg/m² mỗi lần × 2 lần/ngày (hoặc 800 mg/m²/lần theo PRODIGE 23), uống 5 ngày/tuần vào ngày có xạ trị.',
+      inputMode: 'numeric',
+      expectedNumber: 825,
+      tolerance: 0,
+      displayAnswer: '825',
+      unit: 'mg/m²/lần',
+      placeholder: 'Nhập mg/m²...',
+      explanation:
+        'Capecitabine đồng thời LCRT dùng liều chuẩn 825 mg/m²/lần × 2 lần/ngày (tổng 1.650 mg/m²/ngày; riêng PRODIGE 23 dùng 800 mg/m²/lần × 2 = 1.600 mg/m²/ngày), uống 5 ngày/tuần vào các ngày chiếu xạ và làm tròn theo viên 500 mg (và 150 mg nếu có).',
+    },
+    {
+      id: 'rectrt-c45',
+      type: 'fill_blank',
+      category: 'Hướng dẫn uống Capecitabine',
+      prompt:
+        'Capecitabine đồng thời xạ trị uống 2 lần/ngày (sáng – tối cách nhau 12 giờ, 5 ngày/tuần vào ngày có xạ) cần uống sau bữa ăn ______ phút.',
+      inputMode: 'numeric',
+      expectedNumber: 30,
+      tolerance: 0,
+      displayAnswer: '30',
+      unit: 'phút',
+      placeholder: 'Nhập số phút...',
+      explanation:
+        'Capecitabine được uống trong vòng / sau bữa ăn 30 phút (sáng – tối cách nhau 12 giờ), 5 ngày/tuần vào các ngày có xạ trị trong suốt 5–5,5 tuần xạ.',
+    },
+    {
+      id: 'rectrt-c46',
+      type: 'fill_blank',
+      category: 'Hóa trị đồng thời · 5-FU truyền liên tục',
+      prompt:
+        'Khi chống chỉ định Capecitabine (CrCl < 30 mL/phút), phác đồ thay thế 5-FU truyền tĩnh mạch liên tục (225–250 mg/m²/ngày) được truyền ______ ngày/tuần trong 5 tuần xạ trị.',
+      inputMode: 'numeric',
+      expectedNumber: 5,
+      tolerance: 0,
+      displayAnswer: '5',
+      unit: 'ngày/tuần',
+      placeholder: 'Nhập số ngày...',
+      explanation:
+        '5-FU truyền tĩnh mạch liên tục (225–250 mg/m²/ngày; SFRO 2025: 250 mg/m²/ngày) qua buồng tiêm/bơm truyền 5 ngày/tuần trong 5 tuần xạ trị là phác đồ thay thế bắt buộc khi CrCl < 30 mL/phút.',
+    },
+    {
+      id: 'rectrt-c47',
+      type: 'true_false',
+      category: 'Cảnh báo độc tính Fluoropyrimidine',
+      prompt:
+        'Bắt buộc NGỪNG NGAY Capecitabine hoặc 5-FU nếu bệnh nhân xuất hiện đau thắt ngực / thiếu máu cơ tim cấp (co thắt mạch vành), tiêu chảy Độ ≥ 2, hoặc hội chứng bàn tay–bàn chân nặng.',
+      correctAnswer: true,
+      explanation:
+        'ĐÚNG. Đây là chốt an toàn bắt buộc của nhóm Fluoropyrimidine: co thắt mạch vành do 5-FU/Capecitabine có thể gây nhồi máu cơ tim hoặc rối loạn nhịp đe dọa tính mạng; tiêu chảy Độ ≥ 2 và hội chứng bàn tay–bàn chân nặng đòi hỏi ngừng thuốc kịp thời.',
+    },
+    {
+      id: 'rectrt-c48',
+      type: 'true_false',
+      category: 'Bảo tồn sinh sản · Bệnh nhân nữ trẻ',
+      prompt:
+        'Với bệnh nhân nữ còn tuổi sinh sản (≤ 50 tuổi) chuẩn bị xạ trị tiểu khung ung thư trực tràng, bắt buộc tư vấn nguy cơ vô sinh và mãn kinh sớm trước xạ (cân nhắc treo buồng trứng hoặc trữ trứng) và vẽ OAR Adnexa_R/L.',
+      correctAnswer: true,
+      explanation:
+        'ĐÚNG. Xạ trị vùng chậu gây nguy cơ rất cao suy buồng trứng, mãn kinh sớm và vô sinh → App tự động bật cảnh báo ở bệnh nhân nữ ≤ 50 tuổi để tư vấn bảo tồn sinh sản (treo buồng trứng ra khỏi trường chiếu / trữ trứng) và khoanh định Adnexa_R/L.',
+    },
+    {
+      id: 'rectrt-c49',
+      type: 'true_false',
+      category: 'So sánh Xạ trị tiền phẫu vs Hậu phẫu',
+      prompt:
+        'Xạ trị hậu phẫu (Adjuvant) được ưu tiên hơn xạ trị tiền phẫu cho ung thư trực tràng cT3–T4 vì độc tính ruột non thấp hơn và tỷ lệ kiểm soát tại chỗ cao hơn.',
+      correctAnswer: false,
+      explanation:
+        'SAI. Xạ trị TIỀN PHẪU luôn được ưu tiên hơn xạ trị hậu phẫu vì kiểm soát tại chỗ tốt hơn và độc tính ruột non thấp hơn rõ rệt (sau mổ, các quai ruột non sa xuống lấp đầy hố chậu vào vùng liều cao).',
+    },
+    {
+      id: 'rectrt-c50',
+      type: 'true_false',
+      category: 'Xạ trị ngắn ngày SCRT · Hóa trị đồng thời',
+      prompt:
+        'Phác đồ Xạ trị ngắn ngày SCRT (25 Gy / 5 phân liều, 5 Gy/fx) luôn bắt buộc uống Capecitabine đồng thời trong cả 5 ngày chiếu xạ.',
+      correctAnswer: false,
+      explanation:
+        'SAI. Phác đồ SCRT 25 Gy / 5 fx KHÔNG dùng hóa trị đồng thời trong 5 ngày chiếu xạ (cả ở nhánh SCRT đơn thuần cho BN > 75 tuổi lẫn nhánh TNT RAPIDO — trong RAPIDO, CAPOX/FOLFOX4 là hóa trị củng cố dùng SAU khi kết thúc xạ trị).',
+    },
   ],
   generators: [
     // Dynamic 1: BED / EQD2 calculation for standard regimens

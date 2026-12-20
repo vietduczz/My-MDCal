@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { CLINICAL_TOPICS } from '../data/topics';
-import { getTopicQuizBank, QUIZ_BANKS_BY_TOPIC } from './banks';
+import { loadTopicQuizBank, TOPIC_QUIZ_LOADERS } from './banks';
 import {
   buildQuizSession,
   extractNumericAnswer,
   gradeFillBlank,
   gradeQuestion,
 } from './engine';
-import type { FillBlankQuizQuestion } from './types';
+import type { FillBlankQuizQuestion, TopicQuizBank } from './types';
 
 function createSeededRng(seed: number): () => number {
   let state = seed >>> 0;
@@ -17,22 +17,87 @@ function createSeededRng(seed: number): () => number {
   };
 }
 
-describe('Clinical Quiz Engine & All 9 Topic Banks', () => {
-  it('provides a registered quiz bank for every active clinical topic', () => {
+async function loadAllBanks(): Promise<Array<[string, TopicQuizBank]>> {
+  const entries: Array<[string, TopicQuizBank]> = [];
+  for (const topicId of Object.keys(TOPIC_QUIZ_LOADERS)) {
+    const bank = await loadTopicQuizBank(topicId);
+    if (bank) entries.push([topicId, bank]);
+  }
+  return entries;
+}
+
+describe('Clinical Quiz Engine & All 9 Topic Banks (50 questions/topic)', () => {
+  it('provides exactly 50 curated questions + dynamic generators for every active topic', async () => {
     const activeTopics = CLINICAL_TOPICS.filter((t) => t.status === 'active');
     expect(activeTopics.length).toBeGreaterThanOrEqual(9);
     for (const topic of activeTopics) {
-      const bank = getTopicQuizBank(topic.id);
+      const bank = await loadTopicQuizBank(topic.id);
       expect(bank, `Missing quiz bank for topic ${topic.id}`).toBeDefined();
-      expect(bank!.curated.length).toBeGreaterThanOrEqual(12);
+      expect(
+        bank!.curated.length,
+        `Topic ${topic.id} must have exactly 50 curated questions`
+      ).toBe(50);
       expect(bank!.generators.length).toBeGreaterThanOrEqual(2);
     }
   });
 
-  it('generates 10 valid, unique, mixed-type questions for every topic', () => {
-    const rng = createSeededRng(20261220);
+  it('audits all 450 curated questions for unique IDs, unique prompts, valid MCQs, and self-grading fill-blanks', async () => {
+    const allBanks = await loadAllBanks();
+    expect(allBanks).toHaveLength(9);
 
-    for (const [topicId, bank] of Object.entries(QUIZ_BANKS_BY_TOPIC)) {
+    for (const [topicId, bank] of allBanks) {
+      const ids = new Set<string>();
+      const prompts = new Set<string>();
+
+      for (const q of bank.curated) {
+        expect(ids.has(q.id), `Duplicate ID ${q.id} in ${topicId}`).toBe(false);
+        ids.add(q.id);
+
+        const normPrompt = q.prompt.trim().toLowerCase();
+        expect(
+          prompts.has(normPrompt),
+          `Duplicate prompt in ${topicId}: ${q.id}`
+        ).toBe(false);
+        prompts.add(normPrompt);
+
+        expect(q.prompt.trim().length).toBeGreaterThan(10);
+        expect(q.explanation.trim().length).toBeGreaterThan(10);
+
+        if (q.type === 'mcq') {
+          const uniqueOptions = new Set(q.options);
+          expect(
+            uniqueOptions.size,
+            `MCQ ${q.id} in ${topicId} must have 4 distinct options`
+          ).toBe(4);
+          expect(
+            q.options,
+            `MCQ ${q.id} in ${topicId} missing correctOption`
+          ).toContain(q.correctOption);
+        }
+
+        if (q.type === 'fill_blank') {
+          expect(
+            gradeFillBlank(q, q.displayAnswer),
+            `Fill-blank ${q.id} in ${topicId} failed self-check with "${q.displayAnswer}"`
+          ).toBe(true);
+        }
+
+        if (topicId === 'antibiotics') {
+          const combined = `${q.prompt} ${q.explanation}`.toLowerCase();
+          expect(
+            combined.includes('curb-65') || combined.includes('curb 65'),
+            `Antibiotics question ${q.id} should not reference removed CURB-65`
+          ).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('generates 10 valid, unique, mixed-type questions for every topic', async () => {
+    const rng = createSeededRng(20261220);
+    const allBanks = await loadAllBanks();
+
+    for (const [topicId, bank] of allBanks) {
       const session = buildQuizSession(bank, new Set(), 10, rng);
       expect(session, `Topic ${topicId} should yield 10 questions`).toHaveLength(
         10
@@ -44,32 +109,29 @@ describe('Clinical Quiz Engine & All 9 Topic Banks', () => {
       const types = new Set(session.map((q) => q.type));
       expect(types.has('mcq')).toBe(true);
       expect(types.has('fill_blank') || types.has('true_false')).toBe(true);
-
-      for (const q of session) {
-        expect(q.prompt.trim().length).toBeGreaterThan(10);
-        expect(q.explanation.trim().length).toBeGreaterThan(10);
-        if (q.type === 'mcq') {
-          expect(q.options.length).toBeGreaterThanOrEqual(3);
-          expect(q.options).toContain(q.correctOption);
-        }
-      }
     }
   });
 
-  it('produces fresh, non-repeating questions when refreshing ("Làm mới")', () => {
+  it('supports 5 consecutive non-repeating refresh rounds (zero curated overlap across rounds 1..5)', async () => {
     const rng = createSeededRng(998877);
+    const allBanks = await loadAllBanks();
 
-    for (const [topicId, bank] of Object.entries(QUIZ_BANKS_BY_TOPIC)) {
-      const round1 = buildQuizSession(bank, new Set(), 10, rng);
-      const round1Ids = new Set(round1.map((q) => q.id));
-      const round2 = buildQuizSession(bank, round1Ids, 10, rng);
-
-      expect(round2).toHaveLength(10);
-      const novelCount = round2.filter((q) => !round1Ids.has(q.id)).length;
-      expect(
-        novelCount,
-        `Topic ${topicId} should have at least 7 fresh questions on refresh`
-      ).toBeGreaterThanOrEqual(7);
+    for (const [topicId, bank] of allBanks) {
+      const seenCuratedIds = new Set<string>();
+      for (let round = 1; round <= 5; round++) {
+        const session = buildQuizSession(bank, seenCuratedIds, 10, rng);
+        expect(session).toHaveLength(10);
+        for (const q of session) {
+          if (!q.isDynamic) {
+            expect(
+              seenCuratedIds.has(q.id),
+              `Topic ${topicId} repeated curated ID ${q.id} on round ${round}`
+            ).toBe(false);
+            seenCuratedIds.add(q.id);
+          }
+        }
+      }
+      expect(seenCuratedIds.size).toBeGreaterThanOrEqual(35);
     }
   });
 
@@ -114,8 +176,8 @@ describe('Clinical Quiz Engine & All 9 Topic Banks', () => {
     expect(gradeQuestion(q, 'CYP3A4').isCorrect).toBe(false);
   });
 
-  it('grades MCQ and True/False accurately with clear display strings', () => {
-    const bank = getTopicQuizBank('rectal-radiotherapy')!;
+  it('grades MCQ and True/False accurately with clear display strings', async () => {
+    const bank = (await loadTopicQuizBank('rectal-radiotherapy'))!;
     const mcq = bank.curated.find((q) => q.type === 'mcq')!;
     const tf = bank.curated.find((q) => q.type === 'true_false')!;
 

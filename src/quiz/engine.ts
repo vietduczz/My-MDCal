@@ -62,7 +62,10 @@ export function gradeFillBlank(
   const normalizedUser = normalizeAnswerToken(trimmed);
   if (!normalizedUser) return false;
 
-  const accepted = question.acceptedTexts ?? [question.displayAnswer];
+  const accepted = [
+    ...(question.acceptedTexts ?? []),
+    question.displayAnswer,
+  ];
   return accepted.some((acc) => {
     const normAcc = normalizeAnswerToken(acc);
     return (

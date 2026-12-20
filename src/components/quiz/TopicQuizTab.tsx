@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Award,
   CheckCircle2,
@@ -10,12 +10,16 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import { getTopicQuizBank } from '../../quiz/banks';
+import {
+  getCachedTopicQuizBank,
+  loadTopicQuizBank,
+} from '../../quiz/banks';
 import { buildQuizSession, gradeQuestion } from '../../quiz/engine';
 import type {
   GradedAnswer,
   QuizAccent,
   QuizQuestion,
+  TopicQuizBank,
   UserAnswerValue,
 } from '../../quiz/types';
 
@@ -176,18 +180,26 @@ export function TopicQuizTab({
   topicTitle,
   accent = 'teal',
 }: TopicQuizTabProps) {
-  const bank = useMemo(() => getTopicQuizBank(topicId), [topicId]);
   const palette = getAccentPalette(accent);
 
   const historyIdsRef = useRef<Set<string>>(new Set());
+  const [bank, setBank] = useState<TopicQuizBank | null>(
+    () => getCachedTopicQuizBank(topicId) ?? null
+  );
+  const [isLoadingBank, setIsLoadingBank] = useState<boolean>(
+    () => !getCachedTopicQuizBank(topicId)
+  );
   const [roundNumber, setRoundNumber] = useState(1);
   const [studyMode, setStudyMode] = useState<QuizStudyMode>('instant');
   const [onlyWrongFilter, setOnlyWrongFilter] = useState(false);
 
   const [questions, setQuestions] = useState<QuizQuestion[]>(() => {
-    if (!bank) return [];
-    const initial = buildQuizSession(bank, new Set(), 10);
-    historyIdsRef.current = new Set(initial.map((q) => q.id));
+    const cached = getCachedTopicQuizBank(topicId);
+    if (!cached) return [];
+    const initial = buildQuizSession(cached, new Set(), 10);
+    historyIdsRef.current = new Set(
+      initial.filter((q) => !q.isDynamic).map((q) => q.id)
+    );
     return initial;
   });
 
@@ -195,6 +207,66 @@ export function TopicQuizTab({
   const [blankDrafts, setBlankDrafts] = useState<Record<string, string>>({});
   const [graded, setGraded] = useState<Record<string, GradedAnswer>>({});
   const [examSubmitted, setExamSubmitted] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const cached = getCachedTopicQuizBank(topicId);
+    if (cached) {
+      setBank(cached);
+      setIsLoadingBank(false);
+      if (questions.length === 0) {
+        const initial = buildQuizSession(cached, new Set(), 10);
+        historyIdsRef.current = new Set(
+          initial.filter((q) => !q.isDynamic).map((q) => q.id)
+        );
+        setQuestions(initial);
+      }
+      return;
+    }
+
+    setIsLoadingBank(true);
+    loadTopicQuizBank(topicId)
+      .then((loaded) => {
+        if (!active) return;
+        if (!loaded) {
+          setBank(null);
+          setQuestions([]);
+          setIsLoadingBank(false);
+          return;
+        }
+        const initial = buildQuizSession(loaded, new Set(), 10);
+        historyIdsRef.current = new Set(
+          initial.filter((q) => !q.isDynamic).map((q) => q.id)
+        );
+        setBank(loaded);
+        setQuestions(initial);
+        setAnswers({});
+        setBlankDrafts({});
+        setGraded({});
+        setExamSubmitted(false);
+        setOnlyWrongFilter(false);
+        setRoundNumber(1);
+        setIsLoadingBank(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setBank(null);
+        setIsLoadingBank(false);
+      });
+
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topicId]);
+
+  if (isLoadingBank) {
+    return (
+      <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-slate-200 bg-white p-6 text-xs font-semibold text-slate-500 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
+        Đang tải ngân hàng 50 câu hỏi ôn tập...
+      </div>
+    );
+  }
 
   if (!bank || questions.length === 0) {
     return (
@@ -205,13 +277,13 @@ export function TopicQuizTab({
   }
 
   const handleRefresh = () => {
-    // Keep only the immediately preceding round + rolling memory (reset if bank nearly exhausted)
+    // Track rolling unseen curated questions so 5–7 consecutive refreshes stay 100% non-repeating
     const unseenCount = bank.curated.filter(
       (q) => !historyIdsRef.current.has(q.id)
     ).length;
     const prevIdsToAvoid =
-      unseenCount < 6
-        ? new Set(questions.map((q) => q.id))
+      unseenCount < 7
+        ? new Set(questions.filter((q) => !q.isDynamic).map((q) => q.id))
         : new Set(historyIdsRef.current);
 
     const nextQuestions = buildQuizSession(bank, prevIdsToAvoid, 10);
@@ -336,9 +408,9 @@ export function TopicQuizTab({
                 >
                   Bộ đề #{roundNumber} · {totalCount} câu hỏi
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2 py-0.5 text-[10.5px] font-bold text-slate-600 ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
+                <span className="num-tabular inline-flex items-center gap-1 rounded-full bg-white/80 px-2 py-0.5 text-[10.5px] font-bold text-slate-600 ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
                   <Sparkles className="h-3 w-3 text-amber-500" />
-                  Trắc nghiệm · Điền khuyết · Đúng/Sai
+                  Kho {bank.curated.length} câu + tự sinh bài toán
                 </span>
               </div>
               <h2 className="mt-1.5 text-base font-extrabold tracking-tight text-slate-900 sm:text-lg dark:text-white">
