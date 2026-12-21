@@ -41,9 +41,10 @@ describe('Clinical Quiz Engine & All 9 Topic Banks (50 questions/topic)', () => 
     }
   });
 
-  it('audits all 450 curated questions for unique IDs, unique prompts, valid MCQs, and self-grading fill-blanks', async () => {
+  it('audits all curated questions across every active topic for unique IDs, unique prompts, valid MCQs, and self-grading fill-blanks', async () => {
+    const activeTopics = CLINICAL_TOPICS.filter((t) => t.status === 'active');
     const allBanks = await loadAllBanks();
-    expect(allBanks).toHaveLength(9);
+    expect(allBanks.length).toBeGreaterThanOrEqual(activeTopics.length);
 
     for (const [topicId, bank] of allBanks) {
       const ids = new Set<string>();

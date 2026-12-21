@@ -141,9 +141,11 @@ export function getModeBySlug(slug: string): ClinicalModeConfig | undefined {
  * DANH MỤC CHỦ ĐỀ LÂM SÀNG (Modular Topic Registry)
  * ------------------------------------------------------------
  * Để thêm chủ đề mới vào bất kỳ chế độ nào ('internal-medicine' | 'radiotherapy' | 'chemotherapy'):
- *   1. Tạo thư mục module độc lập tại `src/modules/<ten-chu-de>/index.tsx`
- *   2. Import component chính và thêm 1 mục mới vào mảng `CLINICAL_TOPICS` kèm `mode`.
- *   3. Menu tra cứu, bộ đếm chế độ, thanh tìm kiếm và định tuyến sẽ tự động cập nhật.
+ *   1. Tạo thư mục module độc lập tại `src/modules/<ten-chu-de>/index.tsx` kèm tab `Ôn Tập (10 Câu)` dùng `<TopicQuizTab />`.
+ *   2. Tạo ngân hàng đúng 50 câu hỏi cố định + ≥ 2 bộ tự sinh bài toán động tại `src/quiz/banks/<tenChuDe>.ts`
+ *      và đăng ký lazy loader trong `TOPIC_QUIZ_LOADERS` (`src/quiz/banks/index.ts`).
+ *   3. Import component chính và thêm 1 mục mới vào mảng `CLINICAL_TOPICS` kèm `mode`.
+ *   4. Chạy `npm test` (tự động kiểm định đủ 50 câu/chủ đề) và `npm run build`.
  */
 export const CLINICAL_TOPICS: ClinicalTopic[] = [
   {
