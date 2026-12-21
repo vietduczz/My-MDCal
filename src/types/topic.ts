@@ -1,6 +1,10 @@
 import type { ComponentType } from 'react';
 
-export type ClinicalModeId = 'internal-medicine' | 'radiotherapy' | 'chemotherapy';
+export type ClinicalModeId =
+  | 'overview'
+  | 'internal-medicine'
+  | 'radiotherapy'
+  | 'chemotherapy';
 
 export interface ClinicalModePlannedFeature {
   title: string;
@@ -28,9 +32,12 @@ export type TopicIconName =
   | 'ribbon'
   | 'pill'
   | 'radiation'
-  | 'syringe';
+  | 'syringe'
+  | 'book-open'
+  | 'wind';
 
 export type TopicSpecialty =
+  | 'Tổng quan'
   | 'Điện giải'
   | 'Nội tiết'
   | 'Thận - Tiết niệu'

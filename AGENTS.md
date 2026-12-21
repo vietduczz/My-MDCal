@@ -2,7 +2,7 @@
 
 ## 1. Mandatory "Ôn tập" (Clinical Review Quiz) Requirement for EVERY New Topic
 
-Whenever adding **any new clinical topic** to this app (in any mode: **Nội khoa**, **Xạ trị**, or **Hóa trị**), you **MUST** include the **Ôn tập (10 Câu)** review feature built to the exact standard of existing topics:
+Whenever adding **any new clinical topic** to this app (in any mode: **Tổng quan**, **Nội khoa**, **Xạ trị**, or **Hóa trị**), you **MUST** include the **Ôn tập (10 Câu)** review feature built to the exact standard of existing topics:
 
 1. **Module Tab Integration (`src/modules/<topic-id>/index.tsx`):**
    - Include a dedicated quiz tab (`id: 'quiz'`, `label: 'Ôn Tập (10 Câu)'`, `mobileLabel: 'Ôn tập'`, `icon: GraduationCap`) in both the Desktop/Tablet top tab bar (`hidden gap-1.5 ... sm:grid sm:grid-cols-5`) and the Mobile sticky bottom bar (`grid-cols-5` inside `sm:hidden`).
@@ -23,7 +23,7 @@ Whenever adding **any new clinical topic** to this app (in any mode: **Nội kho
 ## 2. Standing UI & Clinical Conventions
 
 - **Branding:** Sidebar top-left displays **`MyMDCal`** with subtitle **`Sổ tay Ung thư lâm sàng`** (no extra tagline). Top-right displays the compact executive dark charcoal nameplate **`BSNT. Hồ Đức Việt`** with teal `Stethoscope` icon.
-- **3 Clinical Modes:** `internal-medicine` (**Nội khoa**), `radiotherapy` (**Xạ trị**), `chemotherapy` (**Hóa trị**).
+- **4 Clinical Modes:** `overview` (**Tổng quan**), `internal-medicine` (**Nội khoa**), `radiotherapy` (**Xạ trị**), `chemotherapy` (**Hóa trị**).
 - **Dark Mode Safety:** Never use `focus:bg-white` without pairing `dark:focus:bg-slate-900`, and keep `<option>` text/background dark-mode legible.
 - **Mobile (`390px`):** Maintain zero horizontal overflow and use a single bottom sticky navigation bar on `< sm` screens (hide the desktop top tab bar with `hidden sm:grid`).
 - **Vietnamese Numbers:** Use comma `,` for decimal display (`formatViNumber`) and accept both `,` and `.` in inputs (`parseClinicalNumber`).

@@ -26,7 +26,7 @@ async function loadAllBanks(): Promise<Array<[string, TopicQuizBank]>> {
   return entries;
 }
 
-describe('Clinical Quiz Engine & All 9 Topic Banks (50 questions/topic)', () => {
+describe('Clinical Quiz Engine & All Active Topic Banks (50 questions/topic)', () => {
   it('provides exactly 50 curated questions + dynamic generators for every active topic', async () => {
     const activeTopics = CLINICAL_TOPICS.filter((t) => t.status === 'active');
     expect(activeTopics.length).toBeGreaterThanOrEqual(9);

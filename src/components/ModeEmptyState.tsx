@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  BookOpen,
   Layers,
   Radiation,
   Sparkles,
@@ -16,6 +17,21 @@ interface ModeEmptyStateProps {
 
 function getModeAccentStyles(modeId: ClinicalModeId) {
   switch (modeId) {
+    case 'overview':
+      return {
+        heroBorder: 'border-emerald-200/90 dark:border-emerald-500/25',
+        heroBg:
+          'bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/50 dark:from-emerald-950/35 dark:via-[#111827] dark:to-slate-900',
+        iconBox:
+          'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 dark:bg-emerald-400 dark:text-slate-950',
+        statusBadge:
+          'border-emerald-300/80 bg-emerald-100/90 text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200',
+        cardHover:
+          'border-emerald-200/70 hover:border-emerald-300 dark:border-slate-800 dark:hover:border-emerald-500/35',
+        cardDot: 'bg-emerald-500 dark:bg-emerald-400',
+        pillTag:
+          'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-200 dark:ring-emerald-400/25',
+      };
     case 'radiotherapy':
       return {
         heroBorder: 'border-amber-200/90 dark:border-amber-500/25',
@@ -73,6 +89,8 @@ function ModeHeroIcon({
   className?: string;
 }) {
   switch (modeId) {
+    case 'overview':
+      return <BookOpen className={className} />;
     case 'radiotherapy':
       return <Radiation className={className} />;
     case 'chemotherapy':

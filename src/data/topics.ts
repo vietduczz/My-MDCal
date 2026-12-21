@@ -16,17 +16,46 @@ const AntibioticsModule = lazy(() => import('../modules/antibiotics'));
 const RectalRadiotherapyModule = lazy(
   () => import('../modules/rectal-radiotherapy')
 );
+const NsclcModule = lazy(() => import('../modules/nsclc'));
 
 export const APP_BRAND = 'MyMDCal';
 export const APP_NAME = 'Sổ tay Ung thư lâm sàng';
 
 /**
- * 3 CHẾ ĐỘ CHUYÊN KHOA CHÍNH CỦA ỨNG DỤNG
+ * 4 CHẾ ĐỘ CHUYÊN KHOA CHÍNH CỦA ỨNG DỤNG
+ * - Tổng quan: tổng quan bệnh học ung thư toàn diện theo từng cơ quan (NSCLC, ...)
  * - Nội khoa: toàn bộ các chuyên đề nội khoa – hỗ trợ điều trị ung thư
  * - Xạ trị: các công cụ tính toán sinh học tia xạ, OAR, xử trí độc tính & xạ cấp cứu
  * - Hóa trị: các công cụ tính liều BSA/AUC, CINV, thoát mạch & chỉnh liều gan – thận
  */
 export const CLINICAL_MODES: ClinicalModeConfig[] = [
+  {
+    id: 'overview',
+    slug: 'tong-quan',
+    label: 'Tổng quan',
+    englishLabel: 'Oncology Overview',
+    shortDescription:
+      'Tổng quan bệnh học ung thư toàn diện theo từng cơ quan: dịch tễ, tầm soát, sinh học phân tử, phân giai đoạn TNM, điều trị đa mô thức, thử nghiệm bản lề và thực hành Việt Nam.',
+    searchPlaceholder: 'Tìm bệnh ung thư, NSCLC, EGFR, TNM, thử nghiệm...',
+    plannedTopics: [
+      'Ung thư Vú',
+      'Ung thư Đại trực tràng',
+      'Ung thư Gan (HCC)',
+      'SCLC',
+    ],
+    plannedFeatures: [
+      {
+        title: 'Ung thư Phổi Không Tế Bào Nhỏ (NSCLC)',
+        description:
+          'Toàn tập dịch tễ, tầm soát LDCT, 10 đích phân tử & MRD, TNM AJCC 8–9, phác đồ GĐ I–IV (NCCN v5.2026), 6 bảng thử nghiệm bản lề & BHYT Việt Nam.',
+      },
+      {
+        title: 'Ung thư Vú & Ung thư Đại trực tràng',
+        description:
+          'Phân nhóm sinh học phân tử, phác đồ tân bổ trợ – bổ trợ – di căn và đối chiếu thực hành tại Việt Nam.',
+      },
+    ],
+  },
   {
     id: 'internal-medicine',
     slug: 'noi-khoa',
@@ -140,7 +169,7 @@ export function getModeBySlug(slug: string): ClinicalModeConfig | undefined {
 /**
  * DANH MỤC CHỦ ĐỀ LÂM SÀNG (Modular Topic Registry)
  * ------------------------------------------------------------
- * Để thêm chủ đề mới vào bất kỳ chế độ nào ('internal-medicine' | 'radiotherapy' | 'chemotherapy'):
+ * Để thêm chủ đề mới vào bất kỳ chế độ nào ('overview' | 'internal-medicine' | 'radiotherapy' | 'chemotherapy'):
  *   1. Tạo thư mục module độc lập tại `src/modules/<ten-chu-de>/index.tsx` kèm tab `Ôn Tập (10 Câu)` dùng `<TopicQuizTab />`.
  *   2. Tạo ngân hàng đúng 50 câu hỏi cố định + ≥ 2 bộ tự sinh bài toán động tại `src/quiz/banks/<tenChuDe>.ts`
  *      và đăng ký lazy loader trong `TOPIC_QUIZ_LOADERS` (`src/quiz/banks/index.ts`).
@@ -148,6 +177,101 @@ export function getModeBySlug(slug: string): ClinicalModeConfig | undefined {
  *   4. Chạy `npm test` (tự động kiểm định đủ 50 câu/chủ đề) và `npm run build`.
  */
 export const CLINICAL_TOPICS: ClinicalTopic[] = [
+  {
+    id: 'nsclc',
+    mode: 'overview',
+    title: 'NSCLC',
+    englishTitle: 'Non-Small Cell Lung Cancer',
+    shortTitle: 'NSCLC',
+    specialty: 'Tổng quan',
+    summary:
+      'Tổng quan toàn tập Ung thư Phổi Không Tế Bào Nhỏ (2025–2026): Dịch tễ, Tầm soát LDCT & Lung-RADS, 10 Đích phân tử & MRD, TNM AJCC 8–9, Phác đồ GĐ I→IV (NCCN v5.2026), 6 Bảng Nghiên cứu bản lề, DILD/irAE & BHYT Việt Nam.',
+    keywords: [
+      'nsclc',
+      'ung thu phoi',
+      'phoi khong te bao nho',
+      'non-small cell lung cancer',
+      'tong quan',
+      'ldct',
+      'lung-rads',
+      'nlst',
+      'nelson',
+      'who 2021',
+      'ttf-1',
+      'p40',
+      'egfr',
+      'ex19del',
+      'l858r',
+      'ex20ins',
+      't790m',
+      'c797s',
+      'alk',
+      'g1202r',
+      'ros1',
+      'kras',
+      'g12c',
+      'braf',
+      'met',
+      'ret',
+      'her2',
+      'ntrk',
+      'nrg1',
+      'stk11',
+      'keap1',
+      'pd-l1',
+      'tps',
+      'blueprint',
+      'ctdna',
+      'mrd',
+      'ebus',
+      'eus',
+      'iaslc',
+      'hrct',
+      'ila',
+      'ild',
+      'dild',
+      'ajcc 8',
+      'ajcc 9',
+      'tnm',
+      'n2a',
+      'n2b',
+      'm1c1',
+      'm1c2',
+      'sabr',
+      'sbrt',
+      'ccrt',
+      'pacific',
+      'laura',
+      'adaura',
+      'alina',
+      'flaura',
+      'flaura2',
+      'mariposa',
+      'crown',
+      'keynote-189',
+      'keynote-671',
+      'checkmate 816',
+      'aegean',
+      'poseidon',
+      'amivantamab',
+      'skippirr',
+      'cocoon',
+      'osimertinib',
+      'alectinib',
+      'ceritinib',
+      'lorlatinib',
+      'durvalumab',
+      'pembrolizumab',
+      'atezolizumab',
+      'chronotherapy',
+      'irae',
+      'bhyt',
+    ],
+    badge: '6 mục',
+    status: 'active',
+    iconName: 'wind',
+    component: NsclcModule,
+  },
   {
     id: 'hyponatremia',
     mode: 'internal-medicine',

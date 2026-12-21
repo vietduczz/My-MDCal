@@ -14,17 +14,28 @@ describe('Clinical Oncology Handbook modes & topics registry', () => {
     expect(APP_NAME).toBe('Sổ tay Ung thư lâm sàng');
   });
 
-  it('defines the 3 clinical modes: Nội khoa, Xạ trị, and Hóa trị', () => {
+  it('defines the 4 clinical modes: Tổng quan, Nội khoa, Xạ trị, and Hóa trị', () => {
     expect(CLINICAL_MODES.map((m) => m.id)).toEqual([
+      'overview',
       'internal-medicine',
       'radiotherapy',
       'chemotherapy',
     ]);
     expect(CLINICAL_MODES.map((m) => m.label)).toEqual([
+      'Tổng quan',
       'Nội khoa',
       'Xạ trị',
       'Hóa trị',
     ]);
+  });
+
+  it('assigns NSCLC to the Tổng quan mode', () => {
+    const overviewTopics = CLINICAL_TOPICS.filter(
+      (t) => t.mode === 'overview' && t.status === 'active'
+    );
+    expect(overviewTopics).toHaveLength(1);
+    expect(overviewTopics[0]?.id).toBe('nsclc');
+    expect(overviewTopics[0]?.title).toBe('NSCLC');
   });
 
   it('assigns all 8 existing clinical topics to the Nội khoa mode', () => {
@@ -54,10 +65,12 @@ describe('Clinical Oncology Handbook modes & topics registry', () => {
   });
 
   it('resolves modes cleanly by Vietnamese slug or ID', () => {
+    expect(getModeBySlug('tong-quan')?.id).toBe('overview');
     expect(getModeBySlug('noi-khoa')?.id).toBe('internal-medicine');
     expect(getModeBySlug('xa-tri')?.id).toBe('radiotherapy');
     expect(getModeBySlug('hoa-tri')?.id).toBe('chemotherapy');
     expect(getModeBySlug('radiotherapy')?.label).toBe('Xạ trị');
+    expect(getModeConfig('overview').label).toBe('Tổng quan');
     expect(getModeConfig('chemotherapy').label).toBe('Hóa trị');
   });
 });

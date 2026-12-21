@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo, useState } from 'react';
 import {
   Activity,
+  BookOpen,
   ChevronRight,
   Droplets,
   FlaskConical,
@@ -13,6 +14,7 @@ import {
   Search,
   Stethoscope,
   Syringe,
+  Wind,
   X,
   Zap,
 } from 'lucide-react';
@@ -46,6 +48,8 @@ function ModeIcon({
   className?: string;
 }) {
   switch (modeId) {
+    case 'overview':
+      return <BookOpen className={className} />;
     case 'radiotherapy':
       return <Radiation className={className} />;
     case 'chemotherapy':
@@ -58,6 +62,8 @@ function ModeIcon({
 
 function getModeTabActiveClasses(modeId: ClinicalModeId): string {
   switch (modeId) {
+    case 'overview':
+      return 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/25 dark:bg-emerald-400 dark:text-slate-950';
     case 'radiotherapy':
       return 'bg-amber-600 text-white shadow-xs shadow-amber-600/25 dark:bg-amber-400 dark:text-slate-950';
     case 'chemotherapy':
@@ -74,6 +80,8 @@ function getModeCountBadgeClasses(
 ): string {
   if (isActive) {
     switch (modeId) {
+      case 'overview':
+        return 'bg-white/25 text-white dark:bg-slate-950/20 dark:text-slate-950';
       case 'radiotherapy':
         return 'bg-white/25 text-white dark:bg-slate-950/20 dark:text-slate-950';
       case 'chemotherapy':
@@ -88,6 +96,8 @@ function getModeCountBadgeClasses(
 
 function getModeSidebarHeaderBadgeClasses(modeId: ClinicalModeId): string {
   switch (modeId) {
+    case 'overview':
+      return 'bg-emerald-500/15 text-emerald-800 ring-1 ring-emerald-500/30 dark:bg-emerald-400/20 dark:text-emerald-200 dark:ring-emerald-300/30';
     case 'radiotherapy':
       return 'bg-amber-500/15 text-amber-800 ring-1 ring-amber-500/30 dark:bg-amber-400/20 dark:text-amber-200 dark:ring-amber-300/30';
     case 'chemotherapy':
@@ -124,6 +134,10 @@ function TopicIcon({
       return <Radiation className={className} />;
     case 'syringe':
       return <Syringe className={className} />;
+    case 'book-open':
+      return <BookOpen className={className} />;
+    case 'wind':
+      return <Wind className={className} />;
     case 'stethoscope':
     default:
       return <Stethoscope className={className} />;
@@ -145,6 +159,8 @@ function getTopicIconBadgeClasses(
       case 'radiation':
         return 'bg-amber-600 text-white shadow-xs dark:bg-amber-400 dark:text-slate-950';
       case 'activity':
+      case 'book-open':
+      case 'wind':
         return 'bg-emerald-600 text-white shadow-xs dark:bg-emerald-400 dark:text-slate-950';
       case 'stethoscope':
         return 'bg-purple-600 text-white shadow-xs dark:bg-purple-400 dark:text-slate-950';
@@ -169,6 +185,8 @@ function getTopicIconBadgeClasses(
     case 'radiation':
       return 'bg-amber-100 text-amber-700 ring-1 ring-amber-200/80 group-hover:bg-amber-200/80 dark:bg-amber-400/20 dark:text-amber-200 dark:ring-amber-300/25';
     case 'activity':
+    case 'book-open':
+    case 'wind':
       return 'bg-emerald-100 text-emerald-700 ring-1 ring-emerald-200/80 group-hover:bg-emerald-200/80 dark:bg-emerald-400/20 dark:text-emerald-200 dark:ring-emerald-300/25';
     case 'stethoscope':
       return 'bg-purple-100 text-purple-700 ring-1 ring-purple-200/80 group-hover:bg-purple-200/80 dark:bg-purple-400/20 dark:text-purple-200 dark:ring-purple-300/25';
@@ -205,6 +223,7 @@ export function AppShell({
 
   const topicCountByMode = useMemo(() => {
     const counts: Record<ClinicalModeId, number> = {
+      overview: 0,
       'internal-medicine': 0,
       radiotherapy: 0,
       chemotherapy: 0,
@@ -369,7 +388,7 @@ export function AppShell({
         <div
           role="tablist"
           aria-label="Chọn chế độ chuyên khoa"
-          className="grid grid-cols-3 gap-1 rounded-xl bg-white/75 p-1 ring-1 ring-sky-200/80 dark:bg-slate-900/50 dark:ring-sky-400/20"
+          className="grid grid-cols-2 gap-1.5 rounded-xl bg-white/75 p-1 ring-1 ring-sky-200/80 dark:bg-slate-900/50 dark:ring-sky-400/20"
         >
           {modes.map((mode) => {
             const isModeActive = mode.id === activeModeId;
@@ -570,11 +589,11 @@ export function AppShell({
           </div>
         </div>
 
-        {/* Row 2: 3-Mode Quick Switcher Bar */}
+        {/* Row 2: 4-Mode Quick Switcher Bar */}
         <div
           role="tablist"
           aria-label="Chuyển chế độ chuyên khoa"
-          className="grid grid-cols-3 gap-1.5 border-t border-sky-200/80 px-3 py-1.5 dark:border-sky-400/15"
+          className="grid grid-cols-4 gap-1 border-t border-sky-200/80 px-2.5 py-1.5 sm:gap-1.5 sm:px-3 dark:border-sky-400/15"
         >
           {modes.map((mode) => {
             const isModeActive = mode.id === activeModeId;
@@ -586,16 +605,28 @@ export function AppShell({
                 role="tab"
                 aria-selected={isModeActive}
                 onClick={() => handleModeSwitch(mode.id)}
-                className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-bold transition ${
+                className={`inline-flex flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1 text-[10.5px] font-bold transition sm:flex-row sm:gap-1.5 sm:px-2 sm:py-1.5 sm:text-[11px] ${
                   isModeActive
                     ? getModeTabActiveClasses(mode.id)
                     : 'bg-white/75 text-slate-700 ring-1 ring-sky-200/75 hover:bg-white dark:bg-white/[0.07] dark:text-sky-100/85 dark:ring-white/10 dark:hover:bg-white/12'
                 }`}
               >
-                <ModeIcon modeId={mode.id} className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{mode.label}</span>
+                <span className="inline-flex items-center gap-1">
+                  <ModeIcon modeId={mode.id} className="h-3.5 w-3.5 shrink-0" />
+                  <span
+                    className={`num-tabular rounded-full px-1.5 py-0.5 text-[9.5px] font-extrabold leading-none sm:hidden ${getModeCountBadgeClasses(
+                      mode.id,
+                      isModeActive
+                    )}`}
+                  >
+                    {count}
+                  </span>
+                </span>
+                <span className="max-w-full truncate leading-tight">
+                  {mode.label}
+                </span>
                 <span
-                  className={`num-tabular rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${getModeCountBadgeClasses(
+                  className={`num-tabular hidden rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none sm:inline-block ${getModeCountBadgeClasses(
                     mode.id,
                     isModeActive
                   )}`}
@@ -635,7 +666,7 @@ export function AppShell({
         {/* Main Content Canvas */}
         <main className="min-w-0 flex-1 px-3 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-5">
           <div className="mx-auto max-w-6xl">
-            {/* Desktop Top Bar: 3-Mode Switcher (Left) + Doctor Nameplate Badge (Right) */}
+            {/* Desktop Top Bar: 4-Mode Switcher (Left) + Doctor Nameplate Badge (Right) */}
             <div className="mb-3.5 hidden lg:flex lg:items-center lg:justify-between lg:gap-4">
               <div
                 role="tablist"
