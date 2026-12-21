@@ -3,6 +3,8 @@ import type { TopicQuizBank } from '../types';
 export const TOPIC_QUIZ_LOADERS: Record<string, () => Promise<TopicQuizBank>> =
   {
     nsclc: () => import('./nsclc').then((m) => m.NSCLC_QUIZ_BANK),
+    'breast-cancer': () =>
+      import('./breastCancer').then((m) => m.BREAST_CANCER_QUIZ_BANK),
     hyponatremia: () =>
       import('./hyponatremia').then((m) => m.HYPONATREMIA_QUIZ_BANK),
     hypernatremia: () =>

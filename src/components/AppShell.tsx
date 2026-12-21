@@ -127,6 +127,7 @@ function TopicIcon({
     case 'flask':
       return <FlaskConical className={className} />;
     case 'ribbon':
+    case 'pink-ribbon':
       return <Ribbon className={className} />;
     case 'pill':
       return <Pill className={className} />;
@@ -151,6 +152,7 @@ function getTopicIconBadgeClasses(
   if (isActive) {
     switch (iconName) {
       case 'heart-pulse':
+      case 'pink-ribbon':
         return 'bg-rose-600 text-white shadow-xs dark:bg-rose-500 dark:text-white';
       case 'zap':
         return 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-400 dark:text-slate-950';
@@ -178,6 +180,7 @@ function getTopicIconBadgeClasses(
 
   switch (iconName) {
     case 'heart-pulse':
+    case 'pink-ribbon':
       return 'bg-rose-100 text-rose-700 ring-1 ring-rose-200/80 group-hover:bg-rose-200/80 dark:bg-rose-400/20 dark:text-rose-200 dark:ring-rose-300/25';
     case 'zap':
       return 'bg-indigo-100 text-indigo-700 ring-1 ring-indigo-200/80 group-hover:bg-indigo-200/80 dark:bg-indigo-400/20 dark:text-indigo-200 dark:ring-indigo-300/25';

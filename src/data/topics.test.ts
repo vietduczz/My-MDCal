@@ -29,13 +29,16 @@ describe('Clinical Oncology Handbook modes & topics registry', () => {
     ]);
   });
 
-  it('assigns NSCLC to the Tổng quan mode', () => {
+  it('assigns NSCLC and Breast Cancer to the Tổng quan mode', () => {
     const overviewTopics = CLINICAL_TOPICS.filter(
       (t) => t.mode === 'overview' && t.status === 'active'
     );
-    expect(overviewTopics).toHaveLength(1);
-    expect(overviewTopics[0]?.id).toBe('nsclc');
-    expect(overviewTopics[0]?.title).toBe('NSCLC');
+    expect(overviewTopics).toHaveLength(2);
+    expect(overviewTopics.map((t) => t.id)).toEqual([
+      'nsclc',
+      'breast-cancer',
+    ]);
+    expect(overviewTopics[1]?.title).toBe('Ung thư vú');
   });
 
   it('assigns all 8 existing clinical topics to the Nội khoa mode', () => {

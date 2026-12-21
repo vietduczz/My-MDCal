@@ -34,7 +34,8 @@ export type TopicIconName =
   | 'radiation'
   | 'syringe'
   | 'book-open'
-  | 'wind';
+  | 'wind'
+  | 'pink-ribbon';
 
 export type TopicSpecialty =
   | 'Tổng quan'
