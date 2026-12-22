@@ -25,6 +25,10 @@ export const TOPIC_QUIZ_LOADERS: Record<string, () => Promise<TopicQuizBank>> =
       import('./rectalRadiotherapy').then(
         (m) => m.RECTAL_RADIOTHERAPY_QUIZ_BANK
       ),
+    'breast-systemic-therapy': () =>
+      import('./breastSystemicTherapy').then(
+        (m) => m.BREAST_SYSTEMIC_THERAPY_QUIZ_BANK
+      ),
   };
 
 const bankCache = new Map<string, TopicQuizBank>();

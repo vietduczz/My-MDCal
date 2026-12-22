@@ -67,6 +67,15 @@ describe('Clinical Oncology Handbook modes & topics registry', () => {
     expect(rtTopics[0]?.title).toBe('Xạ trị Ung thư trực tràng');
   });
 
+  it('assigns Breast Cancer Systemic Therapy to the Hóa trị mode', () => {
+    const chemoTopics = CLINICAL_TOPICS.filter(
+      (t) => t.mode === 'chemotherapy' && t.status === 'active'
+    );
+    expect(chemoTopics).toHaveLength(1);
+    expect(chemoTopics[0]?.id).toBe('breast-systemic-therapy');
+    expect(chemoTopics[0]?.title).toBe('Điều trị toàn thân Ung thư vú');
+  });
+
   it('resolves modes cleanly by Vietnamese slug or ID', () => {
     expect(getModeBySlug('tong-quan')?.id).toBe('overview');
     expect(getModeBySlug('noi-khoa')?.id).toBe('internal-medicine');
