@@ -32,8 +32,8 @@ const TABS: TabDef[] = [
   },
   {
     id: 'molecular_staging',
-    label: 'Phân Tử, HER2 & AJCC 8',
-    mobileLabel: 'Gen & TNM',
+    label: 'Phân Giai Đoạn AJCC 8 & Gen',
+    mobileLabel: 'TNM & Gen',
     icon: Dna,
   },
   {

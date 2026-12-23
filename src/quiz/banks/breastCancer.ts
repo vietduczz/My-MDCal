@@ -1,4 +1,8 @@
 import {
+  evaluateFullBreastAjcc8,
+  type FullAjcc8Input,
+} from '../../modules/breast-cancer/ajcc8Engine';
+import {
   classifyHer2Spectrum,
   evaluateAdjuvantCdk46,
   evaluateBreastAjcc8,
@@ -1180,6 +1184,130 @@ export const BREAST_CANCER_QUIZ_BANK: TopicQuizBank = {
         options: [optKeep, optReduce, optStop49, optStopG2],
         correctOption: correctOpt,
         explanation: `${res.verdict} — ${res.doseAction} Steroid: ${res.steroidProtocol}`,
+      };
+    },
+
+    // Dynamic Generator 5: Full AJCC 8th 3-System Prognostic Stage & 8 Red-Flag Traps
+    (rng, seedTag) => {
+      const base: FullAjcc8Input = {
+        mode: 'pathological',
+        histology: 'invasive',
+        tumorSizeMm: 58,
+        localExtension: 'none',
+        isMultifocal: false,
+        clinicalN: 'cN0',
+        clinicalNSuffix: 'none',
+        pathNMode: 'auto_axillary',
+        positiveNodesGt02mm: 2,
+        largestNodalMetMm: 8,
+        hasItcNodes: false,
+        totalNodesExamined: 12,
+        hadAxillaryDissection: true,
+        mStatus: 'cM0',
+        postNacHasLvi: false,
+        postNacInitialWasM1: false,
+        postNacInitialWasIbcT4d: false,
+        postNacBaselineT: 'T2',
+        postNacBaselineN: 'N1',
+        postNacResidualDcIsOnly: false,
+        grade: 'G2',
+        er: 'positive_gt10',
+        pr: 'positive',
+        her2: 'ihc_3_pos',
+        oncotypeRs: null,
+        isPregnant: false,
+        hasLocalizedSymptoms: false,
+      };
+
+      const scenarios: Array<{
+        desc: string;
+        input: FullAjcc8Input;
+        correct: string;
+        distractors: string[];
+      }> = [
+        {
+          desc: 'mổ ngay ban đầu: pT3 (58 mm) pN1a (2 hạch >2 mm) cM0, Grade 2, HER2+, ER+, PR+',
+          input: base,
+          correct:
+            'Giải phẫu IIIA → Tiên lượng Mô bệnh học IB (KHÔNG được dùng mức hạ bậc để giảm điều trị toàn thân!)',
+          distractors: [
+            'Giải phẫu IIIA → Tiên lượng Mô bệnh học IIIA (không thay đổi)',
+            'Giải phẫu IIIA → Tiên lượng Mô bệnh học IB và được phép miễn hóa trị/kháng HER2',
+            'Giải phẫu IIB → Tiên lượng Mô bệnh học IIIC',
+          ],
+        },
+        {
+          desc: 'khám/sinh thiết trước mổ (lâm sàng): u 32 mm xâm lấn cơ ngực lớn đơn thuần (không xâm lấn xương sườn/cơ liên sườn/cơ răng trước), hạch nách di động FNA (+)',
+          input: {
+            ...base,
+            mode: 'clinical',
+            tumorSizeMm: 32,
+            localExtension: 'pectoral_muscle_only',
+            clinicalN: 'cN1',
+            clinicalNSuffix: 'f',
+            her2: 'ihc_0_null',
+          },
+          correct:
+            'Xếp cT2 cN1(f) cM0 (xâm lấn cơ ngực lớn/bé đơn thuần KHÔNG xếp T4a!)',
+          distractors: [
+            'Xếp cT4a cN1(f) cM0 (mọi xâm lấn cơ ngực đều là T4a)',
+            'Xếp cT2 cN1(f) pM0',
+            'Xếp cT4d cN1(f) cM0',
+          ],
+        },
+        {
+          desc: 'sau hóa trị tân bổ trợ: hết ổ u xâm nhập trong vú (ypT0), không LVI, nhưng còn tế bào u đơn lẻ trong 1 hạch nách (ypN0(i+))',
+          input: {
+            ...base,
+            mode: 'post_neoadjuvant',
+            tumorSizeMm: 0,
+            localExtension: 't0_no_primary',
+            positiveNodesGt02mm: 0,
+            hasItcNodes: true,
+            totalNodesExamined: 4,
+            hadAxillaryDissection: false,
+          },
+          correct:
+            'KHÔNG đạt pCR (cảnh báo pCR giả do còn ypN0(i+)) và KHÔNG gán Giai đoạn Tiên lượng Mô bệnh học sau tân bổ trợ',
+          distractors: [
+            'Đạt pCR hoàn toàn và xếp Giai đoạn Tiên lượng Mô bệnh học 0',
+            'Đạt pCR hoàn toàn và ghi chuỗi ypT0 ypN0(i+) pM0',
+            'Tự động nâng lên Giai đoạn IV',
+          ],
+        },
+        {
+          desc: 'mổ ngay ban đầu: pT2 (34 mm) pN0 cM0, Grade 3, ER 5% (ER-low), PR−, HER2 IHC 1+, có Oncotype DX RS = 9',
+          input: {
+            ...base,
+            tumorSizeMm: 34,
+            positiveNodesGt02mm: 0,
+            grade: 'G3',
+            er: 'low_1_10',
+            pr: 'negative',
+            her2: 'ihc_1_low',
+            oncotypeRs: 9,
+          },
+          correct:
+            'Giải phẫu IIA → Ngoại lệ Oncotype DX RS < 11 hạ xuống Tiên lượng Mô bệnh học IA (vẫn bật cảnh báo ER-low 1–10% hành xử gần TNBC)',
+          distractors: [
+            'Vì ER 5% nên xếp ER− và nâng lên Tiên lượng Mô bệnh học IIIB',
+            'Oncotype DX chỉ áp dụng cho bệnh nhân đã điều trị tân bổ trợ',
+            'Ghi chuỗi phân loại pT2 pN0 pM0 và xếp Giai đoạn IIIA',
+          ],
+        },
+      ];
+
+      const sc = pickRandom(scenarios, rng);
+      const res = evaluateFullBreastAjcc8(sc.input);
+      return {
+        id: `bc-dyn-progstage-${seedTag}`,
+        type: 'mcq',
+        category: 'Tình huống Phân giai đoạn AJCC 8th (3 Hệ thống & 8 Bẫy)',
+        isDynamic: true,
+        prompt: `Bệnh nhân ung thư vú ${sc.desc}. Kết luận phân giai đoạn chuẩn theo AJCC 8th (Chương 48) & NCCN v2.2026 là gì?`,
+        options: [sc.correct, ...sc.distractors],
+        correctOption: sc.correct,
+        explanation: `Chuỗi chuẩn hóa: ${res.tnmString} | Giải phẫu: ${res.anatomicStage} | Tiên lượng LS: ${res.clinicalPrognosticStage ?? '—'} | Tiên lượng MBH: ${res.pathologicalPrognosticStage ?? 'Khóa sau NAC'} | Bioscore: ${res.bioscore !== null ? `${res.bioscore}/3` : '—'}. ${res.alerts[0]?.detail ?? ''}`,
       };
     },
   ],

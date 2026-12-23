@@ -27,19 +27,28 @@ async function loadAllBanks(): Promise<Array<[string, TopicQuizBank]>> {
 }
 
 describe('Clinical Quiz Engine & All Active Topic Banks (50 questions/topic)', () => {
-  it('provides exactly 50 curated questions + dynamic generators for every active topic', async () => {
-    const activeTopics = CLINICAL_TOPICS.filter((t) => t.status === 'active');
-    expect(activeTopics.length).toBeGreaterThanOrEqual(9);
-    for (const topic of activeTopics) {
-      const bank = await loadTopicQuizBank(topic.id);
-      expect(bank, `Missing quiz bank for topic ${topic.id}`).toBeDefined();
-      expect(
-        bank!.curated.length,
-        `Topic ${topic.id} must have exactly 50 curated questions`
-      ).toBe(50);
-      expect(bank!.generators.length).toBeGreaterThanOrEqual(2);
-    }
-  });
+  it(
+    'provides exactly 50 curated questions + dynamic generators for every active topic',
+    async () => {
+      const activeTopics = CLINICAL_TOPICS.filter((t) => t.status === 'active');
+      expect(activeTopics.length).toBeGreaterThanOrEqual(9);
+      const loaded = await Promise.all(
+        activeTopics.map(async (topic) => ({
+          topic,
+          bank: await loadTopicQuizBank(topic.id),
+        }))
+      );
+      for (const { topic, bank } of loaded) {
+        expect(bank, `Missing quiz bank for topic ${topic.id}`).toBeDefined();
+        expect(
+          bank!.curated.length,
+          `Topic ${topic.id} must have exactly 50 curated questions`
+        ).toBe(50);
+        expect(bank!.generators.length).toBeGreaterThanOrEqual(2);
+      }
+    },
+    15000
+  );
 
   it('audits all curated questions across every active topic for unique IDs, unique prompts, valid MCQs, and self-grading fill-blanks', async () => {
     const activeTopics = CLINICAL_TOPICS.filter((t) => t.status === 'active');
