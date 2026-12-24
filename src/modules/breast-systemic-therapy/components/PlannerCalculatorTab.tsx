@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import {
+  Activity,
   AlertOctagon,
   AlertTriangle,
   ArrowDownCircle,
   Calculator,
   ChevronDown,
   ChevronUp,
+  Droplets,
   Info,
   RotateCcw,
+  Scale,
   ShieldAlert,
   Sparkles,
   UserCheck,
@@ -37,7 +40,9 @@ import { RegimenCard } from './RegimenCard';
 import {
   DARK_SAFE_INPUT_CLASS,
   DARK_SAFE_OPTION_CLASS,
+  getToggleChipClasses,
   TONE_BADGE_CLASSES,
+  TONE_BORDER_CLASSES,
 } from './toneStyles';
 
 interface PlannerCalculatorTabProps {
@@ -45,6 +50,19 @@ interface PlannerCalculatorTabProps {
   setForm: React.Dispatch<React.SetStateAction<BreastSystemicFormState>>;
   result: BreastSystemicPlanResult;
   onReset: () => void;
+}
+
+function StepHeading({ number, title }: { number: number; title: string }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="num-tabular inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-violet-600 text-xs font-black text-white shadow-2xs dark:bg-violet-500">
+        {number}
+      </span>
+      <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 sm:text-[13px] dark:text-slate-100">
+        {title}
+      </h4>
+    </div>
+  );
 }
 
 export function PlannerCalculatorTab({
@@ -83,34 +101,36 @@ export function PlannerCalculatorTab({
   return (
     <div className="space-y-6">
       {/* Quick Presets Bar */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/90">
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/95">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-violet-600 dark:text-violet-400" />
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
+              <Sparkles className="h-3.5 w-3.5" />
+            </span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
               Nạp nhanh ca lâm sàng mẫu
             </span>
           </div>
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all duration-150 hover:border-slate-300 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/35 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Đặt lại
           </button>
         </div>
 
-        <div className="mt-2.5 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {BREAST_SYSTEMIC_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => setForm(preset.form)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200/90 bg-violet-50/75 px-3 py-1.5 text-xs font-semibold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100 dark:border-violet-500/35 dark:bg-violet-950/40 dark:text-violet-100 dark:hover:bg-violet-900/60"
+              className="group inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-1.5 text-xs font-semibold text-slate-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-violet-300 hover:bg-violet-50/85 hover:text-violet-950 hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/35 dark:border-slate-700/90 dark:bg-slate-800/75 dark:text-slate-100 dark:hover:border-violet-400/50 dark:hover:bg-violet-950/60 dark:hover:text-violet-100"
             >
               <span>{preset.label}</span>
-              <span className="rounded-md bg-violet-600 px-1.5 py-0.5 text-[10px] font-bold text-white dark:bg-violet-500">
+              <span className="rounded-md bg-violet-600/95 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white transition-colors group-hover:bg-violet-700 dark:bg-violet-500 dark:group-hover:bg-violet-400">
                 {preset.badge}
               </span>
             </button>
@@ -118,91 +138,150 @@ export function PlannerCalculatorTab({
         </div>
       </section>
 
-      {/* Live Anthropometric Big Tiles: BSA / CrCl / Calvert Carboplatin */}
-      <section className="grid gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-violet-300/90 bg-gradient-to-br from-violet-50 to-fuchsia-50/60 p-4 shadow-xs dark:border-violet-500/40 dark:from-violet-950/60 dark:to-slate-900">
-          <div className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-            Diện tích da (BSA · Mosteller)
-          </div>
-          <div className="mt-1 text-2xl font-black tracking-tight text-violet-950 sm:text-3xl dark:text-violet-100">
-            {metrics.bsaM2 !== null
-              ? `${formatViNumber(metrics.bsaM2, 2)} m²`
-              : '—'}
-          </div>
-          <div className="mt-1 text-xs text-slate-600 dark:text-slate-300">
-            {metrics.heightCm && metrics.weightKg
-              ? `Cao ${formatViNumber(metrics.heightCm, 0)} cm · Nặng ${formatViNumber(metrics.weightKg, 1)} kg`
-              : 'Nhập chiều cao & cân nặng bên dưới'}
+      {/* Executive Clinical Telemetry Tiles: BSA / CrCl / Calvert Carboplatin */}
+      <section className="grid gap-3.5 md:grid-cols-3">
+        {/* BSA Tile */}
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-shadow hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/95">
+          <div aria-hidden="true" className="h-1 w-full bg-gradient-to-r from-violet-600 to-fuchsia-500" />
+          <div className="p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                Diện tích da (BSA · Mosteller)
+              </span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-violet-50 text-violet-600 ring-1 ring-violet-200/80 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-400/25">
+                <Scale className="h-3.5 w-3.5" />
+              </span>
+            </div>
+            <div className="num-tabular mt-2 flex items-baseline gap-1.5">
+              <span className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+                {metrics.bsaM2 !== null ? formatViNumber(metrics.bsaM2, 2) : '—'}
+              </span>
+              {metrics.bsaM2 !== null && (
+                <span className="text-sm font-bold text-violet-700 dark:text-violet-300">
+                  m²
+                </span>
+              )}
+            </div>
+            <div className="num-tabular mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+              {metrics.heightCm && metrics.weightKg
+                ? `Cao ${formatViNumber(metrics.heightCm, 0)} cm · Nặng ${formatViNumber(metrics.weightKg, 1)} kg`
+                : 'Nhập chiều cao & cân nặng bên dưới'}
+            </div>
           </div>
         </div>
 
+        {/* CrCl Tile */}
         <div
-          className={`rounded-2xl border p-4 shadow-xs ${
+          className={`relative overflow-hidden rounded-2xl border bg-white shadow-xs transition-shadow hover:shadow-sm dark:bg-slate-900/95 ${
             metrics.crclMlMin !== null && metrics.crclMlMin < 50
-              ? 'border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50/60 dark:border-amber-500/40 dark:from-amber-950/55 dark:to-slate-900'
-              : 'border-sky-300/90 bg-gradient-to-br from-sky-50 to-cyan-50/60 dark:border-sky-500/40 dark:from-sky-950/55 dark:to-slate-900'
+              ? 'border-amber-300/90 dark:border-amber-500/40'
+              : 'border-slate-200/90 dark:border-slate-800'
           }`}
         >
-          <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-300">
-            CrCl (Cockcroft–Gault)
-          </div>
-          <div className="mt-1 text-2xl font-black tracking-tight text-sky-950 sm:text-3xl dark:text-sky-100">
-            {metrics.crclMlMin !== null
-              ? `${formatViNumber(metrics.crclMlMin, 1)} mL/phút`
-              : '—'}
-          </div>
-          <div className="mt-1 text-xs font-medium text-slate-700 dark:text-slate-300">
-            {metrics.isCrclCappedAt125
-              ? 'Trần FDA Calvert: dùng 125 mL/phút'
-              : metrics.crclMlMin !== null && metrics.crclMlMin < 50
-                ? '⚠️ CrCl < 50 mL/phút (yếu tố nguy cơ G-CSF)'
-                : metrics.scrMgDl !== null
-                  ? `SCr = ${formatViNumber(metrics.scrMgDl, 2)} mg/dL`
-                  : 'Nhập tuổi, cân nặng & Creatinin'}
+          <div
+            aria-hidden="true"
+            className={`h-1 w-full bg-gradient-to-r ${
+              metrics.crclMlMin !== null && metrics.crclMlMin < 50
+                ? 'from-amber-500 to-orange-500'
+                : 'from-sky-500 to-cyan-500'
+            }`}
+          />
+          <div className="p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className={`text-[11px] font-extrabold uppercase tracking-wider ${
+                  metrics.crclMlMin !== null && metrics.crclMlMin < 50
+                    ? 'text-amber-800 dark:text-amber-300'
+                    : 'text-sky-700 dark:text-sky-300'
+                }`}
+              >
+                CrCl (Cockcroft–Gault)
+              </span>
+              <span
+                className={`flex h-7 w-7 items-center justify-center rounded-xl ring-1 ${
+                  metrics.crclMlMin !== null && metrics.crclMlMin < 50
+                    ? 'bg-amber-50 text-amber-600 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25'
+                    : 'bg-sky-50 text-sky-600 ring-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/25'
+                }`}
+              >
+                <Droplets className="h-3.5 w-3.5" />
+              </span>
+            </div>
+            <div className="num-tabular mt-2 flex items-baseline gap-1.5">
+              <span className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+                {metrics.crclMlMin !== null
+                  ? formatViNumber(metrics.crclMlMin, 1)
+                  : '—'}
+              </span>
+              {metrics.crclMlMin !== null && (
+                <span className="text-sm font-bold text-sky-700 dark:text-sky-300">
+                  mL/phút
+                </span>
+              )}
+            </div>
+            <div className="num-tabular mt-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+              {metrics.isCrclCappedAt125
+                ? 'Trần FDA Calvert: dùng 125 mL/phút'
+                : metrics.crclMlMin !== null && metrics.crclMlMin < 50
+                  ? '⚠️ CrCl < 50 mL/phút (yếu tố nguy cơ G-CSF)'
+                  : metrics.scrMgDl !== null
+                    ? `SCr = ${formatViNumber(metrics.scrMgDl, 2)} mg/dL`
+                    : 'Nhập tuổi, cân nặng & Creatinin'}
+            </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-emerald-300/90 bg-gradient-to-br from-emerald-50 to-teal-50/60 p-4 shadow-xs dark:border-emerald-500/40 dark:from-emerald-950/55 dark:to-slate-900">
-          <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-            Carboplatin (Calvert · Trần 125)
-          </div>
-          <div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-xs sm:text-sm">
-            <div className="flex items-center justify-between rounded-lg bg-white/80 px-2 py-1 dark:bg-slate-900/75">
-              <span className="font-semibold text-slate-600 dark:text-slate-300">AUC 6:</span>
-              <strong className="font-extrabold text-emerald-900 dark:text-emerald-200">
-                {metrics.carboplatinAuc6Mg !== null ? `${metrics.carboplatinAuc6Mg} mg` : '—'}
-              </strong>
+        {/* Calvert Carboplatin Tile */}
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-shadow hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/95">
+          <div aria-hidden="true" className="h-1 w-full bg-gradient-to-r from-emerald-600 to-teal-500" />
+          <div className="p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                Carboplatin (Calvert · Trần 125)
+              </span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25">
+                <Activity className="h-3.5 w-3.5" />
+              </span>
             </div>
-            <div className="flex items-center justify-between rounded-lg bg-white/80 px-2 py-1 dark:bg-slate-900/75">
-              <span className="font-semibold text-slate-600 dark:text-slate-300">AUC 5:</span>
-              <strong className="font-extrabold text-emerald-900 dark:text-emerald-200">
-                {metrics.carboplatinAuc5Mg !== null ? `${metrics.carboplatinAuc5Mg} mg` : '—'}
-              </strong>
-            </div>
-            <div className="flex items-center justify-between rounded-lg bg-white/80 px-2 py-1 dark:bg-slate-900/75">
-              <span className="font-semibold text-slate-600 dark:text-slate-300">AUC 2:</span>
-              <strong className="font-extrabold text-emerald-900 dark:text-emerald-200">
-                {metrics.carboplatinAuc2Mg !== null ? `${metrics.carboplatinAuc2Mg} mg` : '—'}
-              </strong>
-            </div>
-            <div className="flex items-center justify-between rounded-lg bg-white/80 px-2 py-1 dark:bg-slate-900/75">
-              <span className="font-semibold text-slate-600 dark:text-slate-300">AUC 1,5:</span>
-              <strong className="font-extrabold text-emerald-900 dark:text-emerald-200">
-                {metrics.carboplatinAuc15Mg !== null ? `${metrics.carboplatinAuc15Mg} mg` : '—'}
-              </strong>
+            <div className="num-tabular mt-2.5 grid grid-cols-2 gap-2 text-xs sm:text-[13px]">
+              {[
+                { label: 'AUC 6', val: metrics.carboplatinAuc6Mg },
+                { label: 'AUC 5', val: metrics.carboplatinAuc5Mg },
+                { label: 'AUC 2', val: metrics.carboplatinAuc2Mg },
+                { label: 'AUC 1,5', val: metrics.carboplatinAuc15Mg },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between rounded-xl border border-emerald-200/75 bg-emerald-50/55 px-2.5 py-1.5 dark:border-emerald-500/25 dark:bg-emerald-950/40"
+                >
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    {item.label}:
+                  </span>
+                  <strong className="font-black text-emerald-900 dark:text-emerald-200">
+                    {item.val !== null ? `${item.val} mg` : '—'}
+                  </strong>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* 4-Section Patient Input Form */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900/90">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-          <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-violet-600 dark:text-violet-400" />
-            <h3 className="text-base font-extrabold text-slate-900 sm:text-lg dark:text-slate-50">
-              Nhập Thông Tin Bệnh Nhân (Tự động gợi ý phác đồ & tính liều từng thuốc)
-            </h3>
+      <section className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/95">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 pb-4 dark:border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
+              <Calculator className="h-5 w-5" />
+            </span>
+            <div>
+              <h3 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg dark:text-slate-50">
+                Nhập Thông Tin Bệnh Nhân
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Tự động gợi ý phác đồ theo NCCN v2.2026 &amp; BYT QĐ 3128 và tính liều từng thuốc
+              </p>
+            </div>
           </div>
           <a
             href="#recommended-regimens-output"
@@ -212,22 +291,23 @@ export function PlannerCalculatorTab({
                 .getElementById('recommended-regimens-output')
                 ?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-violet-700 dark:bg-violet-500 dark:hover:bg-violet-400"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm shadow-violet-600/25 transition-all duration-150 hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/40 dark:bg-violet-500 dark:hover:bg-violet-400"
           >
-            <ArrowDownCircle className="h-3.5 w-3.5" />
+            <ArrowDownCircle className="h-4 w-4" />
             Xem {totalRegimens} phác đồ gợi ý
           </a>
         </div>
 
-        <div className="mt-5 space-y-6">
+        <div className="mt-5 space-y-5">
           {/* Group 1: Demographics & Anthropometrics */}
-          <div>
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-              1. Đặc điểm Bệnh nhân & Nhân trắc (Tính BSA · CrCl · Carboplatin)
-            </h4>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/55 p-4 dark:border-slate-800 dark:bg-slate-950/40">
+            <StepHeading
+              number={1}
+              title="Đặc điểm Bệnh nhân & Nhân trắc (Tính BSA · CrCl · Carboplatin)"
+            />
+            <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Tuổi (năm)
                 </label>
                 <input
@@ -236,12 +316,12 @@ export function PlannerCalculatorTab({
                   value={form.age}
                   onChange={(e) => updateField('age', e.target.value)}
                   placeholder="VD: 52"
-                  className={DARK_SAFE_INPUT_CLASS}
+                  className={`${DARK_SAFE_INPUT_CLASS} num-tabular`}
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Giới tính
                 </label>
                 <select
@@ -266,7 +346,7 @@ export function PlannerCalculatorTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Chiều cao (cm)
                 </label>
                 <input
@@ -275,12 +355,12 @@ export function PlannerCalculatorTab({
                   value={form.heightCm}
                   onChange={(e) => updateField('heightCm', e.target.value)}
                   placeholder="VD: 158"
-                  className={DARK_SAFE_INPUT_CLASS}
+                  className={`${DARK_SAFE_INPUT_CLASS} num-tabular`}
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Cân nặng (kg)
                 </label>
                 <input
@@ -289,12 +369,12 @@ export function PlannerCalculatorTab({
                   value={form.weightKg}
                   onChange={(e) => updateField('weightKg', e.target.value)}
                   placeholder="VD: 56"
-                  className={DARK_SAFE_INPUT_CLASS}
+                  className={`${DARK_SAFE_INPUT_CLASS} num-tabular`}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Creatinin huyết thanh (SCr)
                 </label>
                 <div className="flex gap-2">
@@ -304,7 +384,7 @@ export function PlannerCalculatorTab({
                     value={form.scrValue}
                     onChange={(e) => updateField('scrValue', e.target.value)}
                     placeholder={form.scrUnit === 'umol_L' ? 'VD: 72' : 'VD: 0,85'}
-                    className={DARK_SAFE_INPUT_CLASS}
+                    className={`${DARK_SAFE_INPUT_CLASS} num-tabular`}
                   />
                   <select
                     aria-label="Đơn vị Creatinin"
@@ -327,14 +407,14 @@ export function PlannerCalculatorTab({
               {form.sex === 'female' && (
                 <>
                   <div>
-                    <div className="mb-1 flex items-center justify-between gap-1">
+                    <div className="mb-1.5 flex items-center justify-between gap-1">
                       <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
                         Tình trạng mãn kinh
                       </label>
                       <button
                         type="button"
                         onClick={() => setShowMenopauseGuide((v) => !v)}
-                        className="inline-flex items-center gap-0.5 text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300"
+                        className="inline-flex items-center gap-0.5 rounded-md bg-violet-100/90 px-1.5 py-0.5 text-[10.5px] font-extrabold text-violet-800 transition hover:bg-violet-200/80 dark:bg-violet-500/20 dark:text-violet-200 dark:hover:bg-violet-500/30"
                       >
                         BINV-O
                         {showMenopauseGuide ? (
@@ -367,7 +447,7 @@ export function PlannerCalculatorTab({
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                       Mang thai (PREG-1/2)
                     </label>
                     <select
@@ -399,16 +479,16 @@ export function PlannerCalculatorTab({
             </div>
 
             {showMenopauseGuide && form.sex === 'female' && (
-              <div className="mt-3 rounded-xl border border-violet-200 bg-violet-50/75 p-3.5 text-xs text-slate-800 dark:border-violet-500/35 dark:bg-violet-950/40 dark:text-slate-200">
+              <div className="animate-clinical-fade mt-3.5 rounded-xl border border-violet-200/90 bg-white p-3.5 text-xs text-slate-800 shadow-2xs dark:border-violet-500/35 dark:bg-slate-900/90 dark:text-slate-200">
                 <div className="font-extrabold text-violet-900 dark:text-violet-200">
                   Tiêu chuẩn xác định Đã mãn kinh (NCCN BINV-O — thỏa mãn ≥ 1 tiêu chí):
                 </div>
-                <ul className="mt-1.5 space-y-1 pl-4 list-disc">
+                <ul className="mt-2 list-disc space-y-1 pl-4 leading-relaxed">
                   {MENOPAUSE_CRITERIA_BINVO.criteria.map((c, idx) => (
                     <li key={idx}>{c}</li>
                   ))}
                 </ul>
-                <p className="mt-2 font-semibold text-amber-900 dark:text-amber-200">
+                <p className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 font-semibold text-amber-900 dark:border-amber-500/35 dark:bg-amber-950/45 dark:text-amber-200">
                   ⚠️ {MENOPAUSE_CRITERIA_BINVO.warning}
                 </p>
               </div>
@@ -416,13 +496,14 @@ export function PlannerCalculatorTab({
           </div>
 
           {/* Group 2: Diagnosis & Setting */}
-          <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-              2. Bối cảnh Điều trị, Mô bệnh học & Giai đoạn
-            </h4>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/55 p-4 dark:border-slate-800 dark:bg-slate-950/40">
+            <StepHeading
+              number={2}
+              title="Bối cảnh Điều trị, Mô bệnh học & Giai đoạn"
+            />
+            <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Bối cảnh điều trị
                 </label>
                 <select
@@ -460,7 +541,7 @@ export function PlannerCalculatorTab({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Thể mô bệnh học
                 </label>
                 <select
@@ -488,7 +569,7 @@ export function PlannerCalculatorTab({
               {(isEarlyStage || isPostNac) && (
                 <>
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                       Giai đoạn T (ban đầu / sau mổ)
                     </label>
                     <select
@@ -507,7 +588,7 @@ export function PlannerCalculatorTab({
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                       Giai đoạn Hạch N
                     </label>
                     <select
@@ -524,7 +605,7 @@ export function PlannerCalculatorTab({
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                       Độ mô học (Grade)
                     </label>
                     <select
@@ -544,9 +625,11 @@ export function PlannerCalculatorTab({
             </div>
 
             {isPostNac && (
-              <div className="mt-3 flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-800/50">
+              <div className="mt-3.5 flex flex-wrap gap-2">
                 {form.setting === 'adjuvant_post_nac_pcr' && (
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.initialNodePositivePreNac)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.initialNodePositivePreNac}
@@ -560,7 +643,9 @@ export function PlannerCalculatorTab({
                 )}
                 {form.setting === 'adjuvant_post_nac_residual' && (
                   <>
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <label
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.postNacHighRiskDb05)}`}
+                    >
                       <input
                         type="checkbox"
                         checked={form.postNacHighRiskDb05}
@@ -571,7 +656,9 @@ export function PlannerCalculatorTab({
                       />
                       Nguy cơ cao DB-05 (cT4/cN2–3 ban đầu HOẶC còn ypN1–3)
                     </label>
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <label
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.postNacCpsEgGe3)}`}
+                    >
                       <input
                         type="checkbox"
                         checked={form.postNacCpsEgGe3}
@@ -584,7 +671,9 @@ export function PlannerCalculatorTab({
                     </label>
                   </>
                 )}
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <label
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.priorNeoadjuvantPembro)}`}
+                >
                   <input
                     type="checkbox"
                     checked={form.priorNeoadjuvantPembro}
@@ -600,13 +689,11 @@ export function PlannerCalculatorTab({
           </div>
 
           {/* Group 3: Molecular Biology & Biomarkers */}
-          <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-              3. Sinh học Phân tử & Dấu ấn Đích
-            </h4>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/55 p-4 dark:border-slate-800 dark:bg-slate-950/40">
+            <StepHeading number={3} title="Sinh học Phân tử & Dấu ấn Đích" />
+            <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Thụ thể ER
                 </label>
                 <select
@@ -621,7 +708,7 @@ export function PlannerCalculatorTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Thụ thể PR
                 </label>
                 <select
@@ -636,7 +723,7 @@ export function PlannerCalculatorTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Tình trạng HER2 (IHC / ISH)
                 </label>
                 <select
@@ -652,7 +739,7 @@ export function PlannerCalculatorTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                   Ki-67 (%)
                 </label>
                 <input
@@ -661,7 +748,7 @@ export function PlannerCalculatorTab({
                   value={form.ki67Pct}
                   onChange={(e) => updateField('ki67Pct', e.target.value)}
                   placeholder="VD: 25"
-                  className={DARK_SAFE_INPUT_CLASS}
+                  className={`${DARK_SAFE_INPUT_CLASS} num-tabular`}
                 />
               </div>
 
@@ -669,7 +756,7 @@ export function PlannerCalculatorTab({
                 subtype.id === 'hr_pos_her2_neg' && (
                   <>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         Oncotype DX (RS — để trống nếu chưa làm)
                       </label>
                       <input
@@ -678,11 +765,11 @@ export function PlannerCalculatorTab({
                         value={form.oncotypeRs}
                         onChange={(e) => updateField('oncotypeRs', e.target.value)}
                         placeholder="VD: 18 hoặc để trống"
-                        className={DARK_SAFE_INPUT_CLASS}
+                        className={`${DARK_SAFE_INPUT_CLASS} num-tabular`}
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                      <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                         MammaPrint (70 gen)
                       </label>
                       <select
@@ -702,7 +789,7 @@ export function PlannerCalculatorTab({
 
               {isMetastatic && subtype.id === 'tnbc' && (
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-bold text-slate-700 dark:text-slate-200">
+                  <label className="mb-1.5 block text-xs font-bold text-slate-700 dark:text-slate-200">
                     PD-L1 (22C3 CPS / SP142 IC)
                   </label>
                   <select
@@ -726,9 +813,11 @@ export function PlannerCalculatorTab({
               )}
             </div>
 
-            {/* Genetic & Target Checkboxes */}
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-3.5 dark:border-slate-700 dark:bg-slate-800/45">
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+            {/* Tactile Biomarker Toggle Chips */}
+            <div className="mt-3.5 flex flex-wrap gap-2">
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.gBrcaMutated)}`}
+              >
                 <input
                   type="checkbox"
                   checked={form.gBrcaMutated}
@@ -737,7 +826,9 @@ export function PlannerCalculatorTab({
                 />
                 gBRCA1/2 (+)
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.gPalb2Mutated)}`}
+              >
                 <input
                   type="checkbox"
                   checked={form.gPalb2Mutated}
@@ -749,7 +840,9 @@ export function PlannerCalculatorTab({
 
               {isMetastatic && (
                 <>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.pik3caMutated)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.pik3caMutated}
@@ -758,7 +851,9 @@ export function PlannerCalculatorTab({
                     />
                     PIK3CA (+)
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.akt1OrPtenAltered)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.akt1OrPtenAltered}
@@ -767,7 +862,9 @@ export function PlannerCalculatorTab({
                     />
                     AKT1 (+) / mất PTEN
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.esr1Mutated)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.esr1Mutated}
@@ -776,7 +873,9 @@ export function PlannerCalculatorTab({
                     />
                     ESR1 (+) (ctDNA)
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.msiOrTmbHigh)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.msiOrTmbHigh}
@@ -785,7 +884,9 @@ export function PlannerCalculatorTab({
                     />
                     MSI-H / TMB-H ≥ 10
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.ntrkFusion)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.ntrkFusion}
@@ -794,7 +895,9 @@ export function PlannerCalculatorTab({
                     />
                     NTRK1/2/3 (+)
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.retFusion)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.retFusion}
@@ -804,7 +907,9 @@ export function PlannerCalculatorTab({
                     RET (+)
                   </label>
                   {subtype.id === 'hr_pos_her2_neg' && form.setting !== 'metastatic_1l' && (
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <label
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.cdk46iNaiveIn2L)}`}
+                    >
                       <input
                         type="checkbox"
                         checked={form.cdk46iNaiveIn2L}
@@ -820,14 +925,17 @@ export function PlannerCalculatorTab({
           </div>
 
           {/* Group 4: Clinical & Safety Flags */}
-          <div className="border-t border-slate-200 pt-5 dark:border-slate-800">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-              4. Cờ Lâm sàng & An toàn (Lọc phác đồ tức thì)
-            </h4>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2.5 rounded-xl border border-slate-200 bg-slate-50/75 p-3.5 dark:border-slate-700 dark:bg-slate-800/45">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/55 p-4 dark:border-slate-800 dark:bg-slate-950/40">
+            <StepHeading
+              number={4}
+              title="Cờ Lâm sàng & An toàn (Lọc phác đồ tức thì)"
+            />
+            <div className="mt-3.5 flex flex-wrap gap-2">
               {isMetastatic && (
                 <>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-rose-800 dark:text-rose-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.visceralCrisis, 'rose')}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.visceralCrisis}
@@ -837,7 +945,9 @@ export function PlannerCalculatorTab({
                     Khủng hoảng tạng (Visceral crisis)
                   </label>
                   {subtype.id === 'hr_pos_her2_neg' && (
-                    <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                    <label
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.endocrineResistant)}`}
+                    >
                       <input
                         type="checkbox"
                         checked={form.endocrineResistant}
@@ -847,7 +957,9 @@ export function PlannerCalculatorTab({
                       Đã kháng nội tiết
                     </label>
                   )}
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.earlyRelapseLe12m)}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.earlyRelapseLe12m}
@@ -856,7 +968,9 @@ export function PlannerCalculatorTab({
                     />
                     Tái phát sớm (≤12m sau NT / ≤6m sau kháng HER2)
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-amber-900 dark:text-amber-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.hasBoneMets, 'amber')}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.hasBoneMets}
@@ -865,7 +979,9 @@ export function PlannerCalculatorTab({
                     />
                     Di căn xương (kích hoạt Bước 0)
                   </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-rose-800 dark:text-rose-200">
+                  <label
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.hasBrainMets, 'rose')}`}
+                  >
                     <input
                       type="checkbox"
                       checked={form.hasBrainMets}
@@ -877,29 +993,35 @@ export function PlannerCalculatorTab({
                 </>
               )}
 
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.contraindicationAnthracycline, 'amber')}`}
+              >
                 <input
                   type="checkbox"
                   checked={form.contraindicationAnthracycline}
                   onChange={(e) =>
                     updateField('contraindicationAnthracycline', e.target.checked)
                   }
-                  className="h-4 w-4 rounded accent-violet-600"
+                  className="h-4 w-4 rounded accent-amber-600"
                 />
                 Chống chỉ định Anthracycline / Nguy cơ tim
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.contraindicationAi, 'amber')}`}
+              >
                 <input
                   type="checkbox"
                   checked={form.contraindicationAi}
                   onChange={(e) => updateField('contraindicationAi', e.target.checked)}
-                  className="h-4 w-4 rounded accent-violet-600"
+                  className="h-4 w-4 rounded accent-amber-600"
                 />
                 Chống chỉ định / Không dung nạp AI
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-rose-800 dark:text-rose-200">
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.hasIldHistory, 'rose')}`}
+              >
                 <input
                   type="checkbox"
                   checked={form.hasIldHistory}
@@ -909,14 +1031,16 @@ export function PlannerCalculatorTab({
                 Tiền sử / Đang có ILD (Viêm phổi kẽ)
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <label
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ${getToggleChipClasses(form.highBilirubinOrPriorTx, 'amber')}`}
+              >
                 <input
                   type="checkbox"
                   checked={form.highBilirubinOrPriorTx}
                   onChange={(e) =>
                     updateField('highBilirubinOrPriorTx', e.target.checked)
                   }
-                  className="h-4 w-4 rounded accent-violet-600"
+                  className="h-4 w-4 rounded accent-amber-600"
                 />
                 Bilirubin &gt; 34,2 µmol/L hoặc đã hóa/xạ trị / xâm lấn tủy (G-CSF)
               </label>
@@ -926,9 +1050,11 @@ export function PlannerCalculatorTab({
       </section>
 
       {/* === LIVE OUTPUT SECTION === */}
-      <div id="recommended-regimens-output" className="space-y-5 scroll-mt-6">
+      <div id="recommended-regimens-output" className="scroll-mt-6 space-y-6">
         {/* Subtype & Strategy Summary Card */}
-        <section className="rounded-2xl border border-violet-300/90 bg-white p-4 shadow-xs sm:p-5 dark:border-violet-500/35 dark:bg-slate-900/95">
+        <section
+          className={`rounded-3xl border border-slate-200/90 border-l-4 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/95 ${TONE_BORDER_CLASSES[subtype.tone]}`}
+        >
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-extrabold ${TONE_BADGE_CLASSES[subtype.tone]}`}
@@ -936,18 +1062,18 @@ export function PlannerCalculatorTab({
               <UserCheck className="h-3.5 w-3.5" />
               {subtype.nccnLabel}
             </span>
-            <span className="inline-flex rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               {subtype.stGallenLabel}
             </span>
-            <span className="inline-flex rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               {subtype.her2SpectrumLabel}
             </span>
           </div>
 
-          <h3 className="mt-3 text-base font-extrabold text-slate-900 sm:text-lg dark:text-slate-50">
+          <h3 className="mt-3 text-base font-extrabold tracking-tight text-slate-900 sm:text-lg dark:text-slate-50">
             {result.settingHeadline}
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {result.decisionSummary}
           </p>
         </section>
@@ -958,10 +1084,16 @@ export function PlannerCalculatorTab({
             {result.alerts.map((alert) => {
               const style =
                 alert.level === 'red'
-                  ? 'border-rose-300 bg-rose-50 text-rose-950 dark:border-rose-500/40 dark:bg-rose-950/55 dark:text-rose-100'
+                  ? 'border-rose-200/90 border-l-rose-600 bg-rose-50/80 text-rose-950 dark:border-rose-500/35 dark:border-l-rose-400 dark:bg-rose-950/55 dark:text-rose-100'
                   : alert.level === 'amber'
-                    ? 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-500/40 dark:bg-amber-950/50 dark:text-amber-100'
-                    : 'border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-500/40 dark:bg-sky-950/45 dark:text-sky-100';
+                    ? 'border-amber-200/90 border-l-amber-500 bg-amber-50/80 text-amber-950 dark:border-amber-500/35 dark:border-l-amber-400 dark:bg-amber-950/50 dark:text-amber-100'
+                    : 'border-sky-200/90 border-l-sky-500 bg-sky-50/80 text-sky-950 dark:border-sky-500/35 dark:border-l-sky-400 dark:bg-sky-950/45 dark:text-sky-100';
+              const iconBg =
+                alert.level === 'red'
+                  ? 'bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300'
+                  : alert.level === 'amber'
+                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'
+                    : 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300';
               const Icon =
                 alert.level === 'red'
                   ? AlertOctagon
@@ -972,9 +1104,13 @@ export function PlannerCalculatorTab({
               return (
                 <div
                   key={alert.id}
-                  className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-2xs ${style}`}
+                  className={`flex items-start gap-3 rounded-2xl border border-l-4 px-4 py-3 text-sm shadow-2xs ${style}`}
                 >
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${iconBg}`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
                   <div className="min-w-0">
                     <div className="font-extrabold">{alert.title}</div>
                     <p className="mt-0.5 text-xs leading-relaxed opacity-95 sm:text-sm">
@@ -989,11 +1125,16 @@ export function PlannerCalculatorTab({
 
         {/* Step 0: Bone Modifying Agent */}
         {result.boneModifyingRegimen && (
-          <section className="space-y-3">
-            <h3 className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-              <ShieldAlert className="h-4 w-4" />
-              Bước 0 — Thuốc Biến đổi Xương (Di căn xương · Cat 1)
-            </h3>
+          <section className="space-y-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
+                <ShieldAlert className="h-4 w-4" />
+              </span>
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-800 sm:text-sm dark:text-amber-300">
+                Bước 0 — Thuốc Biến đổi Xương (Di căn xương · Cat 1)
+              </h3>
+              <div className="h-px flex-1 bg-amber-200/80 dark:bg-amber-500/25" />
+            </div>
             <RegimenCard regimen={result.boneModifyingRegimen} />
           </section>
         )}
@@ -1001,9 +1142,16 @@ export function PlannerCalculatorTab({
         {/* Group A: Preferred NCCN v2.2026 Regimens */}
         {result.preferredRegimens.length > 0 && (
           <section className="space-y-4">
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-violet-800 dark:text-violet-300">
-              Phác đồ Khuyến cáo Ưu tiên — Preferred NCCN v2.2026 ({result.preferredRegimens.length} phác đồ)
-            </h3>
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-violet-600 dark:bg-violet-400" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-violet-900 sm:text-sm dark:text-violet-200">
+                Phác đồ Khuyến cáo Ưu tiên — Preferred NCCN v2.2026
+              </h3>
+              <span className="num-tabular rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-extrabold text-violet-800 dark:bg-violet-500/20 dark:text-violet-200">
+                {result.preferredRegimens.length} phác đồ
+              </span>
+              <div className="hidden h-px flex-1 bg-slate-200 sm:block dark:bg-slate-800" />
+            </div>
             <div className="space-y-5">
               {result.preferredRegimens.map((reg, idx) => (
                 <RegimenCard key={reg.templateId} regimen={reg} index={idx} />
@@ -1015,9 +1163,16 @@ export function PlannerCalculatorTab({
         {/* Group B: Alternative / BYT QD 3128 Regimens */}
         {result.alternativeRegimens.length > 0 && (
           <section className="space-y-4">
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-              Phác đồ Thay thế / Đối chiếu BYT QĐ 3128 ({result.alternativeRegimens.length} phác đồ)
-            </h3>
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 sm:text-sm dark:text-emerald-200">
+                Phác đồ Thay thế / Đối chiếu BYT QĐ 3128
+              </h3>
+              <span className="num-tabular rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200">
+                {result.alternativeRegimens.length} phác đồ
+              </span>
+              <div className="hidden h-px flex-1 bg-slate-200 sm:block dark:bg-slate-800" />
+            </div>
             <div className="space-y-5">
               {result.alternativeRegimens.map((reg, idx) => (
                 <RegimenCard key={reg.templateId} regimen={reg} index={idx} />
@@ -1029,9 +1184,16 @@ export function PlannerCalculatorTab({
         {/* Group C: Add-on / Endocrine / Supportive Regimens */}
         {result.addonRegimens.length > 0 && (
           <section className="space-y-4">
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-300">
-              Nội tiết / Tăng cường / Hỗ trợ đi kèm ({result.addonRegimens.length} phác đồ)
-            </h3>
+            <div className="flex items-center gap-2.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-sky-600 dark:bg-sky-400" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-sky-900 sm:text-sm dark:text-sky-200">
+                Nội tiết / Tăng cường / Hỗ trợ đi kèm
+              </h3>
+              <span className="num-tabular rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-800 dark:bg-sky-500/20 dark:text-sky-200">
+                {result.addonRegimens.length} phác đồ
+              </span>
+              <div className="hidden h-px flex-1 bg-slate-200 sm:block dark:bg-slate-800" />
+            </div>
             <div className="space-y-5">
               {result.addonRegimens.map((reg, idx) => (
                 <RegimenCard key={reg.templateId} regimen={reg} index={idx} />
